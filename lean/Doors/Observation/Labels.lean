@@ -1,5 +1,6 @@
 import Doors.Observation.Fork
 import Doors.Walk.Word
+import Doors.Observation.Reader
 
 /-! Compare review of a submitted disk series with reconstruction from
 a truthful series. The proffered centers and radii need not be minima. -/
@@ -111,6 +112,68 @@ private theorem indistinguishable :
   simp only [record, rooms, submitted, initialReports,List.cons_append,List.nil_append,
     List.zipWith_cons_cons,he,hb]
 
+/-- False selects LLRLR, true selects LLRRL. Select the actual walk and
+the source of a submitted disk history independently. -/
+def pairRooms (b : Bool) := if b then rooms (-2,0) else rooms (-2,-2)
+def pairReports (b : Bool) := if b then initialReports ++ [fourth] else submitted
+
+theorem pair_correct (b : Bool) :
+    (pairReports b).map Report.disk = diskHistory (pairRooms b) := by
+  obtain ⟨_,_,_,_,a,c,_⟩ := fork
+  cases b
+  · exact certificates_sound a
+  · exact certificates_sound c
+
+/-- Ordered fifth-room distances in the three transactions. The second
+truthful submission skips the check at the last visit. The other two
+retry vectors are computed in Observation.Fork.fork. -/
+theorem pair_table :
+    ordered candidate.disk (-2,-2) = [9/2,5/2,5/2,1/2] ∧
+    ordered fourth.disk (-2,0) = [9/4,13/4,1/4,5/4] ∧
+    ordered candidate.disk (-2,0) = [5/2,9/2,1/2,5/2] ∧
+    List.zipWith checkRoom (pairReports true) (pairRooms true) =
+      List.replicate 5 (some false) := by
+  refine ⟨?_,?_,?_,?_⟩
+  case refine_4 => decide +kernel
+  all_goals norm_num [ordered,sqDist,corners2,point,Disk.center,candidate,fourth,Report.disk,q]
+
+/-- On truthful submissions the last retry bit alone identifies the walk. -/
+theorem pair_recovers :
+    Recovers (fun b => record (pairRooms b) (pairReports b)) := by
+  refine ⟨fun xs => !((xs[4]?).bind (fun x => x.2.2)).getD false, ?_⟩
+  intro b
+  cases b
+  · change (!((checkRoom candidate (-2,-2)).getD false)) = false
+    decide +kernel
+  · change (!((checkRoom fourth (-2,0)).getD false)) = true
+    decide +kernel
+
+/-- The third transaction covers the walk and agrees with the first
+transaction on the whole record, although its last disk is too large. -/
+theorem pair_collision :
+    enclosed (pairRooms true) (pairReports false) ∧
+    record (pairRooms false) (pairReports false) =
+      record (pairRooms true) (pairReports false) ∧
+    (pairReports false).map Report.disk ≠ diskHistory (pairRooms true) := by
+  refine ⟨both_cover, indistinguishable, ?_⟩
+  intro fake
+  have eq := congrArg (fun s : List Disk => s[4]?) (fake.trans (pair_correct true).symm)
+  change some candidate.disk = some fourth.disk at eq
+  have bad := congrArg Disk.r2 (Option.some.inj eq)
+  exact (show fourth.disk.r2 < candidate.disk.r2 by norm_num [fourth,candidate,Report.disk,q]).ne bad.symm
+
+/-- Even if both the walk and the proposed history come from this pair,
+no test of the unlabelled record works on all covered submissions. -/
+theorem no_pair_audit :
+    ¬ ∃ test : Record → Prop, ∀ b y : Bool, enclosed (pairRooms b) (pairReports y) →
+      (test (record (pairRooms b) (pairReports y)) ↔
+        (pairReports y).map Report.disk = diskHistory (pairRooms b)) := by
+  rintro ⟨test,h⟩
+  obtain ⟨cover,eq,bad⟩ := pair_collision
+  have yes := (h false false (enclosed_of_true (pair_correct false))).mpr (pair_correct false)
+  rw [eq] at yes
+  exact bad ((h true false cover).mp yes)
+
 /-- The public input consists of disk, multiset of squared distances
 and strict check outcome at each visit. Even on five-room legal walks
 under a coverage promise, no predicate of this record recognizes exactly
@@ -120,17 +183,12 @@ theorem no_audit :
       ∀ ds : List Report, enclosed (wordRooms w) ds →
       (test (record (wordRooms w) ds) ↔ ds.map Report.disk = diskHistory (wordRooms w)) := by
   rintro ⟨test,h⟩
-  obtain ⟨a,_,b,_,good,other,lt,_⟩ := fork
-  have real := certificates_sound good
-  have success : test (record (rooms (-2,-2)) submitted) :=
-    (h _ a rfl _ (enclosed_of_true real)).mpr real
-  rw [indistinguishable] at success
-  have fake : submitted.map Report.disk = diskHistory (rooms (-2,0)) :=
-    (h _ b rfl _ both_cover).mp success
-  have eq := congrArg (fun s : List Disk => s[4]?) (fake.trans (certificates_sound other).symm)
-  change some candidate.disk = some fourth.disk at eq
-  have bad := congrArg Disk.r2 (Option.some.inj eq)
-  exact (show fourth.disk.r2 < candidate.disk.r2 by unfold Report.disk; dsimp; exact_mod_cast lt).ne bad.symm
+  refine no_pair_audit ⟨test, ?_⟩
+  obtain ⟨a,_,b,_⟩ := fork
+  intro i j
+  cases i
+  · exact h _ a rfl (pairReports j)
+  · exact h _ b rfl (pairReports j)
 
 end
 end Doors.Review

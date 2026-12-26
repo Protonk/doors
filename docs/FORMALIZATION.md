@@ -37,6 +37,10 @@ disk history whose correctness is in doubt?
   [OBS-005 and OBS-006](../lean/Doors/Results/Readings.lean) remove
   even the flags. On accurate reports the remaining distances still
   recover the message.
+* [OBS-007–011](../lean/Doors/Observation/Labels.lean) restrict both
+  tasks to the same two walks. The truthful records identify the walk.
+  Submitting the first history on the second walk produces the first
+  record again. Every proposed disk still covers its prefix.
 * [GEO-019–021](../lean/Doors/Geometry/Basis.lean) define the lower
   bound directly against every real candidate center. A site is a visit
   index and a doubled corner. A basis is an inclusion-minimal finite
@@ -46,6 +50,9 @@ disk history whose correctness is in doubt?
   give common bases and a uniform covering and lower-bound certificate for
   every nonempty prefix in both directions. The coordinates stay fixed.
   In each direction index zero denotes its own first room.
+  [REC-037](../lean/Doors/Results/Evidence.lean) checks that the public
+  family and direction suffice for review with no private observation.
+  It uses mathematical equality of disks.
 * [REC-032](../lean/Doors/Construction/Active.lean) excludes the optional
   contact from every basis at the write. [GEO-018](../lean/Doors/Geometry/Slack.lean)
   strengthens the interpolation estimate at interior columns. It makes
@@ -56,6 +63,17 @@ disk history whose correctness is in doubt?
   t promotions per input the optimal guaranteed number of compatible
   messages is 2^t for 0 ≤ t ≤ n. A constant admissible submission is all
   fine. Its total excess on the n-cube is n·2^(n−1).
+* [SUB-007](../lean/Doors/Observation/Submission.lean) names the policy
+  that submits fine on a designated set and the first sufficient pass
+  elsewhere. [SUB-008–014](../lean/Doors/Results/Review.lean) test a
+  proposed pass string against the strict rule at the writes.
+  [Recovers, Reviews and Reviewable](../lean/Doors/Observation/Reader.lean)
+  specify the reader's inputs. For a trusted observation fixed independently
+  of the proposal, the ability to check every proposal is equivalent to a
+  decoder. With k positions visible under a replay policy, exactly 2^k
+  proposals can be judged on all messages. They are the outputs of the
+  SUB-007 policy designating the hidden positions. The least worst-case
+  budget for valid, reviewable outputs is n − k.
 * [LAT-001](../lean/Doors/Walk/Lattice.lean) counts the two directions
   of the first vertical edge of a rooted alternating self-avoiding walk.
   [A322419](https://oeis.org/A322419) uses the edge count including both
@@ -63,10 +81,11 @@ disk history whose correctness is in doubt?
   as SUB-004. The OEIS identifications are bibliographic. Neither table
   is an input to Lean.
 
-[Python](../tests/test_evidence.py) checks the observations, supplier
-sets and both sequence conventions on finite samples.
-[Julia](../julia/test/recovery.jl) tests the same proposed disk series
-on the five-room pair.
+[Python](../tests/test_evidence.py) checks all four-label observations
+of two bits, the five-room example, supplier sets and the sequence
+conventions. [Julia](../julia/test/recovery.jl) checks the three
+transactions and tests all proposals against the full replay histories
+for every mask on three bits.
 
 ## Follow a claim
 

@@ -130,6 +130,10 @@ end
 @testset "all projections of three bits from fixed arithmetic" begin
     messages = vec(collect(Iterators.product(0:1,0:1,0:1)))
     traces = [certificate_trace(place(flag_word(b))) for b in messages]
+    # A strict coarse pass can be proposed only where it actually suffices.
+    writes = 42:28:98
+    strict = [certificate_flags(_ -> :strict,t)[writes] for t in traces]
+    sufficient(i,y) = all(strict[i] .<= y)
     for mask in messages
         function choose(m)
             j = max(0,isqrt(max(0,m-12))-7) ÷ 4
@@ -142,6 +146,18 @@ end
             @test count(==(word),words)==2^(3-sum(mask))
         end
         @test length(unique(words))==2^sum(mask)
+
+        # A verdict must be constant on each class of equal full histories.
+        reviewable = filter(messages) do y
+            all(words[i] != words[j] || sufficient(i,y) == sufficient(j,y)
+                for i in eachindex(words) for j in eachindex(words))
+        end
+        promoted = [max.(b, 1 .- mask) for b in messages]
+        @test Set(reviewable) == Set(promoted)
+        @test length(reviewable) == 2^sum(mask)
+        @test all(sufficient(i,y) for (i,y) in enumerate(promoted))
+        @test maximum(sum(y .- b) for (y,b) in zip(promoted,messages)) == 3-sum(mask)
+        @test minimum(sum,reviewable) == 3-sum(mask)
     end
     @test length(unique([certificate_flags(_ -> :closed,t) for t in traces]))==4
     @test_throws ArgumentError certificate_flags(_ -> :once,first(traces))
@@ -156,6 +172,7 @@ end
     @test ds[5] == Disk((-1,-1),9//2)
     @test history(b)[5] == Disk((-1,-1//2),13//4)
     @test retry_flags(a,ds) == retry_flags(b,ds) == [false,false,false,false,true]
+    @test retry_flags(b,history(b)) == falses(5)
     @test certificate_trace(a,ds) == certificate_trace(b,ds)
     @test certificate_trace(a,ds)[5].upper == (5,9//2)
     ordered(rs) = [length(c.attempts) for c in corner_checks(last(rs),last(ds))]

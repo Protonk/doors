@@ -49,6 +49,16 @@ The separate rational certificate checker also checks a supporting
 witness against the actual rooms and rejects the inaccurate submission.
 The reconstruction in OBS-001 is a mathematical inverse.
 
+**SUB-009, SUB-011 · Which verdict?** Review of a pass proposal asks
+whether the indicated precision suffices under the strict rule. The
+observer supplies a trusted record of the message before seeing the
+proposal. If the record could depend on the proposal, a single bit
+giving its verdict would suffice. Also, a proposal can be impossible
+to judge on *every* input yet have a definite verdict on some inputs.
+A visible one always refutes a request for coarse at that position.
+The [review theorem](../lean/Doors/Results/Review.lean) keeps these
+quantifiers separate from the correctness of a proposed disk in OBS-003.
+
 **REC-035 · What the observer can see.** A minimal forcing set supplies
 a lower bound. Coverage still has to be established. REC-036 checks
 coverage for every member of the public family, without authenticating

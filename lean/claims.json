@@ -1220,8 +1220,7 @@
     "scope": "No predicate of the submitted disks, distance multisets and strict outcomes recognizes all true histories, even under a promise of coverage.",
     "assumptions": "Valid five-turn words. All submitted disks cover their respective prefixes.",
     "dependencies": [
-      "OBS-002",
-      "GEO-014"
+      "OBS-011"
     ],
     "implementation_correspondence": "Five-room fork in tests/test_evidence.py and julia/test/recovery.jl."
   },
@@ -1265,6 +1264,78 @@
       "OBS-004"
     ],
     "implementation_correspondence": "Five-room fork in tests/test_evidence.py and julia/test/recovery.jl."
+  },
+  {
+    "id": "OBS-007",
+    "title": "True histories on the two five-room walks",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Review.pair_correct",
+    "source": "Doors/Observation/Labels.lean",
+    "scope": "Each member supplies its own minimum disks at all five arrivals.",
+    "assumptions": "False selects LLRLR and true selects LLRRL.",
+    "dependencies": [
+      "OBS-002",
+      "GEO-014"
+    ],
+    "implementation_correspondence": "Five-room histories in tests/test_paper.py and julia/test/recovery.jl."
+  },
+  {
+    "id": "OBS-008",
+    "title": "Three submissions in the entrance frame",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Review.pair_table",
+    "source": "Doors/Observation/Labels.lean",
+    "scope": "Ordered fifth-room squared distances in all three rows, plus the second true retry vector.",
+    "assumptions": "The proposed history can come from either walk. The corner order is SW, NW, SE, NE.",
+    "dependencies": [
+      "OBS-002"
+    ],
+    "implementation_correspondence": "Five-room histories in tests/test_paper.py and julia/test/recovery.jl."
+  },
+  {
+    "id": "OBS-009",
+    "title": "Recovery on the truthful pair",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Review.pair_recovers",
+    "source": "Doors/Observation/Labels.lean",
+    "scope": "A decoder of the unlabelled record identifies the walk on both truthful submissions.",
+    "assumptions": "The proposed history belongs to the actual walk.",
+    "dependencies": [
+      "OBS-007"
+    ],
+    "implementation_correspondence": "Five-room histories in tests/test_paper.py and julia/test/recovery.jl."
+  },
+  {
+    "id": "OBS-010",
+    "title": "The third submission covers but fails minimality",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Review.pair_collision",
+    "source": "Doors/Observation/Labels.lean",
+    "scope": "The record on the second walk with the first history agrees with the first truthful record. The proposed history covers the second walk and is incorrect.",
+    "assumptions": "Exact distance multisets and strict outcomes relative to the proposed disks.",
+    "dependencies": [
+      "OBS-007",
+      "OBS-008"
+    ],
+    "implementation_correspondence": "Five-room histories in tests/test_paper.py and julia/test/recovery.jl."
+  },
+  {
+    "id": "OBS-011",
+    "title": "Review already fails on the same pair",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Review.no_pair_audit",
+    "source": "Doors/Observation/Labels.lean",
+    "scope": "No predicate of the unlabelled record decides whether all five disks are minimum.",
+    "assumptions": "Both the walk and the proposed series come from the pair. Every proposed disk covers its prefix.",
+    "dependencies": [
+      "OBS-010"
+    ],
+    "implementation_correspondence": "Five-room histories in tests/test_paper.py and julia/test/recovery.jl."
   },
   {
     "id": "REC-000",
@@ -1787,6 +1858,21 @@
     "implementation_correspondence": "Compare enumerated corner supports in doors_core/reversal.py."
   },
   {
+    "id": "REC-037",
+    "title": "Disk review with no observation of the message",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Results.disk_review",
+    "source": "Doors/Results/Evidence.lean",
+    "scope": "For either direction a reader needs only the proposed history to check it. Even the true history cannot identify the message.",
+    "assumptions": "Known positive message length, direction and membership in the encoding family. Mathematical equality of disks.",
+    "dependencies": [
+      "REC-018",
+      "REC-019"
+    ],
+    "implementation_correspondence": "Forward and reverse prefix comparisons in tests/test_evidence.py."
+  },
+  {
     "id": "REV-001",
     "title": "Reversal involution",
     "informal_source": "docs/REVERSAL.md",
@@ -2147,9 +2233,129 @@
     "scope": "A deterministic policy within budget t leaves exactly 2^t messages compatible with every realized submission.",
     "assumptions": "0 ≤ t ≤ n, n-bit messages.",
     "dependencies": [
-      "SUB-001",
-      "SUB-005"
+      "SUB-005",
+      "SUB-007"
     ],
     "implementation_correspondence": "Finite Boolean accounting. The Julia frozen replay computes both passes."
+  },
+  {
+    "id": "SUB-007",
+    "title": "An explicit policy attaining the ambiguity bound",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Submission.promote_attains",
+    "source": "Doors/Observation/Submission.lean",
+    "scope": "Submitting fine on any designated set J and the first sufficient pass elsewhere costs at most |J| and leaves exactly 2^|J| messages per output.",
+    "assumptions": "The set J is fixed before the message.",
+    "dependencies": [
+      "SUB-001"
+    ],
+    "implementation_correspondence": "Three-bit replays and proposals in julia/test/recovery.jl."
+  },
+  {
+    "id": "SUB-008",
+    "title": "A single coarse request tests one bit",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Submission.probe_iff",
+    "source": "Doors/Results/Review.lean",
+    "scope": "A proposal with coarse only at i is sufficient exactly when bit i is zero.",
+    "assumptions": "Strict sufficiency at the writes.",
+    "dependencies": [
+      "SUB-001"
+    ],
+    "implementation_correspondence": "Three-bit replays and proposals in julia/test/recovery.jl."
+  },
+  {
+    "id": "SUB-009",
+    "title": "Universal pass review is equivalent to recovery",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Submission.review_iff_recovery",
+    "source": "Doors/Results/Review.lean",
+    "scope": "One Boolean test of the observation and any proposed pass string exists exactly when a decoder of the observation exists.",
+    "assumptions": "The same trusted observation S of the message is used for every proposal. All messages and all pass strings are allowed.",
+    "dependencies": [
+      "SUB-008",
+      "SUB-001"
+    ],
+    "implementation_correspondence": "Every partition of the two-bit inputs in tests/test_evidence.py."
+  },
+  {
+    "id": "SUB-010",
+    "title": "Strict retry histories suffice for universal pass review",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Submission.strict_reviews",
+    "source": "Doors/Results/Review.lean",
+    "scope": "A reviewer of every pass proposal can use only the trusted forward retry flags.",
+    "assumptions": "Read and clear after every room. The empty default for failure is unreachable.",
+    "dependencies": [
+      "SUB-009",
+      "REC-010",
+      "REC-013"
+    ],
+    "implementation_correspondence": "Three-bit replays and proposals in julia/test/recovery.jl."
+  },
+  {
+    "id": "SUB-011",
+    "title": "Which proposals admit review",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Submission.reviewable_iff",
+    "source": "Doors/Results/Review.lean",
+    "scope": "A fixed proposal can be judged on all messages exactly when it requests fine at every hidden write.",
+    "assumptions": "The trusted observation is a complete replay with a fixed public radius policy. The proposal is judged by the strict rule.",
+    "dependencies": [
+      "CRT-010",
+      "CRT-012",
+      "SUB-001"
+    ],
+    "implementation_correspondence": "Three-bit replays and proposals in julia/test/recovery.jl."
+  },
+  {
+    "id": "SUB-012",
+    "title": "Count the reviewable proposals",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Submission.reviewable_count",
+    "source": "Doors/Results/Review.lean",
+    "scope": "If k positions survive, exactly 2^k pass strings have a correct verdict for every input.",
+    "assumptions": "The verdict may depend on the observed history. A fixed proposal must be decidable for every message.",
+    "dependencies": [
+      "SUB-011"
+    ],
+    "implementation_correspondence": "Three-bit replays and proposals in julia/test/recovery.jl."
+  },
+  {
+    "id": "SUB-013",
+    "title": "The reviewable proposals are the outputs of promotion",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Submission.reviewable_range",
+    "source": "Doors/Results/Review.lean",
+    "scope": "The set of reviewable strings equals the range of the policy that designates precisely the hidden positions for fine submission.",
+    "assumptions": "A fixed public radius policy supplies the trusted history.",
+    "dependencies": [
+      "SUB-007",
+      "SUB-011"
+    ],
+    "implementation_correspondence": "Three-bit replays and proposals in julia/test/recovery.jl."
+  },
+  {
+    "id": "SUB-014",
+    "title": "Sharp worst-case cost of reviewable submissions",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Submission.reviewable_budget",
+    "source": "Doors/Results/Review.lean",
+    "scope": "A sender with valid, reviewable outputs on all messages exists within budget t exactly when t is at least n minus the number of retained positions.",
+    "assumptions": "A fixed trusted replay. Charge one per unnecessary fine submission. The sender may depend on the whole message.",
+    "dependencies": [
+      "SUB-013",
+      "SUB-007",
+      "SUB-011"
+    ],
+    "implementation_correspondence": "Three-bit replays and proposals in julia/test/recovery.jl."
   }
 ]

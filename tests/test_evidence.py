@@ -36,6 +36,21 @@ class EvidenceTests(unittest.TestCase):
             self.assertEqual(all_flags_for_history(rs, da)["strict"], (False,)*4 + (True,))
         self.assertEqual(sorted(expected[0]), sorted(expected[1]))
 
+    def test_review_and_recovery(self):
+        # Four labels suffice for every partition of the four inputs.
+        # Include non-coordinate observations such as parity.
+        messages = list(product((0, 1), repeat=2))
+        for labels in product(range(4), repeat=4):
+            recovers = len(set(labels)) == len(messages)
+            reviews = True
+            for proposal in messages:
+                verdicts = {}
+                for observed, bits in zip(labels, messages):
+                    ok = all(bit <= y for bit, y in zip(bits, proposal))
+                    if verdicts.setdefault(observed, ok) != ok:
+                        reviews = False
+            self.assertEqual(reviews, recovers, labels)
+
     def test_support_families(self):
         for n in (1, 2):
             base = path(flagship_word([0]*n))[1:-1]

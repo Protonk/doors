@@ -89,10 +89,11 @@ theorem total (n : ℕ) :
 def Budget (t : ℕ) (send : Message n → Message n) : Prop :=
   ∀ b, allowed b (send b) ∧ excess b (send b) ≤ t
 
-private def cell (J : Finset (Fin n)) (b : Message n) :=
+/-- All messages agreeing with b outside the specified positions. -/
+def cell (J : Finset (Fin n)) (b : Message n) :=
   {c : Message n | ∀ i ∉ J, c i = b i}
 
-private theorem size (J : Finset (Fin n)) (b : Message n) :
+theorem cell_size (J : Finset (Fin n)) (b : Message n) :
     (cell J b).ncard = 2^J.card := by
   let extend := fun (a : J → Bool) (i : Fin n) =>
     if hi : i ∈ J then a ⟨i,hi⟩ else b i
@@ -114,7 +115,7 @@ private theorem size (J : Finset (Fin n)) (b : Message n) :
   rw [eq,Set.ncard_range_of_injective inj,Nat.card_eq_fintype_card,Fintype.card_fun,
       Fintype.card_bool,Fintype.card_coe]
 
-private theorem count_extra (b y : Message n) :
+theorem count_extra (b y : Message n) :
     excess b y = (Finset.univ.filter (fun i => b i = false ∧ y i = true)).card := by
   unfold excess
   trans ∑ i, if b i = false ∧ y i = true then (1:ℕ) else 0
@@ -140,8 +141,37 @@ theorem upper {t : ℕ} {send : Message n → Message n} (h : Budget t send) :
     exact Bool.eq_false_iff.mpr he
   have cost := (h z).2
   rw [count_extra] at cost
-  exact (Set.ncard_le_ncard incl).trans ((size J z).le.trans
+  exact (Set.ncard_le_ncard incl).trans ((cell_size J z).le.trans
     (Nat.pow_le_pow_right (by decide) cost))
+
+/-- Use fine on J, and the first sufficient pass elsewhere. -/
+def promote (J : Finset (Fin n)) (b : Message n) : Message n :=
+  fun i => if i ∈ J then true else b i
+
+theorem promote_attains (J : Finset (Fin n)) :
+    Budget J.card (promote J) ∧
+    ∀ b, {c | promote J c = promote J b}.ncard = 2^J.card := by
+  refine ⟨fun b => ⟨?_,?_⟩,?_⟩
+  · intro i h
+    simp [promote,h]
+  · rw [count_extra]
+    apply Finset.card_le_card
+    intro i hi
+    obtain ⟨_,a,b⟩ := Finset.mem_filter.mp hi
+    simpa [promote,a] using b
+  · intro b
+    have eq : {c | promote J c = promote J b} = cell J b := by
+      ext c
+      constructor
+      · intro e i hi
+        simpa [promote,hi] using congrFun (show promote J c = promote J b from e) i
+      · intro h
+        change promote J c = promote J b
+        funext i
+        by_cases hi : i ∈ J
+        · simp [promote,hi]
+        · simp [promote,hi,h i hi]
+    rw [eq,cell_size]
 
 /-- Always using fine at a fixed set of t writes attains the bound
 simultaneously on every input. -/
@@ -150,27 +180,6 @@ theorem attain (t : ℕ) (ht : t ≤ n) :
       ∀ b, {c | send c = send b}.ncard = 2^t := by
   obtain ⟨J,_,card⟩ := Finset.exists_subset_card_eq
     (s := Finset.univ (α := Fin n)) (show t ≤ _ by simpa using ht)
-  let send := fun (b : Message n) i => if i ∈ J then true else b i
-  refine ⟨send,fun b => ⟨?_,?_⟩,?_⟩
-  · intro i h
-    simp [send,h]
-  · rw [count_extra,← card]
-    apply Finset.card_le_card
-    intro i hi
-    obtain ⟨_,a,b⟩ := Finset.mem_filter.mp hi
-    simpa [send,a] using b
-  · intro b
-    have eq : {c | send c = send b} = cell J b := by
-      ext c
-      constructor
-      · intro e i hi
-        simpa [send,hi] using congrFun (show send c = send b from e) i
-      · intro h
-        change send c = send b
-        funext i
-        by_cases hi : i ∈ J
-        · simp [send,hi]
-        · simp [send,hi,h i hi]
-    rw [eq,size,card]
+  exact ⟨promote J, card ▸ promote_attains J⟩
 
 end Doors.Submission
