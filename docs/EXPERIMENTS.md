@@ -94,29 +94,21 @@ different gaps. Cut the disk along the rightward ray and unroll it into
 a strip. Each column shows one direction from the center. Add up the
 occupied lengths in each column to get a curve called the thickness.
 
-You can fit a curve to a walk or start with a curve and look for a walk
-that follows it. The search and construction examples use the Mitchell
-logarithm error, `log₂(1 + x) − x`, scaled to peak at 1 over one turn.
+The [slab construction](LIMIT.md) starts with a target thickness and
+builds a walk. Its test curve is the Mitchell logarithm error,
+`log₂(1 + x) − x`, scaled to peak at 1 over one turn.
 
-| Command | What to look for |
-|---|---|
-| `python3 -m examples.compare 8 11` | How much the gaps vary among walks of the same length and diameter. |
-| `python3 -m examples.approximate 32 --seed 42` | Where a piecewise linear fit improves when you add a correction table. |
-| `python3 -m examples.search 8 11` | Which eight- and eleven-room walks come closest to the target curve. |
-| `python3 -m examples.convergence --rooms 10000 50000 200000` | How root mean square (RMS) error changes with the room count. |
-| `python3 -m examples.worst --rooms 50000` | Which direction has the largest error for each of two constructions. |
+```sh
+python3 -m examples.convergence --rooms 10000 50000 200000
+python3 -m examples.worst --rooms 50000
+python3 -m examples.worst --neighbors --rooms 15250 230396
+```
 
-The scripts write drawings to the repository’s `out/` directory.
-Use `--help` on any script for its options. Keep `compare.py` and
-`search.py` to short walks since they enumerate every door string.
-
-- Add `--joint` to `approximate.py` or `search.py` to [fit the line and
-  offsets together](APPROXIMATION.md#what-does-freezing-the-line-cost).
-  By default the line stays fixed while the offsets are fitted.
-- Run `python3 -m examples.worst --neighbors --rooms 15250 230396` to
-  [compare nearby slab heights](UNIFORM.md#trying-the-neighboring-heights).
-  The table shows one case where the smaller boundary shift hurts and
-  one where it helps.
+The first command measures root mean square error. The second locates
+the worst direction for each of two constructions. The third
+[compares nearby slab heights](UNIFORM.md#trying-the-neighboring-heights).
+Drawings go to `out/`. See [earlier experiments](HISTORY.md) to rerun
+the radial comparisons, correction tables and short-walk searches.
 
 ## When can rounding change a walk?
 

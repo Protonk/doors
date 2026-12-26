@@ -5,6 +5,10 @@ in a strip column, skipping the gaps. Call this thickness `f(x)`, where
 `x = θ/(2π)` runs from 0 to 1. Its mean is Share. This loses the locations
 of the individual bands and the order of the doors.
 
+The command lines and drawing names below refer to the
+[archived experiments](HISTORY.md#replay). The numerical routines and
+their checks are still part of the Python reference.
+
 ## How simple a baseline works?
 
 ```sh
@@ -13,7 +17,7 @@ python3 -m examples.approximate 32 --seed 42 --knots 4  # try a smaller table
 python3 -m examples.approximate --doors LRRLLRRLLRRLLR # the rectangle below
 ```
 
-Open `out/run-32-42-fit-8.svg`. The top plot shows thickness and two estimates.
+Open `run-32-42-fit-8.svg`. The top plot shows thickness and two estimates.
 The four rows below show signed error on the same scale. Positive means
 the estimate falls short. Shading marks the intervals with largest mean
 squared error (MSE) within each row. The last row uses half-width intervals.
@@ -97,7 +101,7 @@ independent slopes. It can jump at cell boundaries.
 The same search ranks runs against the Mitchell logarithm error
 `log₂(1+x) − x`, scaled to peak at 1. Here x is the fraction of a full
 turn, with due east fixed at zero. There is no fitted phase, gain or
-vertical offset. The drawing `out/run-LRLRRLRRL-match.svg` compares the closest
+vertical offset. The drawing `run-LRLRRLRRL-match.svg` compares the closest
 walk with the target and shows the signed residual.
 
 The nine-room run **LRLRRLRRL** has RMS error 0.2065. It misses some of

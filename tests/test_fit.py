@@ -1,15 +1,12 @@
 from math import fsum, pi, sqrt, tau
 import unittest
-from xml.etree import ElementTree
 
-from examples.approximate import summary, svg
 from doors_core.fit import Cell, cells, experiment, intervals, score
 from doors_core.search import catalog, nearest, wins
 from doors_core.strip import Strip
 from doors_core.targets import mitchell
 from doors_core.thickness import arcs, boundary_profile, has_jump, moments, profile, value
 from doors_core.walk import place, sample, valid_runs
-from examples.search import mitchell_svg
 
 
 class ThicknessTests(unittest.TestCase):
@@ -18,16 +15,11 @@ class ThicknessTests(unittest.TestCase):
         for err in (-1e-16, 0., 1e-16):
             fit = score([Cell(.5, .25, .25+err)], [(.5, .5)])
             self.assertIsNone(fit.rms)
-            row = summary("fine", fit, fit)
-            self.assertIn("RMS below numerical resolution", row)
-            self.assertNotIn("%", row)
-            self.assertNotIn("°", row)
-        p = profile(Strip(place("L")))
-        drawing = svg(p, [fit]*4, ["test"]*4, "test")
-        ElementTree.fromstring(drawing)
-        self.assertIn("RMS below resolution", drawing)
-        self.assertNotIn("less MSE", drawing)
-        self.assertNotIn("#fff1cc", drawing)
+            # The sign survives even when the RMS is unresolved.
+            self.assertEqual(len(fit.losses), 1)
+            self.assertAlmostEqual(fit.losses[0], err, delta=3e-17)
+        resolved = score([Cell(.5, .25, .25 + 1e-8)], [(.5, .5)])
+        self.assertAlmostEqual(resolved.rms, 1e-4)
 
     def test_one_square_fine_grid(self):
         p = profile(Strip(place("L")))
@@ -128,7 +120,6 @@ class SearchTests(unittest.TestCase):
         self.assertEqual(word, nearest(runs, mitchell, 512)[1])
         self.assertAlmostEqual(rms, .2064695)
         self.assertAlmostEqual(rms**2, bias**2 + shape**2)
-        ElementTree.fromstring(mitchell_svg(best))
 
     def test_constant_target(self):
         # Against zero, only the mean square of f remains.
