@@ -33,10 +33,27 @@ function paint(knots,t,r,width){
     }
   }
 }
+function quantized(knots){
+  return knots.map(v=>Math.round(clamp(v)*256));
+}
+function targetAt(profile,t){
+  const [a,d]=spline(profile,Math.cos(t*tau),Math.sin(t*tau));
+  return a/d;
+}
 function walkAt(knots,previous){
-  const tall=plan(knots.map(v=>Math.round(clamp(v)*256)));
+  const tall=plan(quantized(knots));
   if(previous&&previous.tall.size===tall.size&&[...tall].every(k=>previous.tall.has(k)))return previous;
   return {...construct(data,tall),tall};
+}
+// Both views run along the long edge. Depth increases toward the curves,
+// whose heights grow back toward the strip. Keep the starting side of a drag.
+function layout(shortSide){
+  const strip=Math.round(.625*shortSide);
+  const pad=Math.round(.033*shortSide);
+  return {strip,base:shortSide-pad,span:shortSide-strip-2*pad};
+}
+function depthAt(layout,y,curve){
+  return clamp(curve?(layout.base-y)/layout.span:y/layout.strip);
 }
 // Center to rim is squared radius. Keep the periodic direction independent
 // of screen orientation, so a portrait display can use its longer axis.

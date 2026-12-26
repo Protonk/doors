@@ -15,8 +15,9 @@ reader receives only the specified reports.
 [Play the installation](https://protonk.github.io/doors/) or open
 [index.html](index.html) offline. The page itself has no labels or menus.
 Tap to send a pair of lights through the walk. Drag across the short
-dimension to grow or shorten the blocks. Drag along the long dimension
-to turn the disk under the cut. The field drifts back into motion after
+dimension to grow or shorten the blocks. Drag along the strip to turn
+the disk under the cut, or draw directly on the curves to reshape it.
+The field drifts back into motion after
 twelve seconds of rest. Arrow keys turn and shape it, and Space holds
 or resumes the idle animation. With reduced motion the field stays put
 between gestures and the lights respond to touch.
@@ -29,6 +30,15 @@ the physical slab. When a change earlier in the walk renumbers a light's
 room, the light keeps its physical location. If that room disappears,
 the light moves to a nearby surviving room in strip coordinates.
 The layout turns through 90 degrees on a portrait screen.
+
+The **gold** curve follows the same quantized target used to choose
+the blocks. **Turquoise** gives the occupied thickness of the resulting
+walk. Both share the strip's angular cut. Small movements of gold can
+leave turquoise still until a block changes. At each displayed column
+the microscope's ray traversal sums occupied intervals in squared
+relative radius. Closing the gaps preserves their order and slab colors.
+Lift a finger after drawing to see one slice settle into that stack.
+With reduced motion the slice appears in place and fades.
 
 Regenerate the standalone page with
 `julia +1.13.5 --project=julia --startup-file=no --threads=1 julia/lab/build.jl unrolled`.

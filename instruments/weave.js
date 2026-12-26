@@ -44,3 +44,21 @@ function spline(knots,u,v){
   const i=Math.floor(p/d),r=p-i*d;
   return [(d-r)*knots[i%knots.length]+r*knots[(i+1)%knots.length],d*256];
 }
+// Display only. Intersect the ray with successive vertical and horizontal
+// room boundaries, measuring occupied bands in squared-radius coordinates.
+function rayBands(walk,t,fill){
+  const {visit,R}=walk,angle=t*Math.PI*2,u=Math.cos(angle),v=Math.sin(angle);
+  const dx=u>=0?1:-1,dy=v>=0?1:-1,hx=1/Math.abs(u),hy=1/Math.abs(v);
+  let x=u>=0?0:-1,y=0,ex=hx,ey=hy/2,r=0,sum=0;
+  while(r<R){
+    const next=Math.min(ex,ey,R);
+    if(visit(x,y)){
+      const lo=(r/R)**2,hi=(next/R)**2;
+      sum+=hi-lo;if(fill)fill(lo,hi,y);
+    }
+    if(next===ex){ex+=hx;x+=dx}
+    if(next===ey){ey+=hy;y+=dy}
+    r=next;
+  }
+  return sum;
+}

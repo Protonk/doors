@@ -14,6 +14,31 @@ loadModel('unrolled',function(data){
   const knots=turns.map(t=>wave(t,0));
   const original=walkAt(knots);
   assert(original===walkAt(knots,original),'unchanged field');
+  const empty=walkAt(flat(0)),raised=flat(1/256);
+  assert(walkAt(raised,empty)===empty&&targetAt(quantized(raised),.25)===1/256,
+    'target can move under the first block threshold');
+  const profile=quantized(knots);
+  turns.forEach((t,i)=>assert(Math.abs(targetAt(profile,t)-profile[i]/256)<1e-12,'target knot'));
+  for(const size of [390,768,1200]){
+    const box=layout(size);
+    for(const h of [0,.02,.5,.99,1]){
+      assert(Math.abs(depthAt(box,h*box.strip,false)-h)<1e-12,'strip gesture');
+      assert(Math.abs(depthAt(box,box.base-h*box.span,true)-h)<1e-12,'curve gesture');
+    }
+  }
+  // Measure a strip column directly, independently of the ray traversal.
+  for(let i=0;i<48;i++){
+    const t=(i+.5)/48,n=8192;
+    let filled=0,previous=0;
+    const thickness=rayBands(original,t,(lo,hi,y)=>{
+      assert(lo>=previous&&hi>=lo&&hi<=1,'strip order');
+      const id=original.route[roomAt(original,t,(lo+hi)/2)-1];
+      assert(Math.floor(id/original.S)-original.S/2===y,'carried slab color');
+      previous=hi;
+    });
+    for(let j=0;j<n;j++)if(roomAt(original,t,(j+.5)/n))filled++;
+    assert(Math.abs(thickness-filled/n)<.002,'thickness follows the rooms');
+  }
   for(let n=0;n<12;n++){
     const walk=walkAt(turns.map(t=>wave(t,n)));
     const {route,S}=walk;
