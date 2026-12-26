@@ -222,8 +222,8 @@ python3 tools/claims.py show CRT-012
 python3 tools/claims.py show CRT-013
 python3 tools/claims.py show CRT-014
 python3 tools/claims.py show CRT-019
-python3 -m examples.certificate_compare
-python3 -m unittest tests.test_certificate_compare
+python3 -m python.examples.certificate_compare
+python3 -m unittest python.tests.test_certificate_compare
 ```
 
 Python enumerates all messages of lengths one through three for the

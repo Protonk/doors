@@ -3,8 +3,8 @@ import argparse
 import json
 from pathlib import Path
 
-from doors_core.cantor import appraise, hallway, message
-from doors_core.reversal import decisions, history, path, supports
+from python.doors_core.cantor import appraise, hallway, message
+from python.doors_core.reversal import decisions, history, path, supports
 
 
 def reports(disks):

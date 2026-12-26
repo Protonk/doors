@@ -330,7 +330,7 @@ from the repository root. `JULIA` may name a specific executable.
 
 ```sh
 tools/check_formalization.sh
-python3 -m unittest discover -s tests
+python3 -m unittest discover
 julia +1.13.5 --project=julia --startup-file=no --threads=1 julia/test/runtests.jl
 ```
 

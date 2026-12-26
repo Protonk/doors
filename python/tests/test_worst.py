@@ -1,9 +1,9 @@
 import unittest
 from math import pi, tau
 
-from doors_core.targets import mitchell
-from doors_core.weave import weave
-from doors_core.worst import PEAK, axis_error, measure, peak_error
+from ..doors_core.targets import mitchell
+from ..doors_core.weave import weave
+from ..doors_core.worst import PEAK, axis_error, measure, peak_error
 
 
 class WorstTests(unittest.TestCase):

@@ -3,8 +3,8 @@ import json
 from pathlib import Path
 import sys
 
-from doors_core.solid import solid_plan
-from doors_core.weave import at_length, check
+from python.doors_core.solid import solid_plan
+from python.doors_core.weave import at_length, check
 
 
 def words(cases):

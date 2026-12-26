@@ -11,7 +11,7 @@ import re
 import unittest
 from pathlib import Path
 
-from doors_core.weave import layout, plan
+from python.doors_core.weave import layout, plan
 
 
 PAGE = Path(__file__).parents[1] / "docs" / "figures" / "breath.html"

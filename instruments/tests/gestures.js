@@ -1,4 +1,4 @@
-// Run in the Unrolled page's console or through tests/instruments.js.
+// Run in the Unrolled page's console or through instruments/tests/instruments.js.
 // Synchronous synthetic gestures, in coordinates relative to the long edge.
 (()=>{
   const check=(ok,why)=>{if(!ok)throw Error(why)};

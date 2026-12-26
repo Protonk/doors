@@ -2,8 +2,8 @@
 
 import argparse
 
-from examples import output_path
-from doors_core.walk import measure, sample
+from . import output_path
+from ..doors_core.walk import measure, sample
 
 
 def svg(rooms, doors, seed):

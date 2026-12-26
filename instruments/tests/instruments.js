@@ -30,7 +30,7 @@ function exercisePage(width,height,reduced){
   const handlers={};
   const page=new Function('window','document','innerWidth','innerHeight','devicePixelRatio',
     'matchMedia','requestAnimationFrame','assert','handlers',
-    script+';\n'+readText('tests/gestures.js')+';\n('+checkReturn.toString()+')()');
+    script+';\n'+readText('instruments/tests/gestures.js')+';\n('+checkReturn.toString()+')()');
   page({addEventListener:(name,handler)=>handlers[name]=handler},doc,width,height,2,
     ()=>({matches:reduced,addEventListener:noop}),()=>1,assert,handlers);
 }

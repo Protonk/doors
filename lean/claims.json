@@ -310,7 +310,7 @@
       "GEO-001",
       "GEO-004"
     ],
-    "implementation_correspondence": "julia/src/Cantor.jl and tests/test_cantor.py"
+    "implementation_correspondence": "julia/src/Cantor.jl and python/tests/test_cantor.py"
   },
   {
     "id": "CAN-002",
@@ -338,7 +338,7 @@
     "dependencies": [
       "CAN-001"
     ],
-    "implementation_correspondence": "forks and tests/test_cantor.py"
+    "implementation_correspondence": "forks and python/tests/test_cantor.py"
   },
   {
     "id": "CAN-004",
@@ -352,7 +352,7 @@
     "dependencies": [
       "GEO-001"
     ],
-    "implementation_correspondence": "tests/test_cantor.py"
+    "implementation_correspondence": "python/tests/test_cantor.py"
   },
   {
     "id": "CAN-005",
@@ -564,7 +564,7 @@
     "dependencies": [
       "CAN-002"
     ],
-    "implementation_correspondence": "tests/test_cantor.py"
+    "implementation_correspondence": "python/tests/test_cantor.py"
   },
   {
     "id": "CAN-021",
@@ -578,7 +578,7 @@
     "dependencies": [
       "CAN-003"
     ],
-    "implementation_correspondence": "tests/test_cantor.py"
+    "implementation_correspondence": "python/tests/test_cantor.py"
   },
   {
     "id": "CAN-022",
@@ -592,7 +592,7 @@
     "dependencies": [
       "CAN-006"
     ],
-    "implementation_correspondence": "tests/test_cantor.py"
+    "implementation_correspondence": "python/tests/test_cantor.py"
   },
   {
     "id": "CRT-001",
@@ -604,7 +604,7 @@
     "scope": "All three tests coincide on the exact distance lattice.",
     "assumptions": "Even m. Four times the squared distance is 2 modulo 8.",
     "dependencies": [],
-    "implementation_correspondence": "Compare julia/src/Recovery.jl with examples/certificate_compare.py."
+    "implementation_correspondence": "Compare julia/src/Recovery.jl with python/doors_core/certificates.py."
   },
   {
     "id": "CRT-002",
@@ -619,7 +619,7 @@
       "CRT-001",
       "ARI-011"
     ],
-    "implementation_correspondence": "Compare julia/src/Recovery.jl with examples/certificate_compare.py."
+    "implementation_correspondence": "Compare julia/src/Recovery.jl with python/doors_core/certificates.py."
   },
   {
     "id": "CRT-003",
@@ -648,7 +648,7 @@
       "CRT-002",
       "ARI-002"
     ],
-    "implementation_correspondence": "Compare julia/src/Recovery.jl with examples/certificate_compare.py."
+    "implementation_correspondence": "Compare julia/src/Recovery.jl with python/doors_core/certificates.py."
   },
   {
     "id": "CRT-005",
@@ -662,7 +662,7 @@
     "dependencies": [
       "CRT-002"
     ],
-    "implementation_correspondence": "Compare julia/src/Recovery.jl with examples/certificate_compare.py."
+    "implementation_correspondence": "Compare julia/src/Recovery.jl with python/doors_core/certificates.py."
   },
   {
     "id": "CRT-006",
@@ -676,7 +676,7 @@
     "dependencies": [
       "ARI-002"
     ],
-    "implementation_correspondence": "Compare julia/src/Recovery.jl with examples/certificate_compare.py."
+    "implementation_correspondence": "Compare julia/src/Recovery.jl with python/doors_core/certificates.py."
   },
   {
     "id": "CRT-007",
@@ -688,7 +688,7 @@
     "scope": "First-pass success with a single upward rounding and the inclusive m+1 cut.",
     "assumptions": "Contained corner. Sufficient exponent range.",
     "dependencies": [],
-    "implementation_correspondence": "Compare julia/src/Recovery.jl with examples/certificate_compare.py."
+    "implementation_correspondence": "Compare julia/src/Recovery.jl with python/doors_core/certificates.py."
   },
   {
     "id": "CRT-008",
@@ -703,7 +703,7 @@
       "ARI-005",
       "CRT-002"
     ],
-    "implementation_correspondence": "Compare julia/src/Recovery.jl with examples/certificate_compare.py."
+    "implementation_correspondence": "Compare julia/src/Recovery.jl with python/doors_core/certificates.py."
   },
   {
     "id": "CRT-009",
@@ -718,7 +718,7 @@
       "CRT-008",
       "ARI-005"
     ],
-    "implementation_correspondence": "Compare julia/src/Recovery.jl with examples/certificate_compare.py."
+    "implementation_correspondence": "Compare julia/src/Recovery.jl with python/doors_core/certificates.py."
   },
   {
     "id": "CRT-010",
@@ -735,7 +735,7 @@
       "REC-024",
       "REC-025"
     ],
-    "implementation_correspondence": "Compare julia/src/Recovery.jl with examples/certificate_compare.py."
+    "implementation_correspondence": "Compare julia/src/Recovery.jl with python/doors_core/certificates.py."
   },
   {
     "id": "CRT-011",
@@ -752,7 +752,7 @@
       "REC-021",
       "REC-025"
     ],
-    "implementation_correspondence": "Compare julia/src/Recovery.jl with examples/certificate_compare.py."
+    "implementation_correspondence": "Compare julia/src/Recovery.jl with python/doors_core/certificates.py."
   },
   {
     "id": "CRT-012",
@@ -809,7 +809,7 @@
     "dependencies": [
       "CRT-012"
     ],
-    "implementation_correspondence": "Compare julia/src/Recovery.jl with examples/certificate_compare.py."
+    "implementation_correspondence": "Compare julia/src/Recovery.jl with python/doors_core/certificates.py."
   },
   {
     "id": "CRT-016",
@@ -823,7 +823,7 @@
     "dependencies": [
       "CRT-010"
     ],
-    "implementation_correspondence": "Finite equation check in tests/test_certificate_compare.py."
+    "implementation_correspondence": "Finite equation check in python/tests/test_certificate_compare.py."
   },
   {
     "id": "CRT-017",
@@ -1099,7 +1099,7 @@
       "GEO-002",
       "GEO-011"
     ],
-    "implementation_correspondence": "Compare enumerated corner supports in doors_core/reversal.py."
+    "implementation_correspondence": "Compare enumerated corner supports in python/doors_core/reversal.py."
   },
   {
     "id": "GEO-019",
@@ -1113,7 +1113,7 @@
     "dependencies": [
       "GEO-007"
     ],
-    "implementation_correspondence": "Compare enumerated corner supports in doors_core/reversal.py."
+    "implementation_correspondence": "Compare enumerated corner supports in python/doors_core/reversal.py."
   },
   {
     "id": "GEO-020",
@@ -1128,7 +1128,7 @@
       "GEO-003",
       "GEO-008"
     ],
-    "implementation_correspondence": "Compare enumerated corner supports in doors_core/reversal.py."
+    "implementation_correspondence": "Compare enumerated corner supports in python/doors_core/reversal.py."
   },
   {
     "id": "GEO-021",
@@ -1142,7 +1142,7 @@
     "dependencies": [
       "GEO-019"
     ],
-    "implementation_correspondence": "Compare enumerated corner supports in doors_core/reversal.py."
+    "implementation_correspondence": "Compare enumerated corner supports in python/doors_core/reversal.py."
   },
   {
     "id": "JUL-001",
@@ -1182,7 +1182,7 @@
     "dependencies": [
       "REV-009"
     ],
-    "implementation_correspondence": "Compare doors_core.walk.valid_runs and the L-lattice counts in tests/test_evidence.py."
+    "implementation_correspondence": "Compare python.doors_core.walk.valid_runs and the L-lattice counts in tests/test_evidence.py."
   },
   {
     "id": "OBS-001",
@@ -1249,7 +1249,7 @@
       "REC-014",
       "OBS-006"
     ],
-    "implementation_correspondence": "Compare enumerated corner supports in doors_core/reversal.py."
+    "implementation_correspondence": "Compare enumerated corner supports in python/doors_core/reversal.py."
   },
   {
     "id": "OBS-006",
@@ -1794,7 +1794,7 @@
       "GEO-021",
       "REC-024"
     ],
-    "implementation_correspondence": "Compare enumerated corner supports in doors_core/reversal.py."
+    "implementation_correspondence": "Compare enumerated corner supports in python/doors_core/reversal.py."
   },
   {
     "id": "REC-033",
@@ -1808,7 +1808,7 @@
     "dependencies": [
       "GEO-018"
     ],
-    "implementation_correspondence": "Compare enumerated corner supports in doors_core/reversal.py."
+    "implementation_correspondence": "Compare enumerated corner supports in python/doors_core/reversal.py."
   },
   {
     "id": "REC-034",
@@ -1822,7 +1822,7 @@
     "dependencies": [
       "GEO-018"
     ],
-    "implementation_correspondence": "Compare enumerated corner supports in doors_core/reversal.py."
+    "implementation_correspondence": "Compare enumerated corner supports in python/doors_core/reversal.py."
   },
   {
     "id": "REC-035",
@@ -1840,7 +1840,7 @@
       "REC-034",
       "REC-021"
     ],
-    "implementation_correspondence": "Compare enumerated corner supports in doors_core/reversal.py."
+    "implementation_correspondence": "Compare enumerated corner supports in python/doors_core/reversal.py."
   },
   {
     "id": "REC-036",
@@ -1855,7 +1855,7 @@
       "GEO-019",
       "REC-035"
     ],
-    "implementation_correspondence": "Compare enumerated corner supports in doors_core/reversal.py."
+    "implementation_correspondence": "Compare enumerated corner supports in python/doors_core/reversal.py."
   },
   {
     "id": "REC-037",
@@ -1882,7 +1882,7 @@
     "scope": "Reverse order and exchange turns, including the exit turn.",
     "assumptions": "Any turn word, including the empty word.",
     "dependencies": [],
-    "implementation_correspondence": "tests/test_reversal.py"
+    "implementation_correspondence": "python/tests/test_reversal.py"
   },
   {
     "id": "REV-002",
@@ -1924,7 +1924,7 @@
     "dependencies": [
       "REV-001"
     ],
-    "implementation_correspondence": "tests/test_reversal.py"
+    "implementation_correspondence": "python/tests/test_reversal.py"
   },
   {
     "id": "REV-005",
@@ -2110,7 +2110,7 @@
     "dependencies": [
       "REV-003"
     ],
-    "implementation_correspondence": "julia/src/Reversal.jl and tests/test_reversal.py"
+    "implementation_correspondence": "julia/src/Reversal.jl and python/tests/test_reversal.py"
   },
   {
     "id": "REV-019",

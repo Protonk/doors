@@ -46,7 +46,7 @@ Reproduce the last column with the Python reference.
 ```sh
 python3 - <<'PY'
 from fractions import Fraction
-from doors_core.weave import weave
+from python.doors_core.weave import weave
 for i in (-1, 0, 1):
     g = Fraction(52, 11833) + Fraction(i, 2**80)
     print(len(weave(7, lambda x: float(g))[0]))

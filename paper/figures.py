@@ -4,9 +4,9 @@ from math import sqrt
 from reportlab.graphics.shapes import Circle, Drawing, Line, PolyLine, Rect, String
 from reportlab.lib.colors import HexColor, white
 
-from doors_core.reversal import history, path
-from doors_core.walk import corners, squared_distance
-from examples.certificate_compare import flagship_word
+from python.doors_core.reversal import history, path
+from python.doors_core.walk import corners, squared_distance
+from python.doors_core.certificates import flagship_word
 
 WIDTH = 462
 INK, TEAL, RED = map(HexColor, ("#173339", "#007369", "#bd4225"))

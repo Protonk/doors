@@ -5,11 +5,8 @@ directed rounding after each displayed operation. It is not a machine-format
 emulator.
 """
 
-from itertools import product
-
-from doors_core.intervals import distance, outward
-from doors_core.reversal import history, path
-from doors_core.walk import corners, squared_distance
+from .intervals import distance, outward
+from .walk import corners, squared_distance
 
 
 def detour_bounds(t, upper, p):
@@ -94,14 +91,3 @@ def flagship_word(bits):
     turns = ["RRLRLRLLRL" + ("RLLR" if bit else "LRRL") for bit in bits]
     tail = "RLRRL" + "RRLL" * (4 * len(bits) + 2) + "RL"
     return approach + bridge.join(turns) + tail
-
-
-if __name__ == "__main__":
-    print("word    strict  closed    wide   once<  once<=   (distinct full histories)")
-    for n in (1, 2, 3):
-        seen = {}
-        for bits in product((0, 1), repeat=n):
-            rooms = path(flagship_word(bits))[1:-1]
-            for mode, flags in all_flags_for_history(rooms, history(rooms)).items():
-                seen.setdefault(mode, set()).add(flags)
-        print(f"{n} bits", *(f"{len(rows):7}" for rows in seen.values()))

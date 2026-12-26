@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import unittest
 
-from doors_core.reversal import decisions, history, path, summarize
+from python.doors_core.reversal import decisions, history, path, summarize
 
 
 def shape(rooms):

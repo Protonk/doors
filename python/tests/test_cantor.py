@@ -3,15 +3,15 @@ from itertools import combinations, product
 import unittest
 from xml.etree import ElementTree
 
-from examples.cantor import DEFAULT, FIGURES, data_script, message_svg
+from ..examples.cantor import DEFAULT, FIGURES, data_script, message_svg
 
-from doors_core.cantor import (
+from ..doors_core.cantor import (
     appraise, candidates, check_instrument, counters, decode, distinguishing_omissions,
     forks, hallway, message, obstruction, pooled_walk, recover_pair, samples,
     signal, staircase, travel, weights,
 )
-from doors_core.reversal import history, path, supports
-from doors_core.walk import corners, enclosing_circle, place, squared_distance
+from ..doors_core.reversal import history, path, supports
+from ..doors_core.walk import corners, enclosing_circle, place, squared_distance
 
 
 UP = "RLLRRLRRLRLLRRLLRLRRLRRLLR"

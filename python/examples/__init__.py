@@ -1,9 +1,10 @@
-"""Run the Python experiments with python3 -m examples.<name> from the root."""
+"""Run the Python experiments with python3 -m python.examples.<name> from the root."""
 
 from pathlib import Path
 
 
-OUTPUT = Path(__file__).resolve().parents[1] / "out"
+ROOT = Path(__file__).resolve().parents[2]
+OUTPUT = ROOT / "out"
 
 
 def output_path(name):

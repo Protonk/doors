@@ -5,16 +5,16 @@ import json
 from itertools import combinations
 from pathlib import Path
 
-from doors_core.cantor import (
+from ..doors_core.cantor import (
     appraise, candidates, check_instrument, counters, decode, forks, hallway, message,
     recover_pair, samples, signal, travel, weights,
 )
-from doors_core.reversal import supports
-from doors_core.walk import place
-from examples import OUTPUT
-from examples.reversal import GRID, MUTED, PURPLE, TEAL, dot, line, text
+from ..doors_core.reversal import supports
+from ..doors_core.walk import place
+from . import OUTPUT, ROOT
+from .reversal import GRID, MUTED, PURPLE, TEAL, dot, line, text
 
-FIGURES = Path(__file__).resolve().parents[1] / "docs" / "figures"
+FIGURES = ROOT / "docs" / "figures"
 DEFAULT = "101100100101"
 
 

@@ -2,7 +2,7 @@ from itertools import product
 from math import isqrt
 import unittest
 
-from examples.certificate_compare import (
+from ..doors_core.certificates import (
     detour_transcript,
     detour_bounds,
     corner_retries,
@@ -12,7 +12,7 @@ from examples.certificate_compare import (
     all_flags_for_history,
     middle_expected,
 )
-from doors_core.reversal import history, path
+from ..doors_core.reversal import history, path
 
 
 class CertificateComparisonTests(unittest.TestCase):

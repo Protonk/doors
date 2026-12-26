@@ -9,8 +9,8 @@ Take the 72 valid eleven-room sequences with squared diameter 40. Their
 rooms all occupy **35.01%** of the enclosing disk. Draw these two extremes.
 
 ```sh
-python3 -m examples.unroll --doors LLRRLLRRLLR
-python3 -m examples.unroll --doors RRLRLRRLRLR
+python3 -m python.examples.unroll --doors LLRRLLRRLLR
+python3 -m python.examples.unroll --doors RRLRLRRLRLR
 ```
 
 From the disk center, extend each ray to the farthest room it hits. Fill
@@ -56,7 +56,7 @@ The squared radius makes strip area equal to disk area divided by πR²,
 since |dx dy| = r dr dθ / (πR²). The purple fraction is exactly
 **Share = n / (πR²)**. Each room contributes equally.
 
-[strip.py](../doors_core/strip.py) splits at every corner direction and the four axes.
+[strip.py](../python/doors_core/strip.py) splits at every corner direction and the four axes.
 Within each sector the order of walls is fixed. Two rays and a wall form
 a triangle, so subtracting two triangle areas measures a band exactly.
 The center, squared radius and these areas use fractions. The SVG samples the
@@ -76,9 +76,9 @@ measured from the center. Each side contributes 81/125 in the limit, but
 the union covers positions 0 through 5 and has thickness 121/125. This
 is an isolated spike. A jump requires unequal one-sided limits.
 
-    >>> from doors_core.walk import place
-    >>> from doors_core.strip import Strip
-    >>> from doors_core.thickness import closed_axis, has_jump, profile
+    >>> from python.doors_core.walk import place
+    >>> from python.doors_core.strip import Strip
+    >>> from python.doors_core.thickness import closed_axis, has_jump, profile
     >>> rooms = place("LLRLRRLRLLRRLRLLRLRL")
     >>> s = Strip(rooms)
     >>> has_jump(profile(s))
@@ -100,8 +100,8 @@ runs can take a while because most attempts fail.
 
 ## Explore in Python
 
-    >>> from doors_core.walk import diameter, place, valid_runs
-    >>> from doors_core.strip import Strip
+    >>> from python.doors_core.walk import diameter, place, valid_runs
+    >>> from python.doors_core.strip import Strip
     >>> sum(diameter(rooms) <= 5 for doors, rooms in valid_runs(8))
     28
     >>> s = Strip(place("RRLRRLRR"))
@@ -109,6 +109,6 @@ runs can take a while because most attempts fail.
     20 8 1 0
 
 `place` returns the ordered room centers or `None` for a blocked run.
-`doors_core.walk.measure(rooms)` returns the pair `(D, Share)`. For individual angular
+`python.doors_core.walk.measure(rooms)` returns the pair `(D, Share)`. For individual angular
 sectors, `s.sectors` gives the bounding rays and `sector.bands` lists the
 rooms in order of increasing distance from the center.

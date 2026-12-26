@@ -107,8 +107,8 @@ The WAV is a fallback and can also be heard on its own.
 julia +1.13.5 --project=julia --startup-file=no --threads=1 julia/lab/build.jl breath --check
 node instruments/breath-preview.mjs --check
 python3 -m unittest tests.test_breath
-node tests/breath-sound.js
-node tests/breath-columns.js --full
+node instruments/tests/breath-sound.js
+node instruments/tests/breath-columns.js --full
 ```
 
 The Python check reconstructs rooms independently from the exported

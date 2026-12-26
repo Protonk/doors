@@ -6,9 +6,9 @@ import re
 import unittest
 import xml.etree.ElementTree as ET
 
-from doors_core.reversal import history, path
-from doors_core.walk import corners, squared_distance
-from examples.certificate_compare import all_flags_for_history, flagship_word
+from python.doors_core.reversal import history, path
+from python.doors_core.walk import corners, squared_distance
+from python.doors_core.certificates import all_flags_for_history, flagship_word
 
 ROOT = Path(__file__).resolve().parents[1]
 TEXT = ET.parse(ROOT / "paper/doors.xml")

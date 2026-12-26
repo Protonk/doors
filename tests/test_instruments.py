@@ -7,9 +7,9 @@ from math import ceil, floor
 from pathlib import Path
 import unittest
 
-from doors_core.reversal import history
-from doors_core.walk import corners, squared_distance
-from doors_core.weave import counts, layout, weave
+from python.doors_core.reversal import history
+from python.doors_core.walk import corners, squared_distance
+from python.doors_core.weave import counts, layout, weave
 
 
 def data(name):

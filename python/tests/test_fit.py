@@ -1,12 +1,12 @@
 from math import fsum, pi, sqrt, tau
 import unittest
 
-from doors_core.fit import Cell, cells, experiment, intervals, score
-from doors_core.search import catalog, nearest, wins
-from doors_core.strip import Strip
-from doors_core.targets import mitchell
-from doors_core.thickness import arcs, boundary_profile, has_jump, moments, profile, value
-from doors_core.walk import place, sample, valid_runs
+from ..doors_core.fit import Cell, cells, experiment, intervals, score
+from ..doors_core.search import catalog, nearest, wins
+from ..doors_core.strip import Strip
+from ..doors_core.targets import mitchell
+from ..doors_core.thickness import arcs, boundary_profile, has_jump, moments, profile, value
+from ..doors_core.walk import place, sample, valid_runs
 
 
 class ThicknessTests(unittest.TestCase):

@@ -35,8 +35,8 @@ uses the freedom to fill the entire interior of the disk.
 ## See the construction
 
 ```sh
-python3 -m examples.convergence
-python3 -m examples.convergence --rooms 10000 50000 200000
+python3 -m python.examples.convergence
+python3 -m python.examples.convergence --rooms 10000 50000 200000
 ```
 
 Open `out/run-convergence.svg` and `out/run-fixed.svg`. The top row draws the rooms
@@ -124,7 +124,7 @@ rays remain very wrong.
 
 ### 2. Make one turning walk with switchable blocks
 
-[weave.py](../doors_core/weave.py) uses an odd height b ≥ 7. Store each room center
+[weave.py](../python/doors_core/weave.py) uses an odd height b ≥ 7. Store each room center
 (x + 1/2, y) as the integer pair (x, y). The prescribed center of the
 disk is the origin in physical coordinates.
 

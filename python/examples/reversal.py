@@ -3,10 +3,10 @@
 import argparse
 from math import dist, sqrt
 
-from examples import output_path
-from doors_core.reversal import (census, contacts, decisions, history, knowledge,
+from . import output_path
+from ..doors_core.reversal import (census, contacts, decisions, history, knowledge,
                                  matching_walks, path, reverse, summarize, supports)
-from examples.unroll import COLORS, INK, RED, text
+from .unroll import COLORS, INK, RED, text
 
 EXAMPLES = ("LLR", "LRLLRRL", "LLRLLRLLRLR", "RRLRRLRRLRLRRLRLR")
 

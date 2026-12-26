@@ -16,15 +16,15 @@ separate experiments. GitHub displays the HTML source. For a single
 file to open in a browser, run the first command below.
 
 ```sh
-python3 -m examples.cantor --html
-python3 -m examples.cantor --message 000
-python3 -m examples.cantor --message 1001101 --html out/run-custom.html
-python3 -m examples.cantor --check
-python3 -m unittest tests.test_cantor
+python3 -m python.examples.cantor --html
+python3 -m python.examples.cantor --message 000
+python3 -m python.examples.cantor --message 1001101 --html out/run-custom.html
+python3 -m python.examples.cantor --check
+python3 -m unittest python.tests.test_cantor
 ```
 
-[The calculations](../doors_core/cantor.py) use Python's standard library.
-[The command line](../examples/cantor.py) also regenerates the checked-in SVG and
+[The calculations](../python/doors_core/cantor.py) use Python's standard library.
+[The command line](../python/examples/cantor.py) also regenerates the checked-in SVG and
 browser data with `--figures`. The browser switches between exact answers
 computed in Python. Only drawing coordinates and chart values use floats.
 The [measurement notes](SENSING.md) cover the 24 counters, a two-report
@@ -64,7 +64,7 @@ being right, staying right and knowing. Here the reader faces a different
 inverse problem. Knowing a numerical answer is permanent can leave the
 path that produced it completely ambiguous.
 
-The [existing exact disk routine](../doors_core/walk.py) uses square
+The [existing exact disk routine](../python/doors_core/walk.py) uses square
 corners. We can discard all but the leftmost and rightmost retained
 square on each horizontal line of centers, then do the same vertically.
 Every intermediate square lies in the convex hull of the two ends. This is just a shortcut for computing a

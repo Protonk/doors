@@ -4,8 +4,8 @@ from pathlib import Path
 import unittest
 from xml.etree import ElementTree
 
-from doors_core.reversal import history, path
-from doors_core.walk import corners, squared_distance
+from python.doors_core.reversal import history, path
+from python.doors_core.walk import corners, squared_distance
 
 
 class RecoveryTests(unittest.TestCase):

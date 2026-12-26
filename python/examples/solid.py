@@ -3,12 +3,12 @@
 import argparse
 from math import pi, sqrt
 
-from examples.convergence import footprint
-from examples import output_path
-from doors_core.solid import MIN_ROOMS, inner_radius2, solid_plan
-from doors_core.walk import enclosing_circle, valid_runs
-from doors_core.weave import check, counts, layout, weave
-from examples.unroll import COLORS, INK, text
+from .convergence import footprint
+from . import output_path
+from ..doors_core.solid import MIN_ROOMS, inner_radius2, solid_plan
+from ..doors_core.walk import enclosing_circle, valid_runs
+from ..doors_core.weave import check, counts, layout, weave
+from .unroll import COLORS, INK, text
 
 
 def survey():

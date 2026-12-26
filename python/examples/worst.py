@@ -3,11 +3,11 @@
 import argparse
 from math import degrees, sqrt
 
-from examples.convergence import footprint
-from examples import output_path
-from doors_core.weave import at_length, neighbor_plans, smallest_shift, weave
-from doors_core.worst import measure
-from examples.unroll import INK, RED, text
+from .convergence import footprint
+from . import output_path
+from ..doors_core.weave import at_length, neighbor_plans, smallest_shift, weave
+from ..doors_core.worst import measure
+from .unroll import INK, RED, text
 
 
 def panel(rooms, r2, peaks, uniform):

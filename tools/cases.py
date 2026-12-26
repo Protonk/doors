@@ -21,10 +21,10 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "tests" / "lean-cases.json"
 sys.path.insert(0, str(ROOT))
-from doors_core.cantor import message
-from doors_core.intervals import distance
-from doors_core.reversal import history, path, supports
-from doors_core.walk import corners, place
+from python.doors_core.cantor import message
+from python.doors_core.intervals import distance
+from python.doors_core.reversal import history, path, supports
+from python.doors_core.walk import corners, place
 
 
 def pair(q):

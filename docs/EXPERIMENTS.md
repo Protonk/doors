@@ -1,9 +1,8 @@
 # Experiment guide
 
-Run the Python examples as modules from the repository root. They use
-[doors_core](../doors_core/) for the calculations. The former root scripts
-now live in [examples](../examples/). For instance, `python3 -m examples.walk`
-draws a sample and `python3 -m examples.cantor` runs the omission experiment.
+Run the [Python examples](../python/examples/) from the repository root.
+They use the [reference library](../python/) and write local drawings to
+`out/`.
 
 Start with [arithmetic recovery](RECOVERY.md) for the one-bit question.
 The [diagnostics experiments](DIAGNOSTICS.md) also cover inexact addition
@@ -20,23 +19,23 @@ Run these commands from the repository root with Python 3.8 or later.
 Only the standard library is needed.
 
 ```sh
-python3 -m examples.walk 32 --seed 42
-python3 -m examples.unroll 32 --seed 42
+python3 -m python.examples.walk 32 --seed 42
+python3 -m python.examples.unroll 32 --seed 42
 ```
 
 Open `out/run-32-42.svg` and `out/run-32-42-strip.svg` in a browser. The second
 drawing shows the same walk, its gaps, and the strip. To try a specific
-walk, run `python3 -m examples.unroll --doors LLRRLLRRLLR`. The [strip notes](STRIP.md)
+walk, run `python3 -m python.examples.unroll --doors LLRRLLRRLLR`. The [strip notes](STRIP.md)
 pair it with another eleven-room walk of the same diameter.
 
 ## Fill a disk
 
 How much of its smallest enclosing disk can a walk cover? Run
-`python3 -m examples.solid` to [compare two walks](figures/solid.svg) with
+`python3 -m python.examples.solid` to [compare two walks](figures/solid.svg) with
 37,920 rooms each. Crossing the disk in pairs of rows raises the occupied
 fraction from 75.50% to 96.90%. The [solid disk notes](SOLID.md)
 show why the best possible shortfall falls on the scale of 1/√n.
-Use `python3 -m examples.solid --rooms 50000` to check a particular length.
+Use `python3 -m python.examples.solid --rooms 50000` to check a particular length.
 
 ## Walk it backwards
 
@@ -52,7 +51,7 @@ meet at room 31, then switch silhouettes to compare the same arrival.
 The [notes on the dozen](REVERSAL.md#the-doors-dozen) explain the
 selection and the gold trails.
 
-Run `python3 -m examples.reversal --doors LLRLLRLLRLR --history` to see the same
+Run `python3 -m python.examples.reversal --doors LLRLLRLLRLR --history` to see the same
 eleven rooms from both ends. The walker faces four compulsory turns
 going out and two coming back. The enclosing radius follows exactly
 the same sequence in both directions.
@@ -78,12 +77,12 @@ visit 16 to see when the two disks agree again. To make a standalone
 page with your own message, run
 
 ```sh
-python3 -m examples.cantor --message 1011001 --html
+python3 -m python.examples.cantor --message 1011001 --html
 ```
 
 The [measurement notes](SENSING.md) ask how few reports the reader
 needs and what happens when measurements are noisy. Run
-`python3 -m examples.cantor --check` to reproduce the short-walk enumeration
+`python3 -m python.examples.cantor --check` to reproduce the short-walk enumeration
 and test both instruments on all 2,081 messages with at most two
 upstairs detours among 64.
 
@@ -99,9 +98,9 @@ builds a walk. Its test curve is the Mitchell logarithm error,
 `log₂(1 + x) − x`, scaled to peak at 1 over one turn.
 
 ```sh
-python3 -m examples.convergence --rooms 10000 50000 200000
-python3 -m examples.worst --rooms 50000
-python3 -m examples.worst --neighbors --rooms 15250 230396
+python3 -m python.examples.convergence --rooms 10000 50000 200000
+python3 -m python.examples.worst --rooms 50000
+python3 -m python.examples.worst --neighbors --rooms 15250 230396
 ```
 
 The first command measures root mean square error. The second locates

@@ -20,9 +20,9 @@ remains open.
 ## Reproduce the comparison
 
 ```sh
-python3 -m examples.solid
-python3 -m examples.solid --rooms 37920 50000 230396
-python3 -m unittest tests.test_weave tests.test_cases
+python3 -m python.examples.solid
+python3 -m python.examples.solid --rooms 37920 50000 230396
+python3 -m unittest python.tests.test_weave tests.test_cases
 ```
 
 The first command checks every twelve-letter word, compares odd slab
@@ -46,14 +46,14 @@ within each row. These are examples of the two algorithms.
 | 41 | 8,400,636 | 0.940149 | 2.453896 | 0.997722 |
 | 61 | 41,906,876 | 0.960584 | 2.404392 | 0.999000 |
 
-The [paired-row planner](../doors_core/solid.py) uses only integers
+The [paired-row planner](../python/doors_core/solid.py) uses only integers
 to decide which rooms to visit. It returns the exact squared radius.
 Coordinates follow the weave convention, with disk center (−½, 0) in
 stored coordinates. The first step into room 1 is north. Translate room
 1 to (0,0) to get the usual Doors frame.
 
-    >>> from doors_core.solid import solid_plan, inner_radius2
-    >>> from doors_core.weave import check
+    >>> from python.doors_core.solid import solid_plan, inner_radius2
+    >>> from python.doors_core.weave import check
     >>> rooms, r2 = solid_plan(37920).build()
     >>> len(check(rooms)), 4*r2
     (37920, Fraction(49825, 1))

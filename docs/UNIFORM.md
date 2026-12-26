@@ -34,9 +34,9 @@ the target is almost zero. At 50,000 rooms the largest error is 0.9350
 near 0.500°, almost twice the error at 0°.
 
 ```sh
-python3 -m examples.worst                   # compare at fixed slab heights
-python3 -m examples.worst --rooms 50000     # write out/run-worst-50000.svg
-python3 -m examples.worst --rooms 10000 50000 200000
+python3 -m python.examples.worst                   # compare at fixed slab heights
+python3 -m python.examples.worst --rooms 50000     # write out/run-worst-50000.svg
+python3 -m python.examples.worst --rooms 10000 50000 200000
 ```
 
 | Rooms | Original worst error | New worst error | New worst direction |
@@ -51,7 +51,7 @@ steps, and matching a prescribed count changes which blocks are tall.
 At 200,000 rooms the new profile has thickness 0.4185 due east. Without
 the length adjustment it is zero there.
 
-[worst.py](../doors_core/worst.py) checks both one-sided limits at sector boundaries.
+[worst.py](../python/doors_core/worst.py) checks both one-sided limits at sector boundaries.
 On each arc it splits at extrema of the target and at stationary points
 of A sec² θ + B csc² θ, where tan⁴ θ = B/A when both terms are present.
 On a monotone piece each function lies between its endpoint values.
@@ -64,7 +64,7 @@ this construction.
 
 ## Construction
 
-Use [weave.py](../doors_core/weave.py) with `uniform=True`. Supply the target as a
+Use [weave.py](../python/doors_core/weave.py) with `uniform=True`. Supply the target as a
 function of turns and give its mean over one turn. The code trusts that
 mean. An explicit `mean=1` in `at_length` declares the constant solid
 target and uses [paired rows](SOLID.md), bypassing the slab planner.
@@ -75,7 +75,7 @@ machine epsilons. Larger excursions and nonfinite values raise an error.
 This example aims for two peaks, one due east and the other due west.
 
     >>> from math import cos, tau
-    >>> from doors_core.weave import at_length, word
+    >>> from python.doors_core.weave import at_length, word
     >>> rooms, r2 = at_length(50000, lambda x: (1 + cos(2*tau*x))/2, mean=.5, uniform=True)
     >>> len(word(rooms))
     50000
@@ -192,7 +192,7 @@ b = 17 is infeasible and the default switches to b = 19.
 Try the default height and its feasible odd neighbors in a single table.
 
 ```sh
-python3 -m examples.worst --neighbors --rooms 15250 200000 230396 230397
+python3 -m python.examples.worst --neighbors --rooms 15250 200000 230396 230397
 ```
 
 For each candidate, take the interval from the first excluded score

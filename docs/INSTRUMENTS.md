@@ -23,7 +23,7 @@ Arrow keys turn or shape it. Space holds or resumes the idle animation
 when the canvas has focus. With reduced motion the field stays put
 between gestures and the lights respond to touch. The two corner buttons
 restore the opening state and show a short introduction with a link to
-the repository. The [gesture checks](../tests/gestures.js) exercise both
+the repository. The [gesture checks](../instruments/tests/gestures.js) exercise both
 screen orientations through the JavaScript tests below.
 
 This is the microscope's height-7 construction with a moving target.
@@ -53,7 +53,7 @@ attainable.
 
 The angular means at the two extremes are the occupied areas divided by
 the disk area, or 1,992 and 5,672 divided by `π × 11833/4`. That gives
-about 0.214 and 0.610. The [opening check](../tests/instruments.js)
+about 0.214 and 0.610. The [opening check](../instruments/tests/instruments.js)
 also compares each target to its own local limits. Of 2,048 angular
 midpoints, gold is below the floor at 294 and above the ceiling at 630.
 At column 558 the opening target is about 0.976 and the walk already
@@ -340,14 +340,14 @@ with exact reference and three rounding directions.
 
 ## Reproduce
 
-Use Julia 1.13.5 with the project instantiated as in the [README](../README.md).
+Use Julia 1.13.5 with the project instantiated as in the [Julia guide](JULIA.md).
 All computations run locally. Omit `--check` to rewrite the two pages.
 
 ```sh
 julia +1.13.5 --project=julia --startup-file=no --threads=1 julia/lab/build.jl memory --check
 julia +1.13.5 --project=julia --startup-file=no --threads=1 julia/lab/build.jl microscope --check
 python3 -m unittest tests.test_instruments
-node tests/instruments.js
+node instruments/tests/instruments.js
 ```
 
 The last command can instead use JavaScriptCore's `jsc`. Neither page
@@ -355,7 +355,7 @@ requires Node, a server, packages in the browser or an internet connection.
 [Julia](../julia/lab/) injects its records and the [HTML, CSS and JavaScript](../instruments/)
 into the standalone pages. Python recomputes selected prefix histories,
 the threshold arithmetic and the exact two-peak choices. The
-[JavaScript checks](../tests/instruments.js) exercise the embedded models,
+[JavaScript checks](../instruments/tests/instruments.js) exercise the embedded models,
 enumerate the reader's equivalence classes through five bits for a set
 of schedules and prefixes, check the Julia ordered route checksums,
 compare physical differences and test strip area and the RMS collision.

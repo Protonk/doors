@@ -4,9 +4,9 @@ from fractions import Fraction as Q
 from itertools import product
 import unittest
 
-from doors_core.reversal import history, path, supports
-from doors_core.walk import corners, squared_distance, valid_runs
-from examples.certificate_compare import all_flags_for_history, flagship_word
+from python.doors_core.reversal import history, path, supports
+from python.doors_core.walk import corners, squared_distance, valid_runs
+from python.doors_core.certificates import all_flags_for_history, flagship_word
 
 
 def contacts(rooms, disk):

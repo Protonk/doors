@@ -48,8 +48,8 @@ and makes three counter updates per sample. Its grid is an addressing
 convention. The walker need never have occupied an eight-by-eight
 square. For a full end-to-end run in Python,
 
-    >>> from doors_core.cantor import appraise, message, signal, samples, decode, counters, candidates
-    >>> from doors_core.walk import place
+    >>> from python.doors_core.cantor import appraise, message, signal, samples, decode, counters, candidates
+    >>> from python.doors_core.walk import place
     >>> rooms = place(message(signal([1, 10])))
     >>> len(rooms)
     278
@@ -71,7 +71,7 @@ each active cell has a private bin giving its amplitude. For the
 binary experiment, sending just the 24 positive flags suffices.
 Outside the promise, positivity gives only a candidate set.
 
-**Finite check.** `python3 -m examples.cantor --check` tries
+**Finite check.** `python3 -m python.examples.cantor --check` tries
 1 + 64 + 2016 = **2,081** supports. It constructs each 278-room
 walk, computes the 64 scheduled omit-first heights from the geometry,
 checks the decoded bits, then tests the counters. That is 133,184
@@ -310,7 +310,7 @@ including padding, has a different residue. The implementation simply
 tries the possible pairs with the received sum. Both methods also
 handle the zero message.
 
-    >>> from doors_core.cantor import pooled_walk, recover_pair
+    >>> from python.doors_core.cantor import pooled_walk, recover_pair
     >>> word, visits = pooled_walk((1, 10))
     >>> len(word), visits
     (25315, (12481, 25315))

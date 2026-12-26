@@ -5,13 +5,13 @@ from math import degrees
 from pathlib import Path
 import unittest
 
-from doors_core.fit import experiment
-from doors_core.solid import inner_radius2, solid_plan
-from doors_core.strip import Strip
-from doors_core.thickness import closed_axis, has_jump, profile
-from doors_core.walk import place
-from doors_core.weave import at_length
-from doors_core.worst import measure
+from python.doors_core.fit import experiment
+from python.doors_core.solid import inner_radius2, solid_plan
+from python.doors_core.strip import Strip
+from python.doors_core.thickness import closed_axis, has_jump, profile
+from python.doors_core.walk import place
+from python.doors_core.weave import at_length
+from python.doors_core.worst import measure
 
 CASES = json.loads(Path(__file__).with_name("cases.json").read_text(encoding="utf-8"))
 
