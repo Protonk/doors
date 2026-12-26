@@ -1,0 +1,147 @@
+from fractions import Fraction as F
+from itertools import combinations, product
+import unittest
+
+from doors_core.cantor import (
+    appraise, candidates, check_instrument, counters, decode, distinguishing_omissions,
+    forks, hallway, message, obstruction, pooled_walk, recover_pair, samples,
+    signal, staircase, travel, weights,
+)
+from doors_core.reversal import history, path, supports
+from doors_core.walk import corners, enclosing_circle, place, squared_distance
+
+
+UP = "RLLRRLRRLRLLRRLLRLRRLRRLLR"
+DOWN = "RLLRRLRRLRLRLLRLRLRRLRRLLR"
+
+
+class AppraisalTests(unittest.TestCase):
+    def test_hallway(self):
+        self.assertEqual(hallway([0]*3), "RLRLLRRLLRRLLRRL")
+        for n in range(1, 5):
+            for bits in product((0, 1), repeat=n):
+                p = path(hallway(bits))
+                self.assertEqual(p[-1], (2, 2*n+2))
+                self.assertEqual(len(p)-2, 4*n+4)
+                d = n+F(3, 2)
+                for rooms, b in [(p[1:-1], n-sum(bits)), (p[-2:0:-1], sum(bits))]:
+                    self.assertEqual(travel(appraise(rooms)), (d, d+b, b))
+
+    def test_supplied_words_and_support(self):
+        self.assertEqual((message([1]), message([0])), (UP, DOWN))
+        a, b = place(UP), place(DOWN)
+        self.assertEqual([i for i in range(26) if a[i] != b[i]], [12, 13])
+        for step in (1, -1):
+            self.assertEqual(history(a[::step]), history(b[::step]))
+        for rooms, start, indices, y, r2 in [
+                (a, 0, (1, 13), 1, F(17, 2)), (b, 0, (5, 13), 1, F(17, 2)),
+                (a, 1, (4, 13), F(3, 2), F(29, 4)), (b, 1, (5, 13), 1, F(17, 2))]:
+            retained = rooms[start:13]
+            disk = enclosing_circle(retained)
+            self.assertEqual(disk, ((2, y), r2))
+            self.assertIn(indices, [tuple(i+start for i in s.rooms)
+                                    for s in supports(retained, disk)])
+
+    def test_complete_histories(self):
+        for n in range(1, 4):
+            base = place(message([0]*n))
+            original = history(base)
+            modified = appraise(base, [1])
+            for bits in product((0, 1), repeat=n):
+                p = path(message(bits))
+                self.assertEqual(len(p)-2, 4*n+22)
+                self.assertEqual(p[-1], (2*n+7, -1))
+                for rooms, expected in ((p[1:-1], bits), (p[-2:0:-1], bits[::-1])):
+                    full, skip = appraise(rooms), appraise(rooms, [1])
+                    reference = original if rooms[0] == (0, 0) else appraise(base[::-1])
+                    self.assertEqual(full, reference)
+                    self.assertEqual(skip, (None,)+history(rooms[1:]))
+                    for offset in range(3):
+                        self.assertEqual(decode(samples(skip, offset)), expected)
+                    if rooms[0] == (0, 0):
+                        self.assertEqual([i for i, d in enumerate(skip) if d != modified[i]],
+                                         [12+4*j+k for j, bit in enumerate(bits)
+                                          if bit for k in range(3)])
+                self.assertEqual(p[-2:0:-1],
+                                 [(2*n+7-x, y) for x, y in place(message(bits[::-1]))])
+
+    def test_minimal_fork(self):
+        self.assertEqual([forks(k) for k in range(3, 14)],
+                         [(n, 0) for n in (1, 2, 2, 4, 6, 10, 16, 26, 42, 68)]+[(106, 4)])
+
+    def test_fixed_omissions_and_window(self):
+        a, b = place(UP)[:14], place(DOWN)[:14]
+        c, d = place("RLLRLRLLRLLRLL"), place("RLLRLRLLRLLRRL")
+        self.assertEqual(appraise(a), appraise(b))
+        self.assertEqual(appraise(c), appraise(d))
+        self.assertEqual(distinguishing_omissions(a, b), {1, 5})
+        self.assertEqual(distinguishing_omissions(c, d), {2, 10})
+        self.assertEqual(len({appraise(p, [1, 2]) for p in (a, b, c, d)}), 4)
+        self.assertEqual(appraise(a, [1, 2], window=2)[:4],
+                         (None, None, enclosing_circle(a[2:3]), enclosing_circle(a[2:4])))
+        # Moving the common Q one visit later reverses the effect of omission 1.
+        def prepend(rooms):
+            return [(0, 0)] + [(y+1, x) for x, y in rooms[:13]]
+        u, v = prepend(a), prepend(b)
+        self.assertNotEqual(appraise(u), appraise(v))
+        self.assertEqual(appraise(u, [1]), appraise(v, [1]))
+        self.assertNotEqual(appraise(u, window=12), appraise(v, window=12))
+
+    def test_no_fixed_policy(self):
+        a, b, c, p, q = map(place, obstruction())
+        differing = lambda u, v: {i for i in range(37) if u[i] != v[i]}
+        self.assertEqual(differing(a, b), {1, 2})
+        self.assertEqual(differing(a, c), {25, 26})
+        self.assertEqual(differing(p, q), {36})
+        self.assertEqual(enclosing_circle(p[:36])[1], 85)
+        for i, j in product((1, 2), (25, 26)):
+            m, r = enclosing_circle([p[i], p[j]])
+            self.assertGreaterEqual(r, 66)
+            for z in corners([p[-1], q[-1]]):
+                self.assertLessEqual(squared_distance(z, m), 22)
+        def adaptive(rooms):
+            omit = range(5, 37) if appraise(rooms[:4])[-1][0][0] == 1 else ()
+            return appraise(rooms, omit)
+        self.assertEqual(len({adaptive(r) for r in (a, b, c, p, q)}), 5)
+
+
+class InstrumentTests(unittest.TestCase):
+    def test_all_promised_inputs_and_trade(self):
+        self.assertEqual(check_instrument(), (2081, [(1, 10, 16), (2, 8, 17)]))
+        for s in [(1, 10), (1, 10, 16), (2, 8, 17)]:
+            p = place(message(signal(s)))
+            self.assertEqual(len(p), 278)
+            y = samples(appraise(p, [1]))
+            self.assertEqual(decode(y), signal(s))
+            totals = counters(decode(y))
+            self.assertEqual(candidates(totals), s if len(s) == 2 else (1, 2, 8, 9, 10, 16, 17))
+
+    def test_pair_pooling(self):
+        for bits in product((0, 1), repeat=2):
+            p = place(message(bits))
+            d = enclosing_circle([p[12], p[16]])
+            self.assertEqual(d[0][1], sum(bits))
+            self.assertEqual(4*d[1], 9+(1+2*abs(bits[0]-bits[1]))**2)
+
+    def test_staircase(self):
+        for bits in product((0, 1), repeat=4):
+            p = place(staircase(bits))
+            for j in range(1, 5):
+                self.assertEqual(enclosing_circle(p[:6*j+1])[0][1], F(j, 2)+sum(bits[:j]))
+        a, b = weights()
+        for k in range(3):
+            for s in combinations(range(64), k):
+                first = sum(a[j] for j in s)
+                total = first + sum(b[j] for j in s)
+                self.assertEqual(recover_pair(first, total), s)
+        w, visits = pooled_walk((1, 10))
+        self.assertEqual(visits, (12481, 25315))
+        rooms = place(w)
+        readings = []
+        for k in visits:
+            # Verify containment and the forcing opposite corners in doubled units.
+            x, y = rooms[k-1]
+            for u, v in rooms[:k]:
+                self.assertTrue(0 <= u <= x and 0 <= v <= y)
+            readings.append(F(y, 2)-F(k-1, 12))
+        self.assertEqual(recover_pair(*readings), (1, 10))
