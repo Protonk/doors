@@ -23,7 +23,8 @@ absolute error. The argument below gives
 ```
 
 This also improves the [RMS upper bound](LIMIT.md) for this target. The
-optimal rate is unknown.
+optimal Mitchell rate is unknown. For the [solid target](SOLID.md)
+the optimal rate is Θ(n^(−1/2)).
 
 ## What went wrong with the first walk?
 
@@ -65,7 +66,10 @@ this construction.
 
 Use [weave.py](../doors_core/weave.py) with `uniform=True`. Supply the target as a
 function of turns and give its mean over one turn. The code trusts that
-mean. It clips sampled values that stray outside [0,1] by at most 16
+mean. An explicit `mean=1` in `at_length` declares the constant solid
+target and uses [paired rows](SOLID.md), bypassing the slab planner.
+Use `weave` directly for fixed-height slab experiments. The general
+planner clips sampled values that stray outside [0,1] by at most 16
 machine epsilons. Larger excursions and nonfinite values raise an error.
 
 This example aims for two peaks, one due east and the other due west.
@@ -227,3 +231,9 @@ the lower bound even if the cut itself lies on a wall.
 
 Can the walk match the grid-scale lower rate n^(−1/2), or does the cost
 of connecting many small blocks force a slower rate?
+
+The all-tall weave already loses order n^(−1/4) in Share for a solid
+disk. [Accounting for the missing area](SOLID.md#where-the-old-weave-loses-area)
+separates the stepped boundary from the gaps inside the slabs. Both
+contribute at leading order. Paired rows avoid both costs for the
+constant target, but they do not yet handle a varying inner boundary.

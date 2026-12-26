@@ -23,6 +23,9 @@ without reproducing the drawings or Python's random number generator.
    scores keep slab order, then increasing local column before reflection.
    See [the walk construction](LIMIT.md) and [the worst-ray check](UNIFORM.md)
    for how to reproduce the measurements in `worst.py`.
+5. For a [solid disk](SOLID.md), use `solid.py` in the same stored frame.
+   Compare integer squared diameter costs, breaking ties by smaller
+   absolute join height. Reserve the first square for the entrance.
 
 ## Reading the cases
 
@@ -38,6 +41,9 @@ to check only the portable examples.
 - `rms_8` gives the constant, eight-knot line, line with eight offsets
   fitted afterward, and sixteen-knot line, in that order. The first knot
   is due east. Allow an absolute difference of 10⁻⁹.
+- `solid` gives exact squared diameters and squared radii of the largest
+  **concentric** disks completely covered by rooms. These include a trim
+  of 15 squares, an untrimmed end, and a change in band count.
 - `mitchell` uses the default length selection for the unit-peak target
   unless `neighbors` is true. In that case use the smallest radius shift
   among the default and the two feasible adjacent heights, skipping

@@ -5,6 +5,7 @@ from math import atan2, isqrt, log, log2, pi, sqrt, tau
 from sys import float_info
 from typing import NamedTuple, Optional
 
+from .solid import solid_plan
 from .targets import mitchell
 from .walk import place
 
@@ -201,10 +202,17 @@ def smallest_shift(plans):
 
 
 def at_length(n, target=mitchell, mean=None, *, uniform=False, neighbors=False):
-    """Build exactly n rooms. Optionally compare nearby uniform layouts."""
+    """Build exactly n rooms. An explicit mean of 1 declares the solid target.
+
+    A continuous [0,1] target of mean 1 is identically 1. In that case
+    no target evaluations, slab heights or neighbor comparisons are needed.
+    Use weave() or plan() to study a particular slab layout directly.
+    """
+    if neighbors and not uniform:
+        raise ValueError("the neighboring radius comparison uses uniform=True")
+    if mean == 1:
+        return solid_plan(n).build()
     if neighbors:
-        if not uniform:
-            raise ValueError("the neighboring radius comparison uses uniform=True")
         return smallest_shift(neighbor_plans(n, target, mean)).build()
     b = default_height(n, target, mean, uniform=uniform)
     return weave(b, target, n, uniform=uniform)

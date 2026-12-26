@@ -4,6 +4,7 @@ from sys import float_info
 import unittest
 
 from doors_core.fit import cells, score
+from doors_core.solid import MIN_ROOMS, inner_radius2, solid_plan
 from doors_core.targets import chords, mitchell
 from doors_core.thickness import boundary_profile
 from doors_core.walk import place
@@ -36,6 +37,33 @@ class WeaveTests(unittest.TestCase):
                 self.check_walk(rooms, r2)
             self.check_walk(*weave(b))
             self.check_walk(*weave(b, lambda x: x < .5))
+
+    def test_solid_gates_trim_and_diameters(self):
+        # Every prefix cut, including the first change of band count.
+        with self.assertRaises(ValueError):
+            solid_plan(MIN_ROOMS-1)
+        for n in list(range(MIN_ROOMS, 421)) + [1992, 5664, 37920, 50000]:
+            p = solid_plan(n)
+            m = len(p.reaches)-1
+            rooms, r2 = p.build()
+            self.assertEqual(len(rooms), n)
+            self.check_walk(rooms, r2)
+            self.assertEqual(p.reaches, p.reaches[::-1])
+            self.assertTrue(all(a > 0 and a % 2 for a in p.reaches))
+            self.assertGreaterEqual(inner_radius2(rooms), (m-5)**2)
+            self.assertLessEqual(r2, (m+5)**2)
+
+    def test_solid_same_length(self):
+        old, r2 = weave(11, lambda _: 1, uniform=True)
+        self.assertEqual((len(old), 4*r2), (37920, 63945))
+        new = solid_plan(len(old)).build()
+        self.assertEqual(4*new[1], 49825)
+        for uniform, neighbors in [(False, False), (True, False), (True, True)]:
+            self.assertEqual(at_length(len(old), lambda _: 1, mean=1,
+                                       uniform=uniform, neighbors=neighbors), new)
+        # A near-unit mean is a distinct target.
+        g = Fraction(1) - Fraction(1, 2**80)
+        self.assertNotEqual(at_length(len(old), lambda _: g, mean=g)[1], new[1])
 
     def test_fixed_length(self):
         for n in (4000, 10001, 23456):
@@ -99,7 +127,9 @@ class WeaveTests(unittest.TestCase):
             self.assertEqual(weave(7, lambda _: g, uniform=True),
                              weave(7, lambda _: endpoint, uniform=True))
         identity = lambda t: cos(tau*t)**2 + sin(tau*t)**2
-        rooms, r2 = at_length(20003, identity, 1, uniform=True)
+        # Exercise the sampled slab path directly. A declared mean of 1
+        # bypasses these floating-point evaluations in at_length.
+        rooms, r2 = weave(11, identity, n=20003, uniform=True)
         self.assertEqual(len(rooms), 20003)
         self.check_walk(rooms, r2)
 

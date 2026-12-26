@@ -28,6 +28,10 @@ error and improves the proved Mitchell RMS upper bound to O(n^(−1/4)).
 At a given length the first walk can still have lower RMS. At 50,000 rooms
 the respective errors against 1,024 target chords are 0.1762 and 0.1805.
 
+For the constant target g = 1, the [paired-row construction](SOLID.md)
+settles the optimal RMS and worst-ray rates at Θ(n^(−1/2)). Its proof
+uses the freedom to fill the entire interior of the disk.
+
 ## See the construction
 
 ```sh

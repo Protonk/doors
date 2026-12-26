@@ -6,6 +6,7 @@ from pathlib import Path
 import unittest
 
 from doors_core.fit import experiment
+from doors_core.solid import inner_radius2, solid_plan
 from doors_core.strip import Strip
 from doors_core.thickness import closed_axis, has_jump, profile
 from doors_core.walk import place
@@ -42,6 +43,15 @@ class ReferenceTests(unittest.TestCase):
                     self.assertEqual(len(fits), len(case["rms_8"]))
                     for fit, rms in zip(fits, case["rms_8"]):
                         self.assertAlmostEqual(fit.rms, rms, delta=1e-9)
+
+    def test_solid(self):
+        for case in CASES["solid"]:
+            n = case["rooms"]
+            with self.subTest(rooms=n):
+                rooms, r2 = solid_plan(n).build()
+                self.assertEqual(len(rooms), n)
+                self.assertEqual(str(4*r2), case["diameter_squared"])
+                self.assertEqual(str(inner_radius2(rooms)), case["inner_radius_squared"])
 
     def test_mitchell(self):
         for case in CASES["mitchell"]:

@@ -26,6 +26,15 @@ drawing shows the same walk, its gaps, and the strip. To try a specific
 walk, run `python3 unroll.py --doors LLRRLLRRLLR`. The [strip notes](docs/STRIP.md)
 pair it with another eleven-room walk of the same diameter.
 
+## Fill a disk
+
+How much of its smallest enclosing disk can a walk cover? Run
+`python3 solid.py` to [compare two walks](docs/figures/solid.svg) with
+37,920 rooms each. Crossing the disk in pairs of rows raises the occupied
+fraction from 75.50% to 96.90%. The [solid disk notes](docs/SOLID.md)
+show why the best possible shortfall falls on the scale of 1/√n.
+Use `python3 solid.py --rooms 50000` to check a particular length.
+
 ## Walk it backwards
 
 Run `python3 reversal.py --doors LLRLLRLLRLR --history` to see the same
@@ -103,7 +112,7 @@ Use `--help` on any script for its options. Keep `compare.py` and
   [reversal.py](doors_core/reversal.py) for the two directions,
   [cantor.py](doors_core/cantor.py) for observations and decoding,
   [fit.py](doors_core/fit.py) for fitting, or [weave.py](doors_core/weave.py)
-  for constructing walks.
+  and [solid.py](doors_core/solid.py) for constructing walks.
 - [docs/](docs/) explains the [fitting experiments](docs/APPROXIMATION.md)
   and the bounds on [RMS error](docs/LIMIT.md) and [worst error](docs/UNIFORM.md).
 - [tests/](tests/) contains the Python tests and [reference cases](tests/cases.json).

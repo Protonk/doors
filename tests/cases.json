@@ -33,6 +33,13 @@
       "rms_8": [0.3333198862, 0.0774082779, 0.0766166375, 0.0768007537]
     }
   ],
+  "solid": [
+    {"rooms": 268, "diameter_squared": "545", "inner_radius_squared": "49"},
+    {"rooms": 283, "diameter_squared": "545", "inner_radius_squared": "197/4"},
+    {"rooms": 403, "diameter_squared": "745", "inner_radius_squared": "325/4"},
+    {"rooms": 404, "diameter_squared": "745", "inner_radius_squared": "81"},
+    {"rooms": 37920, "diameter_squared": "49825", "inner_radius_squared": "46125/4"}
+  ],
   "mitchell": [
     {"rooms": 50000, "uniform": false, "diameter_squared": "121729", "worst": 0.93503813, "degrees": 0.500},
     {"rooms": 50000, "uniform": true, "diameter_squared": "121729", "worst": 0.36775269, "degrees": 99.328},
