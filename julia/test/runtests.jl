@@ -30,6 +30,7 @@ disk(x) = isnothing(x) ? nothing : Disk((q(x[1]),q(x[2])),q(x[3]))
 end
 
 include("diagnostics.jl")
+include("recovery.jl")
 
 @testset "shared exact reports" begin
     for t in fixture("transcripts.json")

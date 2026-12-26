@@ -3,6 +3,7 @@ using Doors
 const HELP = """
 Run with julia +1.13.5 --project=julia --startup-file=no --threads=1 julia/doors.jl
 
+  recover 1011001                read one retry flag per arrival and compare both histories
   threshold                      compare three nearly identical rational targets
   walk LLRLLRLLRLR               compare directions and fit the finished strip
   cantor 1011001                 decode a message after omitting the first room
@@ -19,6 +20,24 @@ function resolve(f)
     end
     isnothing(result.value) && throw(Indeterminate("unresolved at maximum precision"))
     result.value
+end
+
+function recover(data)
+    bits = [parse(Int,c) for c in data]
+    rooms = place(flag_word(bits))
+    other = place(flag_word(1 .- bits))
+    disks = history(rooms)
+    disks == history(other) || error("forward disk mismatch")
+    history(reverse(rooms)) == history(reverse(other)) || error("reverse disk mismatch")
+    flags = retry_flags(rooms,disks)
+    control = retry_flags(other,disks)
+    decoded = decode_flags(flags)
+    decoded == bits && decode_flags(control) == (1 .- bits) || error("decoding failed")
+    accumulate(|,flags) == accumulate(|,control) || error("sticky flag mismatch")
+    println(length(rooms)," rooms    all disk reports match in both directions")
+    println("different flags    ",join(findall(flags .!= control),", "))
+    println("read and clear     ",join(decoded),"    complement ",join(decode_flags(control)))
+    println("never clear        first retry at visit ",findfirst(flags)," on both walks")
 end
 
 function threshold()
@@ -104,6 +123,7 @@ function main(args)
     cmd,arg = args[1:2]
     cmd=="weave" && return weave(parse(Int,arg),get(args,3,"default"))
     length(args)==2 || throw(ArgumentError(HELP))
+    cmd=="recover" && return recover(arg)
     cmd=="walk" && return walk(arg)
     cmd=="cantor" && return cantor(arg)
     cmd=="diagnostics" && return diagnostics(arg)

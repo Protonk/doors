@@ -14,7 +14,7 @@ repository root, run
 ```sh
 juliaup add 1.13.5
 julia +1.13.5 --project=julia --startup-file=no --threads=1 -e 'import Pkg; Pkg.instantiate(); Pkg.test()'
-julia +1.13.5 --project=julia --startup-file=no --threads=1 julia/doors.jl threshold
+julia +1.13.5 --project=julia --startup-file=no --threads=1 julia/doors.jl recover 1011001
 ```
 
 The first installation downloads packages. The manifest records the
@@ -55,10 +55,13 @@ PY
 
 ## Other entry points
 
-Replace `threshold` in the command above with any of these arguments.
+The [recovery experiment](RECOVERY.md) compares the two walks for
+`1011001` and its complement. Replace `recover 1011001` in the command
+above with any of these arguments.
 
 | Arguments | Result |
 |---|---|
+| `threshold` | Three nearby targets and their exact room counts |
 | `walk LLRLLRLLRLR` | Registered histories, gap areas and four fits |
 | `cantor 1011001` | A word, two sequences of heights and the decoded bits |
 | `diagnostics 1011001` | [Inexact additions and corner retries](DIAGNOSTICS.md) for the same walk |

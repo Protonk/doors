@@ -256,7 +256,7 @@ the walks. The [finite fork lemma](CANTOR.md#minimality-by-a-small-exhaustive-le
 rules out different ordered rooms with equal forward disk histories
 before visit 13. Exit-only differences cannot change this check.
 
-## Checks and a next question
+## Checks and the one-bit question
 
 The [tests](../julia/test/diagnostics.jl) enumerate balanced schedules
 of lengths 4, 8 and 12, all messages of lengths 1 through 4, and both
@@ -270,10 +270,8 @@ Use the following to run just the Julia checks.
 julia +1.13.5 --project=julia --startup-file=no --threads=1 -e 'using Doors, Test; include("julia/test/diagnostics.jl")'
 ```
 
-**Open.** How many bits can a single “any retries?” flag per arrival
-recover when both full disk histories agree? Use the same p-bit filter
-on arrivals with integral disk center and half-integer squared radius,
-and skip other arrivals by a public rule. The 13-room example separates
-two forward histories of the computation. The long message construction
-conceals every bit from the flag at its sampled visits. Can the flag
-alone reveal a number of independent bits linear in walk length?
+**Answered in [One flag per arrival](RECOVERY.md).** The original
+detours hide their message from a reader who sees only whether any
+corner retried. A different family reveals N independent bits in
+44N+30 rooms through this same flag. It preserves both full disk
+histories and requires no change to the p-bit filter.
