@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e23">
+<title>Unrolled · Doors</title>
+<style>
+html,body,canvas{margin:0;width:100%;height:100%;display:block;overflow:hidden;background:#080e23}
+canvas{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+canvas:active{cursor:grabbing}
+</style>
+</head>
+<body>
+<canvas aria-label="Unrolled disk. Drag to shape the bands, flick along the strip to spin. Arrow keys move and shape the waves. Space holds the motion." tabindex="0"></canvas>
+<script type="application/json" id="data">{{data}}</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('data').textContent);
+/* model */
+{{model}}
+/* controls */
+{{controls}}
+</script>
+</body>
+</html>

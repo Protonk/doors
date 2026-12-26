@@ -1,12 +1,42 @@
 // From the repo root with jsc or node. Test the actual embedded model & data.
 function assert(ok,label){if(!ok)throw new Error(label)}
 function loadModel(name,test){
-  const path='docs/figures/'+name+'.html';
+  const path=name==='unrolled'?'docs/index.html':'docs/figures/'+name+'.html';
   const html=typeof readFile==='function'?readFile(path):require('fs').readFileSync(path,'utf8');
   const data=JSON.parse(html.split('id="data">')[1].split('</script>')[0]);
   const script=html.split('/* model */')[1].split('/* controls */')[0];
   new Function('data','assert',script+'\n('+test.toString()+')(data)')(data,assert);
 }
+loadModel('unrolled',function(data){
+  const flat=value=>Array(count).fill(value);
+  assert(walkAt(flat(0)).route.length===data.low,'all short');
+  assert(walkAt(flat(1)).route.length===data.high,'all tall');
+  const knots=turns.map(t=>wave(t,0));
+  const original=walkAt(knots);
+  assert(original===walkAt(knots,original),'unchanged field');
+  for(let n=0;n<12;n++){
+    const walk=walkAt(turns.map(t=>wave(t,n)));
+    const {route,S}=walk;
+    for(let i=0;i<route.length;i++){
+      const [t,d]=project(walk,route[i]);
+      assert(d<=1&&roomAt(walk,t,d)===i+1,'room projection');
+      if(i>0){
+        const delta=Math.abs(route[i]-route[i-1]);
+        assert(delta===1||delta===S,'disconnected walk');
+        if(i>1)assert(delta!==Math.abs(route[i-1]-route[i-2]),'missing turn');
+      }
+      if(i%199===0){
+        const k=transport(i,walk,original);
+        assert(k>=0&&k<original.route.length,'lost spark');
+        if(original.grid[route[i]])assert(route[i]===original.route[k],'moved spark');
+      }
+    }
+  }
+  const a=flat(0),b=flat(0);
+  paint(a,0,1,.1);paint(b,1,1,.1);
+  assert(a.join()===b.join()&&a[1]>0&&a[count-1]>0,'brush crosses the cut');
+  assert(walkAt(a).route.length>data.low,'touch changes the geometry');
+});
 loadModel('memory',function(data){
   for(const f of data){
     const n=(f.length-30)/44;

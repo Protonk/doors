@@ -1,5 +1,8 @@
 # Doors
 
+[**Unrolled**](https://protonk.github.io/doors/) · A full-screen walk you can play by touch.
+[Offline copy](docs/index.html)
+
 **How much of a computation can disappear from a correct answer?**
 
 Enter the unit square at (0, 0) facing north from (0, −1). Each L or R
