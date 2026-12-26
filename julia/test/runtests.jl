@@ -79,7 +79,10 @@ end
     a,b = place(message([1])),place(message([0]))
     @test history(a)==history(b)
     @test appraise(a;window=1)==[Disk(p,1//2) for p in a]
-    @test 1 in distinguishing_omissions(a,b)
+    @test distinguishing_omissions(a,b)==[1,5]
+    @test last(pooled_walk([1,10]))==[12481,25315]
+    @test length(unique(obstruction()))==5
+    @test enclosing_disk(place(staircase([0,1,1]))).center[2]==7//2
     @test forks(13)==(count=106,ties=4)
     @test check_instrument()==(checked=2081,matches=[[1,10,16],[2,8,17]])
 end
@@ -127,6 +130,9 @@ end
     runs = catalog(8)
     @test length(runs)==25
     @test wins(runs)[(:table,true)]==8
+    @test sum(length,values(groups(8)))==68
+    @test nearest(catalog(9);T=Enclosure).word=="LRLRRLRRL"
+    @test IA.in_interval(sqrt(4/(3big(π))),target_fit(square,x->0,8).rms)
     best = nearest(catalog(9))
     @test best.word=="LRLRRLRRL"
     @test best.rms≈.2064695 atol=1e-7

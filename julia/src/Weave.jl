@@ -150,7 +150,6 @@ function plan(b::Int,target=mitchell; n::Union{Int,Nothing}=nothing,uniform=fals
             compare(scores[perm[i-1]],scores[perm[i]])==Less && error("bad ordering")
         end
         size = low
-        last_in = nothing
         for i in perm
             if size>=n
                 threshold = max(threshold,shift(scores[i],target,T,uniform))
@@ -159,9 +158,8 @@ function plan(b::Int,target=mitchell; n::Union{Int,Nothing}=nothing,uniform=fals
             key = keys[i]
             push!(tall,key)
             size += 4*(last(span(first(key),b,uniform))-3)
-            last_in = scores[i]
             if size>=n
-                threshold = min(zero(T),shift(last_in,target,T,uniform))
+                threshold = min(zero(T),shift(scores[i],target,T,uniform))
             end
         end
     end

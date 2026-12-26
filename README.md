@@ -11,6 +11,10 @@ the route can you [reconstruct from the smallest enclosing disk](#what-can-a-dis
 after each step? And what shapes can you see when you
 [unroll the finished drawing](#explore-the-strip)?
 
+The [Julia version](docs/JULIA.md) runs the numerical experiments with
+exact rational geometry and optional interval bounds. Python still
+provides the drawings and an independent implementation.
+
 ## Draw a walk
 
 Run these commands from the repository root with Python 3.8 or later.
@@ -103,6 +107,16 @@ Use `--help` on any script for its options. Keep `compare.py` and
   The table shows one case where the smaller boundary shift hurts and
   one where it helps.
 
+## When can rounding change a walk?
+
+Two blocks grow exactly at a threshold of 52/11833. Lower the target by
+2⁻⁸⁰ and the walk loses 32 rooms. Both targets round to the same Float64.
+After [setting up Julia](docs/JULIA.md), reproduce the comparison with
+
+```sh
+julia +1.13.5 --project=julia --startup-file=no --threads=1 julia/doors.jl threshold
+```
+
 ## Repository layout
 
 - The Python scripts at the root handle command-line arguments, reports,
@@ -113,6 +127,9 @@ Use `--help` on any script for its options. Keep `compare.py` and
   [cantor.py](doors_core/cantor.py) for observations and decoding,
   [fit.py](doors_core/fit.py) for fitting, or [weave.py](doors_core/weave.py)
   and [solid.py](doors_core/solid.py) for constructing walks.
+- [julia/](julia/) contains the Julia project, manifest, command-line
+  experiments and tests. The [numerical notes](docs/JULIA.md) explain
+  the distinction between estimates and certified comparisons.
 - [docs/](docs/) explains the [fitting experiments](docs/APPROXIMATION.md)
   and the bounds on [RMS error](docs/LIMIT.md) and [worst error](docs/UNIFORM.md).
 - [tests/](tests/) contains the Python tests and [reference cases](tests/cases.json).
@@ -124,4 +141,6 @@ Use `--help` on any script for its options. Keep `compare.py` and
 ```sh
 python3 -m unittest
 python3 -m doctest README.md docs/*.md
+python3 -m tests.transcripts --check
+julia +1.13.5 --project=julia --startup-file=no --threads=1 -e 'import Pkg; Pkg.instantiate(); Pkg.test()'
 ```

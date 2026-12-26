@@ -121,6 +121,15 @@ function experiment(p,n::Int=8; T=Float64,half_step=false,joint=false)
      score(rows,corrected), score(fine,linear(fine)))
 end
 
+function groups(n)
+    by_diameter = Dict{Q,Vector{Tuple{Q,Q,String}}}()
+    for (word,rooms) in valid_runs(n)
+        s = radial_strip(rooms)
+        push!(get!(by_diameter,4s.disk.r2,Tuple{Q,Q,String}[]),(s.added,s.before,word))
+    end
+    by_diameter
+end
+
 function catalog(n)
     runs = Dict{Profile,Vector{String}}()
     for (word,rooms) in valid_runs(n)
@@ -148,10 +157,18 @@ function wins(runs,n=8;T=Float64,kwargs...)
     counts
 end
 
-function nearest(runs,target=mitchell,steps=128;T=Float64)
+function chords(target,steps,T)
     steps>=1 || throw(ArgumentError("positive segment count required"))
     ys = [number(T,target(number(T,i//steps))) for i in 0:steps]
-    lines = collect(zip(ys,ys[2:end]))
+    collect(zip(ys,ys[2:end]))
+end
+
+function target_fit(p,target=mitchell,steps=1024;T=Enclosure)
+    score(cells(p,steps;T),chords(target,steps,T))
+end
+
+function nearest(runs,target=mitchell,steps=128;T=Float64)
+    lines = chords(target,steps,T)
     results = map(collect(runs)) do (p,words)
         rows = cells(p,steps;T)
         rms = score(rows,lines).rms

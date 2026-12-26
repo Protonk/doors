@@ -5,6 +5,13 @@ SVG drawing. The calculations live in [doors_core](../doors_core).
 You can check another implementation against [cases.json](../tests/cases.json)
 without reproducing the drawings or Python's random number generator.
 
+The [Julia implementation](JULIA.md) also checks complete registered disk
+histories, including an omission. Each report in [transcripts.json](../tests/transcripts.json)
+lists x, y and squared radius as rational strings. An empty obligation gives
+JSON null. The witnesses list visit numbers for each minimal support.
+Run `python3 -m tests.transcripts --check` to verify the file or omit
+`--check` to regenerate it from Python.
+
 ## Suggested order
 
 1. Start with `walk.py`. A door string includes the final exit turn.
