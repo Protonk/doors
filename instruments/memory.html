@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Persistence of Memory · Doors</title>
+<style>
+{{style}}
+#theatre{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,21%);border-bottom:1px solid var(--line)}
+#walks{height:clamp(280px,40vh,445px);cursor:ew-resize}
+#reader{border-left:1px solid var(--line);padding:15px 0 10px 20px;display:flex;flex-direction:column;justify-content:center;gap:5px}
+#marks{height:clamp(110px,19vh,206px)}
+#remaining{font:normal 28px Georgia,serif}
+#pattern{color:var(--teal);font-size:17px;letter-spacing:.08em}
+#tape{height:164px;cursor:ew-resize}
+#transport{display:flex;align-items:center;gap:6px;padding:9px 0}
+#transport button{font-size:17px;min-width:36px;padding:3px}
+#transport #go{min-width:66px;font-size:14px}
+#seek{flex:1;min-width:60px}
+#when{min-width:108px;font-size:14px;text-align:right}
+#message{font-family:Menlo,monospace;letter-spacing:.12em;font-weight:600;width:12.5em;color:var(--teal)}
+#flip{font-size:13px}
+#periodic{gap:8px}
+#phase{width:clamp(64px,13vw,180px)}
+#summary{min-height:24px}
+#sizes{font-size:13px}
+#keys{justify-content:space-between;margin-bottom:5px}
+#keys span{display:inline-flex;gap:5px;align-items:center}
+#keys i{width:10px;height:10px;display:inline-block}
+@media(max-width:760px){
+#theatre{grid-template-columns:1fr}#reader{display:grid;grid-template-columns:1fr auto;align-items:center;padding:4px 0 8px;border:0;border-top:1px solid var(--line);gap:0}
+#marks{grid-row:1/5;grid-column:2;width:115px;height:85px}
+#walks{height:240px}#remaining{font-size:23px}#reader small{font-size:12px}
+#transport{flex-wrap:wrap}#seek{order:5;flex-basis:100%}#when{margin-left:auto}
+#keys{gap:7px}#tape{height:160px}#schedules{gap:7px}#message{width:12.5em}
+#setup .spacer{display:none}#phase{width:80px}
+}
+</style>
+<nav><b class="brand">DOORS</b><span class="edition">01 / Memory</span><a href="microscope.html">Microscope ↗</a><span class="spacer"></span><button id="about">Notes</button><button id="copy">Copy link</button></nav>
+<header><div><h1>The Persistence of Memory</h1><p>Both walks report the same disks. Drag the comb to change what the reader can recover.</p></div>
+<blockquote>I Forgot to Remember to Forget<cite>— Elvis Presley, 1955</cite></blockquote></header>
+<main>
+<div class="controls" id="setup">
+<label>Walk A <input id="message" type="text" maxlength="16" inputmode="numeric" pattern="[01]+" aria-label="Walk A, one to sixteen bits"></label>
+<span class="red digits" id="other"></span><button id="flip">Flip next bit</button>
+<span class="spacer"></span><div class="seg"><button id="split">Side by side</button><button id="merge">Overlay</button></div><button id="zoom">Close up</button>
+</div>
+<div id="theatre">
+<canvas id="walks" class="drag" aria-label="Two registered walks. Drag to scrub. Diamonds support the disk and gold rings mark retries."></canvas>
+<aside id="reader"><b class="kicker">Reader of walk A</b><canvas id="marks" aria-label="Surviving messages, grouped by shared prefix"></canvas><div id="remaining"></div><div id="pattern" class="digits"></div><small id="bits"></small></aside>
+</div>
+<div id="transport">
+<button id="back" aria-label="Previous room">‹</button><button class="primary" id="go">Play</button><button id="next" aria-label="Next room">›</button>
+<button id="reverse" aria-label="Reverse playback">⇄</button><input id="seek" type="range" min="1" step="any" aria-label="Visit">
+<output id="when"></output></div>
+<div class="controls" id="schedules">
+<label>Read &amp; clear <select id="mode"><option value="corner">Every corner</option><option value="room">Every room</option><option value="periodic">Periodic</option><option value="manual">Manual</option><option value="never">Never</option></select></label>
+<div class="row" id="periodic"><label>Period <input id="period" min="1" type="number"></label><label>Phase <input id="phase" type="range" min="0"><output id="ph"></output></label>
+<button id="earlier" aria-label="Earlier phase">−</button><button id="later" aria-label="Later phase">+</button></div>
+<button id="here">Toggle here</button><button id="magic">Isolate one</button><button id="wipe" hidden>Remove all</button>
+</div>
+<canvas id="tape" class="drag" role="slider" tabindex="0" aria-valuemin="1" aria-label="Timeline. Arrows move one room. Shift arrows move the comb. Enter toggles a manual tooth."></canvas>
+<div class="row small" id="keys"><span><i style="border:2px solid #b97910;border-radius:100%"></i>Corner retry</span><span><i style="background:#00786f"></i>Room retried</span><span><i style="background:#b6dcd4"></i>Flag held</span><span>▼ Read, then clear</span><span>○ 0 &nbsp; ● 1</span><span>◆ Support</span></div>
+<div id="summary" class="small"></div>
+</main>
+<footer><span>Drag the drawing to travel. Tap the timeline to place a manual read.</span><a href="../RECOVERY.md">Construction &amp; proof ↗</a></footer>
+<dialog id="notes"><button id="close">Close</button><h2>What the reader sees</h2>
+<p>Edit the binary word, up to 16 bits. B is its complement. Only A’s scheduled readings inform the count. Both drawings and the verifier traces are for you. The reader knows the family, length and schedule.</p>
+<h3>One lamp, four checks</h3><p>The verifier checks southwest, northwest, southeast and northeast in that order. The four rows of dots on the tape follow this order. A filled room tick means some corner retried. A pale bar carries that light into later rooms. At each tooth the reader sees the flag, then it clears. Open and filled dots on the lamp show the delivered zeros and ones at spaced readings. Dense room and corner schedules use a solid rail. Skipped checks contribute zero. There is a free final reading at the last room. Scrubbing replays the same calculation from the start.</p>
+<p id="exact"></p><h3>Find a rhythm</h3>
+<p>At period 14, try phase 2, then 1. Phase is the remainder of the visit number modulo the period. Drag the comb sideways or its gold handle to change the spacing. “Isolate one” reads just before a message visit. Add the tooth there with “Toggle here” to see the result.</p>
+<p>Each unknown position doubles the remaining possibilities. Marks share a prefix within each nested subdivision. Over 10 bits each mark groups suffixes with the same first ten bits. Information is N − log₂ M under a uniform prior.</p>
+<h3>Keys and sources</h3><p>Space plays or pauses. Arrows step, R reverses and Enter on the tape toggles a tooth. Shift and arrows move the phase. Zoom follows the arriving room. A click on the drawing moves the playhead. Copy link saves this setup.</p>
+<p>Julia computes exact prefix disks and witnesses and retries directed bounds from exact coordinates. The browser swaps the two detour rooms and the southeast retry specified by the proof. <a href="../INSTRUMENTS.md">Methods and checks</a></p></dialog>
+<script type="application/json" id="data">{{data}}</script>
+<script>
+{{shared}}
+/* model */
+{{model}}
+/* controls */
+{{controls}}
+</script></html>
