@@ -23,7 +23,7 @@ private theorem abs_small {x : ℤ} {b : ℕ} (h : x^2 < ((b : ℤ)+1)^2) :
 
 /-- A sufficient bound for separately representing one coordinate of the
 center, one corner coordinate, and their difference. -/
-private theorem axis_bounds {m b : ℕ} {c x : ℤ} (hc : c^2 ≤ (m : ℤ))
+theorem axis_bounds {m b : ℕ} {c x : ℤ} (hc : c^2 ≤ (m : ℤ))
     (hd : (x-2*c)^2 ≤ 4*(m : ℤ)+2) (hb : 16*(m+1) ≤ b^2) :
     x.natAbs ≤ b ∧ (2*c).natAbs ≤ b ∧ (x-2*c).natAbs ≤ b := by
   have hb' : 16*((m : ℤ)+1) ≤ (b : ℤ)^2 := by exact_mod_cast hb
@@ -119,8 +119,8 @@ private theorem interior_axis {m : ℕ} {c x : ℤ} (hm : m % 2 = 0)
     rw [hsmall]
     omega
 
-private theorem square_up {p m : ℕ} {d : ℤ} (hp : 1 ≤ p) (h : d % 2 = 1)
-    (hu : m < 2^p) (hd : d^2 ≤ 4*(m : ℤ)-6) :
+theorem square_up {p m : ℕ} {d : ℤ} (hp : 1 ≤ p) (h : d % 2 = 1)
+    (hu : m < 2^p) (hd : d^2 ≤ 4*(m : ℤ)+1) :
     up p (d^2) ≤ d^2 + 3 := by
   have := odd_square h
   have := sq_nonneg d
@@ -142,8 +142,8 @@ theorem interior_less {m : ℕ} {cx cy x y : ℤ} (hm : m % 2 = 0)
   have := sq_nonneg (y-2*cy)
   have hdx : (x-2*cx)^2 ≤ 4*(m : ℤ)-6 := by omega
   have hdy : (y-2*cy)^2 ≤ 4*(m : ℤ)-6 := by omega
-  have sx := square_up hp (by omega) hu hdx
-  have sy := square_up hp (by omega) hu hdy
+  have sx := square_up hp (by omega) hu (by omega : (x-2*cx)^2 ≤ 4*(m : ℤ)+1)
+  have sy := square_up hp (by omega) hu (by omega : (y-2*cy)^2 ≤ 4*(m : ℤ)+1)
   rw [attempt_less_iff, cutoff_exact hp hu]
   simp only [distanceBounds, interior_axis hm hcx hdx, interior_axis hm hcy hdy, mul_single]
   simp only [add, input]

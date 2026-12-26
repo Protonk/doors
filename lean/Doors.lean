@@ -13,3 +13,4 @@ import Doors.Arithmetic.Coarse
 import Doors.Results.Cantor
 import Doors.Observation.Detour
 import Doors.Results.Sticky
+import Doors.Arithmetic.Contact

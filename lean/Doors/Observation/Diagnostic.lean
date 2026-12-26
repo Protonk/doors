@@ -36,7 +36,7 @@ end
 
 open Arithmetic
 
-private def peak4 (cx cy : ℤ) (p : Grid) : ℤ :=
+def peak4 (cx cy : ℤ) (p : Grid) : ℤ :=
   max (max (dist4 cx cy (2*p.1-1) (2*p.2-1)) (dist4 cx cy (2*p.1-1) (2*p.2+1)))
     (max (dist4 cx cy (2*p.1+1) (2*p.2-1)) (dist4 cx cy (2*p.1+1) (2*p.2+1)))
 
@@ -70,12 +70,12 @@ private theorem peak_mod (cx cy : ℤ) (p : Grid) : peak4 cx cy p % 8 = 2 := by
   have := parity (2*p.1+1) (2*p.2+1) (by omega) (by omega)
   omega
 
-private theorem peak_bound {cx cy : ℤ} {m : ℕ} {p : Grid}
+theorem peak_bound {cx cy : ℤ} {m : ℕ} {p : Grid}
     (h : far cx cy p ≤ (m : ℝ)+1/2) : peak4 cx cy p ≤ 4*(m : ℤ)+2 := by
   have : (peak4 cx cy p : ℝ) ≤ 4*(m : ℝ)+2 := by linarith [far_peak cx cy p]
   exact_mod_cast this
 
-private theorem peak_eq {cx cy : ℤ} {m : ℕ} {p : Grid} :
+theorem peak_eq {cx cy : ℤ} {m : ℕ} {p : Grid} :
     peak4 cx cy p = 4*(m : ℤ)+2 ↔ Rim (eligibleDisk (cx,cy,m)) p := by
   change _ ↔ far cx cy p = (m : ℝ)+1/2
   rw [← Int.cast_inj (α := ℝ)]
