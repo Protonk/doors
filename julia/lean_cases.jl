@@ -57,7 +57,16 @@ function check_case(c)
     end
     flags = retry_flags(rooms, ds)
     @assert flags == c.flags && accumulate(|, flags) == c.sticky
-    @assert falses(length(rooms)) == c.wide
+    @assert falses(length(rooms)) == c.wide  # old field means two extra precision bits
+    trace = certificate_trace(rooms,ds)
+    @assert certificate_flags(_ -> :strict,trace) == flags
+    @assert all(t -> t.once == t.strict && t.once_closed in (:first,:skipped),trace)
+    for (cut,rule) in ((1,:closed),(2,:wide))
+        # Reuse the recorded upper endpoints in quarter units.
+        expected = [any(a -> a[1][3] > 4*(floor(BigInt,d.r2)+cut),steps)
+                    for (d,steps) in zip(ds,c.attempts)]
+        @assert certificate_flags(_ -> rule,trace) == expected
+    end
     if c.family == "flag"
         @assert decode_flags(flags) == c.decoded && flag_word(c.decoded) == c.word
     elseif c.family == "cantor"

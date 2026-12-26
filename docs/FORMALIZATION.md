@@ -14,6 +14,11 @@ same file. In particular the decoder has type `List Bool → List Bool`.
 Verification returns an option. A theorem asserting that decoding gives
 `some` of the input also rules out failure.
 
+A second route starts with [Which certificate did you ask for?](CERTIFICATES.md).
+[CRT-012 through CRT-014](../lean/Doors/Results/Certificates.lean) describe
+exactly which messages a fixed certificate policy can distinguish, then
+construct every coordinate projection and count the compatible messages.
+
 ## Follow a claim
 
 From the repository root, with [Elan](https://github.com/leanprover/elan)
@@ -244,6 +249,7 @@ its scope. See [the gap log](PROOF-GAPS.md) for the boundary with Julia.
 | [Cantor](CANTOR.md) | In addition to CAN-000, the Euclidean disk centers of a legal adjustable hallway have taxicab excess equal to the false count forward and true count backward (CAN-004, CAN-015, CAN-019). | The 26-room minimality census, other omissions, windows and adaptive policies are recorded at CAN-003, CAN-006, CAN-020–022. |
 | [Pooling](SENSING.md) | The 24 counters recover all supports of size at most two. The two specified triples collide (SEN-001, SEN-002), starting from the omitted transcripts. | Further pooling designs and noise experiments remain outside the library. |
 | [Diagnostics](DIAGNOSTICS.md) | ARI-003 proves the binomial count with the same ordered inputs, partial sums and exact final sum for outward-growing addition trees. ARI-018 and ARI-019 supply the actual detour inputs. ARI-014 and ARI-015 give four precision rows and loss of the bit under counting. | The list of exceptional indices and shared lengths (ARI-009, ARI-010) assumes ARI-004 explicitly. The arithmetic table itself and REC-000 are independent of that classification. |
+| [Certificates](CERTIFICATES.md) | CRT-001–009 separate exact containment from the acceptance of approximate bounds. CRT-010–015 prove the projection theorem, including its converse and counts. | Only the explicit closed-rule exception list (CRT-019) takes the Beukers bound CRT-018 as a premise. The obstruction and finite elimination are checked (CRT-016, CRT-017). |
 | [Julia](JULIA.md) | The corner calculation above has a mathematical model and a tested correspondence. | Slab thresholds, transcendental targets, strip calculations and general refinement are still experimental or informal (JUL-001, JUL-002). |
 
 ## Reproduction and trust
@@ -281,7 +287,10 @@ can start from a fresh checkout with cached **dependency** artifacts.
   4·upper] in integer units. The cutoff m+1 is exactly representable
   here. `flags` records the read-and-clear bits, `sticky` their running
   OR and `wide` a fresh experiment with two additional bits before the
-  minimum precision clamp. Cantor cases also carry the reports for
+  minimum precision clamp. In the certificate replay, the distinct wide
+  cut uses the original precision. Lean and Julia also apply the closed
+  and wide cuts to Python’s recorded upper endpoints, and check the
+  one-round controls. Cantor cases also carry the reports for
   retained rooms starting at visit 2.
 * [cases.py](../tools/cases.py) independently rebuilds exact geometry
   and rounds rational endpoints in Python. It checks the flag vectors

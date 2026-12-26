@@ -29,6 +29,23 @@ The exact travel identities survive. See
 
 ## Hypotheses worth challenging
 
+**CRT-006, CRT-007 · Which calculation removed the signal?** A control
+with one rounding at p+1 changes two conditions at once. At p, rounding
+the exact squared distance upward just once leaves *every* strict retry
+unchanged. An inclusive comparison against m+1 then eliminates every
+retry. Direct exact comparison also settles the question immediately.
+The [matched controls](CERTIFICATES.md) separate representation,
+evaluation order and acceptance. A replay computes both passes even when
+one would have sufficed. Only the strict bits are identified with those
+of the adaptive verifier.
+
+**CRT-005 · Small disks and registration.** The wide rule can retry at
+a true minimum disk of a general collection. With rooms (0,0), (2,0)
+the first upper bound at the second room is 6, above the cutoff 4.
+The p ≥ 4 theorem uses both precision and an origin bound. The finite
+legal-prefix check in Julia is separate. The projection proof needs no
+small-disk census.
+
 **ARI-002 · Which corner?** The supplied disk must already cover the
 corner. With m = 2, center (0,1), corner (−3/2,5/2), both doubled
 coordinates are odd and the origin bound holds. The squared distance
@@ -100,6 +117,14 @@ which shifts the zero-based sample from 12 + 4j to 11 + 4j.
   diagnostic attempts would be additional reader observations.
 
 ## Remaining questions and dependencies
+
+* CRT-019 uses the externally supplied exponent bound CRT-018. The
+  [reduction](../lean/Doors/Construction/Exceptions.lean) checks n < 30
+  with kernel reduction. Only the exclusion of larger exponents relies
+  on Beukers. CRT-012–015 require no number theory. Policies in these
+  results see only m. Access to more of the arithmetic trace, adaptive
+  state, or a different way to combine corner reports gives a new
+  observation problem.
 
 * The older Cantor precision experiment has an unconditional arithmetic
   table (ARI-014). The explicit p+1 erasures 1, 4, 89 and the six shared

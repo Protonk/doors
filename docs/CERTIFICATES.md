@@ -77,12 +77,13 @@ or both. Lean expresses bounds in quarter units. Initialization at m = 0
 succeeds exactly. This classification leaves open tests using e.g. the
 lower endpoint or the individual products.
 
-**Contact (CRT-004, CRT-005).** Let a and b be the two corner
-displacements. For p ≥ 4, at a contained corner in this frame
+**Contact (CRT-004, CRT-005).** Consider a contained corner with
+displacements a and b in this frame. Assume p ≥ 4.
 
-* strict retries precisely on the rim,
-* closed retries precisely on the rim **and** max(a²,b²) ≥ 2^(p−1),
-* wide always succeeds at the first pass.
+* Strict retries precisely on the rim.
+* Closed retries precisely when the corner is on the rim **and**
+  max(a²,b²) ≥ 2^(p−1).
+* Wide always succeeds at the first pass.
 
 At these precisions coordinate conversion and subtraction are exact.
 Each squared component has fractional part ¼. Below 2^(p−1) the upward
@@ -159,7 +160,8 @@ when choosing a rule. A noncomputable subset has a mathematical selector
 only. A program needs a computable selector or a supplied finite mask.
 The result classifies the partitions realized by this experiment.
 In particular, no policy in this class reveals just the parity of two
-unknown bits. Revealing either one distinguishes two messages of equal parity. Revealing neither cannot distinguish the two parities.
+unknown bits. Revealing either one distinguishes two messages of equal
+parity. Revealing neither cannot distinguish the two parities.
 
 ## Does the closed rule ever miss another bit?
 

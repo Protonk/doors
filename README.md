@@ -16,6 +16,7 @@ changing Cantor’s reports, even when he follows the walk in reverse.
 One extra bit per arrival reveals the message. It records whether a
 corner check needed a second try.
 [Construction and proof](docs/RECOVERY.md) ·
+[Three certificates](docs/CERTIFICATES.md) ·
 [Lean proofs and claim lookup](docs/FORMALIZATION.md)
 
 ## Explore

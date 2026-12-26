@@ -1,4 +1,4 @@
-import Doors.Observation.Recovery
+import Doors.Observation.Certificate
 import Doors.Observation.Certified
 import Doors.Construction.CantorBlocks
 import Doors.Walk.Flag
@@ -47,6 +47,19 @@ def diagnostics (p : Grid) (d : Report) : Option (Attempts × Bool × Bool) := d
       [(k:ℤ), bounds.lo, bounds.hi]]
   return (steps, read, wide)
 
+-- The existing portable file already contains the first upper endpoint
+-- of every corner in quarter units. Its field "wide" means p+2 precision.
+def replay (p : Grid) (d : Report) (attempts : Attempts) (flag : Bool) : Bool := Id.run do
+  let some (cx,cy,m) := parameters d | return attempts.isEmpty && !flag
+  let upper := attempts.map fun a => (a[0]?.getD [])[2]?.getD 0
+  let expected := fun cut => upper.any fun u => decide (4*((m:ℤ)+cut) < u)
+  let controls := (corners2 p).all fun (x,y) =>
+    Rule.strict.read m (once m cx cy x y) == verify m cx cy x y &&
+    Rule.closed.read m (once m cx cy x y) == some false
+  return controls && Certificate.room .strict m cx cy p == some flag &&
+    Certificate.room .closed m cx cy p == some (expected 1) &&
+    Certificate.room .wide m cx cy p == some (expected 2)
+
 def run (c : Example) : Except String Unit := do
   let turns ← c.word.toList.mapM fun letter => match letter with
     | 'L' => .ok Turn.L
@@ -66,6 +79,8 @@ def run (c : Example) : Except String Unit := do
   let flags := rows.map (·.2.1)
   unless checkedFlags rooms c.forward == some c.flags && flags == c.flags &&
       rows.map (·.2.2) == c.wide do throw "retry"
+  for p in rooms, d in c.forward, steps in c.attempts, b in c.flags do
+    unless replay p d steps b do throw "certificate replay"
   unless stickyHistory flags == c.sticky do throw "sticky"
   match c.family with
   | "flag" =>

@@ -14,6 +14,10 @@ survives all four checks of a room. We read it and clear it between rooms.
 A flag that stays set for the entire walk gives **zero bits** on this
 family. It first fires at visit 6 for every message.
 
+Keep both arithmetic passes and change just the rule for accepting a
+bound. [Which certificate did you ask for?](CERTIFICATES.md) shows how
+the reader can recover any prescribed subset of the bits this way.
+
 ![Two 74-room walks at visit 42. Only the second new room touches the rim.](figures/recovery.svg)
 
 ## The experiment
