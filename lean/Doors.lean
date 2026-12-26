@@ -7,3 +7,7 @@ import Doors.Walk.Knowledge
 import Doors.Walk.Rigid
 import Doors.Walk.Sharp
 import Doors.Construction.Hallway
+import Doors.Geometry.Rational
+import Doors.Walk.Minimal
+import Doors.Arithmetic.Coarse
+import Doors.Results.Cantor

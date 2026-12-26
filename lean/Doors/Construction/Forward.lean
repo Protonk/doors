@@ -1,5 +1,5 @@
 import Doors.Construction.Frame
-import Doors.Observation.Diagnostic
+import Doors.Observation.Rim
 
 namespace Doors.Flag
 noncomputable section

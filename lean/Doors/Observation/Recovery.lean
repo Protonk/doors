@@ -87,10 +87,6 @@ theorem decoded (bs : List Bool) (k : ℕ) :
 theorem start (bs : List Bool) (k : ℕ) : (0,0) ∈ (flagPadded bs k).take 1 :=
   List.Mem.head _
 
-theorem read_clear (bs : List Bool) (k : ℕ) :
-    (retryFlags (flagPadded bs k)).map (decodeN bs.length) = some bs := by
-  rw [retryFlags_eq (start bs k),Option.map_some,decoded]
-
 theorem padded_injective (k : ℕ) : Function.Injective (fun bs => flagPadded bs k) := by
   intro bs cs e
   have len : bs.length = cs.length := by

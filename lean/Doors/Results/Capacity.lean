@@ -1,5 +1,5 @@
 import Doors.Results.Recovery
-import Mathlib.Data.Fintype.Pi
+import Doors.Results.Count
 
 namespace Doors.Results
 
@@ -13,11 +13,6 @@ def Carries (n rooms : ℕ) (encode : (Fin n → Bool) → List Grid)
   (∀ b c, diskHistory (encode b) = diskHistory (encode c) ∧
     reverseDiskHistory (encode b) = reverseDiskHistory (encode c) ∧
     (retryFlags (encode b)).map stickyHistory = (retryFlags (encode c)).map stickyHistory)
-
-theorem message_count {n : ℕ} {encode : (Fin n → Bool) → List Grid}
-    (h : Function.Injective encode) : (Set.range encode).ncard = 2^n := by
-  rw [Set.ncard_range_of_injective h, Nat.card_eq_fintype_card, Fintype.card_fun,
-    Fintype.card_bool, Fintype.card_fin]
 
 theorem recovery (n : ℕ) (hn : 0 < n) :
     Carries n (44*n+30) (fun b => flagWalk (List.ofFn b)) (1,-3) decodeFlags := by

@@ -39,15 +39,15 @@
   },
   {
     "id": "ARI-004",
-    "title": "Last precision exception at detour 89",
+    "title": "Ramanujan–Nagell classification",
     "informal_source": "docs/DIAGNOSTICS.md",
     "status": "external",
     "declaration": null,
     "source": null,
-    "scope": "For one extra bit the erased one-based positions are 1, 4 and 89.",
-    "assumptions": "Ramanujan–Nagell classification and arithmetic table.",
+    "scope": "A natural solution of x² + 7 = 2^n has x in {1,3,5,11,181}.",
+    "assumptions": "External theorem needed only for the explicit exception lists.",
     "dependencies": [],
-    "implementation_correspondence": "julia/test/diagnostics.jl"
+    "implementation_correspondence": "Finite numerical checks in julia/test/diagnostics.jl cannot certify the universal classification."
   },
   {
     "id": "ARI-005",
@@ -165,6 +165,53 @@
     "assumptions": "Positive precision, dyadic competitor.",
     "dependencies": [],
     "implementation_correspondence": "Compare julia/src/Diagnostics.jl"
+  },
+  {
+    "id": "ARI-014",
+    "title": "Four precisions of the Cantor detour test",
+    "informal_source": "docs/DIAGNOSTICS.md",
+    "status": "proved",
+    "declaration": "Doors.Arithmetic.Exceptions.detour_table",
+    "source": "Doors/Arithmetic/Coarse.lean",
+    "scope": "The four ordered retry flags at p−1 through p+2, with power-of-two erasures at p+1",
+    "assumptions": "t ≥ 2, one plus the one-based detour number",
+    "dependencies": [
+      "ARI-008"
+    ],
+    "implementation_correspondence": "Compare julia/src/Diagnostics.jl"
+  },
+  {
+    "id": "ARI-015",
+    "title": "Counting retries loses the detour bit in every row",
+    "informal_source": "docs/DIAGNOSTICS.md",
+    "status": "proved",
+    "declaration": "Doors.Arithmetic.Exceptions.retry_count_independent",
+    "source": "Doors/Arithmetic/Coarse.lean",
+    "scope": "Equality of the number of true flags across both heights for this detour test",
+    "assumptions": "t ≥ 2 and precision between p−1 and p+2",
+    "dependencies": [
+      "ARI-014"
+    ],
+    "implementation_correspondence": "Compare julia/src/Diagnostics.jl"
+  },
+  {
+    "id": "CAN-000",
+    "title": "Cantor family with 2^n distinct walks and recovery by omission",
+    "informal_source": "docs/CANTOR.md",
+    "status": "proved",
+    "declaration": "Doors.Results.cantor",
+    "source": "Doors/Results/Cantor.lean",
+    "scope": "Cantor family with 2^n distinct walks and recovery by omission",
+    "assumptions": "Any natural n, including the empty payload",
+    "dependencies": [
+      "CAN-001",
+      "CAN-007",
+      "CAN-008",
+      "CAN-009",
+      "CAN-010",
+      "CAN-011"
+    ],
+    "implementation_correspondence": "Compare julia/src/Cantor.jl"
   },
   {
     "id": "CAN-001",
@@ -369,6 +416,35 @@
     "implementation_correspondence": "Compare julia/src/Cantor.jl"
   },
   {
+    "id": "CAN-016",
+    "title": "Prefix continuity of encoding and omission",
+    "informal_source": "docs/CANTOR.md",
+    "status": "proved",
+    "declaration": "Doors.Cantor.stream_local",
+    "source": "Doors/Construction/CantorStream.lean",
+    "scope": "Prefix continuity of encoding and omission",
+    "assumptions": "Agreement on the first n bits.",
+    "dependencies": [
+      "CAN-012"
+    ],
+    "implementation_correspondence": "Compare julia/src/Cantor.jl"
+  },
+  {
+    "id": "CAN-017",
+    "title": "Erasing reports from either original transcript cannot reveal a bit",
+    "informal_source": "docs/CANTOR.md",
+    "status": "proved",
+    "declaration": "Doors.Results.postprocess",
+    "source": "Doors/Results/Cantor.lean",
+    "scope": "Erasing reports from either original transcript cannot reveal a bit",
+    "assumptions": "Equal payload lengths and the same function of the two histories",
+    "dependencies": [
+      "CAN-001",
+      "CAN-007"
+    ],
+    "implementation_correspondence": "Compare julia/src/Cantor.jl"
+  },
+  {
     "id": "GEO-001",
     "title": "Uniqueness of the minimum disk",
     "informal_source": "docs/REVERSAL.md",
@@ -522,6 +598,98 @@
     "implementation_correspondence": "Compare julia/src/Disk.jl"
   },
   {
+    "id": "GEO-013",
+    "title": "A rational certificate implies real minimality",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.Rational.certificate_sound",
+    "source": "Doors/Geometry/Rational.lean",
+    "scope": "A rational certificate implies real minimality",
+    "assumptions": "Acceptance of the executable single-disk check.",
+    "dependencies": [
+      "GEO-006",
+      "GEO-008"
+    ],
+    "implementation_correspondence": "Compare julia/src/Disk.jl"
+  },
+  {
+    "id": "GEO-014",
+    "title": "Accepted rational reports equal the entire real history",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.Rational.certificates_sound",
+    "source": "Doors/Geometry/Rational.lean",
+    "scope": "Accepted rational reports equal the entire real history",
+    "assumptions": "Acceptance of the prefix certificates.",
+    "dependencies": [
+      "GEO-013",
+      "GEO-001"
+    ],
+    "implementation_correspondence": "Compare julia/src/Disk.jl"
+  },
+  {
+    "id": "GEO-015",
+    "title": "Horizontal center bound",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.IsMinimumDisk.bounds_x",
+    "source": "Doors/Geometry/Disk.lean",
+    "scope": "Horizontal center bound",
+    "assumptions": "Nonempty list between the stated bounds.",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Disk.jl"
+  },
+  {
+    "id": "GEO-016",
+    "title": "Translations and quarter turns preserve minimum disks",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.register_minimum",
+    "source": "Doors/Walk/Rigid.lean",
+    "scope": "Translations and quarter turns preserve minimum disks",
+    "assumptions": "A unit incoming step fixes registration.",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Disk.jl"
+  },
+  {
+    "id": "GEO-017",
+    "title": "Reflection transports a minimum disk",
+    "informal_source": "docs/CANTOR.md",
+    "status": "proved",
+    "declaration": "Doors.Cantor.reflect_min",
+    "source": "Doors/Construction/CantorGeometry.lean",
+    "scope": "Reflection transports a minimum disk",
+    "assumptions": "Nonempty room list, integer reflection parameter.",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Disk.jl"
+  },
+  {
+    "id": "JUL-001",
+    "title": "A threshold separated by 2⁻⁸⁰ changes a slab by 32 rooms",
+    "informal_source": "docs/JULIA.md",
+    "status": "finite",
+    "declaration": null,
+    "source": null,
+    "scope": "At height 7 a binary64 conversion identifies three inputs with two distinct exact plans.",
+    "assumptions": "No trimming, t = 52/11833 and offsets 0 or ±2⁻⁸⁰.",
+    "dependencies": [],
+    "implementation_correspondence": "Julia slab planning tests and the Python reproduction in docs/JULIA.md."
+  },
+  {
+    "id": "JUL-002",
+    "title": "Comparison and refinement in the experimental apparatus",
+    "informal_source": "docs/JULIA.md",
+    "status": "informal",
+    "declaration": null,
+    "source": null,
+    "scope": "Rebuilding original inputs at a higher precision, including target and strip calculations.",
+    "assumptions": "Requires the specified Julia arithmetic environment and adequate resource limits.",
+    "dependencies": [
+      "ARI-001"
+    ],
+    "implementation_correspondence": "julia/src/Arithmetic.jl, comparison and enclosure tests. Lean covers the corner procedure only."
+  },
+  {
     "id": "REC-000",
     "title": "Arithmetic recovery",
     "informal_source": "docs/RECOVERY.md",
@@ -575,7 +743,7 @@
     "declaration": "Doors.Results.recovery_read_clear",
     "source": "Doors/Results/Recovery.lean",
     "scope": "Decode from the Boolean vector alone.",
-    "assumptions": "Public clock and prescribed precision.",
+    "assumptions": "Nonempty message, public clock and prescribed precision.",
     "dependencies": [
       "REC-006",
       "ARI-002"
@@ -816,6 +984,99 @@
     "implementation_correspondence": "Compare julia/src/Recovery.jl"
   },
   {
+    "id": "REC-021",
+    "title": "Independence under a single replacement extends to all messages",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Flag.via_replacements",
+    "source": "Doors/Construction/Histories.lean",
+    "scope": "Independence under a single replacement extends to all messages",
+    "assumptions": "Single-coordinate invariance at fixed length.",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl"
+  },
+  {
+    "id": "REC-022",
+    "title": "Forward concealment after a join",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Flag.after_join",
+    "source": "Doors/Construction/Hidden.lean",
+    "scope": "Forward concealment after a join",
+    "assumptions": "The two anchor rooms and the vertical band.",
+    "dependencies": [
+      "GEO-012"
+    ],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl"
+  },
+  {
+    "id": "REC-023",
+    "title": "The return conceals each patch in reverse",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Flag.reverse_hidden",
+    "source": "Doors/Construction/Hidden.lean",
+    "scope": "The return conceals each patch in reverse",
+    "assumptions": "Both anchors. Either zero padding or at least two bits.",
+    "dependencies": [
+      "GEO-012"
+    ],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl"
+  },
+  {
+    "id": "REC-024",
+    "title": "The writing disk stays fixed through the join",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Flag.Frame.during",
+    "source": "Doors/Construction/Histories.lean",
+    "scope": "The writing disk stays fixed through the join",
+    "assumptions": "A frame and the specified three-step interval.",
+    "dependencies": [
+      "GEO-009"
+    ],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl"
+  },
+  {
+    "id": "REC-025",
+    "title": "Each variable patch has the required frame",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Flag.isolate",
+    "source": "Doors/Construction/Frame.lean",
+    "scope": "Each variable patch has the required frame",
+    "assumptions": "Any prefix and suffix of bits, any padding.",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl"
+  },
+  {
+    "id": "REC-026",
+    "title": "Cardinality of an injectively encoded family",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Results.message_count",
+    "source": "Doors/Results/Count.lean",
+    "scope": "Cardinality of an injectively encoded family",
+    "assumptions": "Injective map from n-bit vectors to lists of lattice points",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl"
+  },
+  {
+    "id": "REC-027",
+    "title": "Decode a padded flag transcript with public message length",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Flag.read_clear",
+    "source": "Doors/Results/Recovery.lean",
+    "scope": "Decode a padded flag transcript with public message length",
+    "assumptions": "Fixed bit count and arbitrary padding for decoding, independent of reversal",
+    "dependencies": [
+      "ARI-005",
+      "REC-006"
+    ],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl"
+  },
+  {
     "id": "REV-001",
     "title": "Reversal involution",
     "informal_source": "docs/REVERSAL.md",
@@ -986,6 +1247,44 @@
     "source": "Doors/Walk/Knowledge.lean",
     "scope": "The final center can leave and return",
     "assumptions": "Compare centers only.",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Reversal.jl"
+  },
+  {
+    "id": "REV-014",
+    "title": "Eleven rooms are necessary for discrepancy two",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.compulsion_minimal",
+    "source": "Doors/Walk/Minimal.lean",
+    "scope": "Eleven rooms are necessary for discrepancy two",
+    "assumptions": "Valid word and absolute discrepancy two.",
+    "dependencies": [
+      "REV-002"
+    ],
+    "implementation_correspondence": "Compare julia/src/Reversal.jl"
+  },
+  {
+    "id": "REV-015",
+    "title": "Bound on the sum of squared center displacements",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.squaredMovement_bound",
+    "source": "Doors/Walk/Revisions.lean",
+    "scope": "Bound on the sum of squared center displacements",
+    "assumptions": "Nonempty walk.",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Reversal.jl"
+  },
+  {
+    "id": "REV-016",
+    "title": "A changed disk touches the new room",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.IsMinimumDisk.new_contact",
+    "source": "Doors/Walk/Revisions.lean",
+    "scope": "A changed disk touches the new room",
+    "assumptions": "Single addition to an existing minimum.",
     "dependencies": [],
     "implementation_correspondence": "Compare julia/src/Reversal.jl"
   },

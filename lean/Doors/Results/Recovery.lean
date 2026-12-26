@@ -1,4 +1,9 @@
 import Doors.Observation.Sticky
+import Doors.Observation.Diagnostic
+
+theorem Doors.Flag.read_clear (bs : List Bool) (k : ℕ) :
+    (retryFlags (flagPadded bs k)).map (decodeN bs.length) = some bs := by
+  rw [retryFlags_eq (start bs k),Option.map_some,decoded]
 
 /-! Statements for readers. All indexing inside Lean is zero based.
 Two histories agree across messages, separately for each direction.
@@ -15,7 +20,7 @@ theorem recovery_length (h : bs ≠ []) : (flagWalk bs).length = 44 * bs.length 
 theorem recovery_legal (h : bs ≠ []) : Legal (flagWalk bs) (1,-3) :=
   flagWalk_legal h
 
-@[simp] theorem unpadded (bs : List Bool) : flagPadded bs 0 = flagWalk bs := by
+private theorem unpadded (bs : List Bool) : flagPadded bs 0 = flagWalk bs := by
   simp [flagPadded,flagPad]
 
 theorem recovery_injective : Function.Injective flagWalk := by
