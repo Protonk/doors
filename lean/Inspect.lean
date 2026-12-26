@@ -14,6 +14,7 @@ run_cmd liftTermElabM do
     for ci in md.constants do
       let n := ci.name
       let deps := ci.getUsedConstantsAsSet.toList.filter localName
+      let refs := ci.type.getUsedConstants.toList.filter localName
       let loc ← findDeclarationRanges? n
       let line := (loc.map (·.selectionRange.pos.line)).getD 0
       let ty ← if line > 0 && !n.isInternal then do
@@ -23,6 +24,9 @@ run_cmd liftTermElabM do
       let j := Json.mkObj [
         ("name", toJson n.toString), ("module", toJson mod.toString),
         ("line", toJson line), ("statement", toJson ty),
+        ("start", toJson ((loc.map (·.range.pos.line)).getD 0)),
+        ("end", toJson ((loc.map (·.range.endPos.line)).getD 0)),
+        ("references", toJson (refs.map toString)),
         ("theorem", toJson (ci matches .thmInfo _)),
         ("deps", toJson (deps.map toString)), ("axioms", toJson (ax.toList.map toString))]
       IO.println ("DOORS " ++ j.compress)
