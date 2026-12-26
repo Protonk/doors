@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doors · Recovery and review of minimum disk histories</title>
+<link rel="stylesheet" href="paper.css">
+</head><body>
+<nav><a href="../">Doors</a><a href="proofs.html">Lean statements</a><a href="doors.pdf">PDF</a></nav>
+<main>
+<section id="questions">
+<h1>Doors</h1>
+<p class="subtitle">Recovery and review of minimum disk histories</p>
+<p class="abstract">A walker enters a new square at each step. An observer reports the smallest disk covering all squares so far. How much of the walk can a reader recover from the checks on those reports? What can the reader discard and still tell whether every disk is minimum? We study both questions for records of the distances to the four corners of each new square.</p>
+<p>For each positive integer <i>N</i> we give a family of 2<sup>N</sup> walks of length 44<i>N</i> + 30. All their disk histories coincide, separately from each end. Even the complete families of minimal corner sets forcing the radii coincide. A record of one retry bit per arrival recovers the message. If the reader never clears that flag, its entire history agrees for all messages. With the arithmetic fixed, varying just the acceptance rule can reveal any prescribed subset of the bits.</p>
+<figure><svg width="462" height="224" preserveAspectRatio="xMinYMin meet" viewBox="0 0 462 224" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>The same disk is proposed on the fifth arrival. The marked corners on the left are antipodal. Those on the right lie above the center. Each drawing gives the same four distances from the center to the corners of the last square, up to order.</title>
+
+	<clipPath id="fork-clip">
+		<rect x="0" y="0" width="462" height="224"/>
+	</clipPath>
+	<g id="fork-group" transform="scale(1,-1) translate(0,-224)" style="clip-path: url(#fork-clip)">
+		<g transform="">
+			<rect x="137.891714737574" y="144.391714737574" width="44.78342947514801" height="44.78342947514801" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="93.108285262426" y="144.391714737574" width="44.78342947514801" height="44.78342947514801" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="93.108285262426" y="99.608285262426" width="44.78342947514801" height="44.78342947514801" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="48.32485578727798" y="99.608285262426" width="44.78342947514801" height="44.78342947514801" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="48.32485578727798" y="54.82485578727798" width="44.78342947514801" height="44.78342947514801" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(98%,80%,71%); fill-rule: evenodd;"/>
+			<polyline points="160.2834 166.7834, 115.5 166.7834, 115.5 122, 70.71657 122, 70.71657 77.21657" style="stroke: rgb(9%,20%,22%); stroke-linecap: round; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<circle cx="70.71657052485199" cy="77.21657052485199" r="2.3" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.55; fill: rgb(74%,25%,14%); fill-rule: evenodd;"/>
+			<circle cx="115.5" cy="122" r="95" style="stroke: rgb(9%,20%,22%); stroke-linecap: butt; stroke-width: 1.2; fill: none; fill-rule: evenodd;"/>
+			<path d="M 115.5,122 L 182.675144,189.175144 Z" style="stroke: rgb(0%,45%,41%); stroke-linecap: butt; stroke-width: 1.05; stroke-dasharray: 3, 2;"/>
+			<circle cx="182.67514421272202" cy="189.17514421272202" r="3.8" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(0%,45%,41%); fill-rule: evenodd;"/>
+			<path d="M 115.5,122 L 48.324856,54.824856 Z" style="stroke: rgb(74%,25%,14%); stroke-linecap: butt; stroke-width: 1.05; stroke-dasharray: 3, 2;"/>
+			<circle cx="48.32485578727798" cy="54.82485578727798" r="3.8" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(74%,25%,14%); fill-rule: evenodd;"/>
+			<circle cx="115.5" cy="122" r="2.2" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.75; fill: rgb(9%,20%,22%); fill-rule: evenodd;"/>
+			<text x="99.0" y="5" style="font-family: Courier-Bold; font-size: 11px;fill: rgb(9%,20%,22%); stroke:none;" transform="translate(0,10) scale(1,-1)">LLRLR</text>
+			<rect x="368.89171473757403" y="144.391714737574" width="44.78342947514801" height="44.78342947514801" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="324.10828526242597" y="144.391714737574" width="44.78342947514801" height="44.78342947514801" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="324.10828526242597" y="99.608285262426" width="44.78342947514801" height="44.78342947514801" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="279.324855787278" y="99.608285262426" width="44.78342947514801" height="44.78342947514801" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="279.324855787278" y="144.391714737574" width="44.78342947514801" height="44.78342947514801" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(98%,80%,71%); fill-rule: evenodd;"/>
+			<polyline points="391.2834 166.7834, 346.5 166.7834, 346.5 122, 301.7166 122, 301.7166 166.7834" style="stroke: rgb(9%,20%,22%); stroke-linecap: round; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<circle cx="301.716570524852" cy="166.783429475148" r="2.3" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.55; fill: rgb(74%,25%,14%); fill-rule: evenodd;"/>
+			<circle cx="346.5" cy="122" r="95" style="stroke: rgb(9%,20%,22%); stroke-linecap: butt; stroke-width: 1.2; fill: none; fill-rule: evenodd;"/>
+			<path d="M 346.5,122 L 413.675144,189.175144 Z" style="stroke: rgb(0%,45%,41%); stroke-linecap: butt; stroke-width: 1.05; stroke-dasharray: 3, 2;"/>
+			<circle cx="413.675144212722" cy="189.17514421272202" r="3.8" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(0%,45%,41%); fill-rule: evenodd;"/>
+			<path d="M 346.5,122 L 279.324856,189.175144 Z" style="stroke: rgb(74%,25%,14%); stroke-linecap: butt; stroke-width: 1.05; stroke-dasharray: 3, 2;"/>
+			<circle cx="279.324855787278" cy="189.17514421272202" r="3.8" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(74%,25%,14%); fill-rule: evenodd;"/>
+			<circle cx="346.5" cy="122" r="2.2" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.75; fill: rgb(9%,20%,22%); fill-rule: evenodd;"/>
+			<text x="330.0" y="5" style="font-family: Courier-Bold; font-size: 11px;fill: rgb(9%,20%,22%); stroke:none;" transform="translate(0,10) scale(1,-1)">LLRRL</text>
+		</g>
+	</g>
+</svg><figcaption>The same disk is proposed on the fifth arrival. The marked corners on the left are antipodal. Those on the right lie above the center. Each drawing gives the same four distances from the center to the corners of the last square, up to order.</figcaption></figure>
+<p>With the corner labels, the reader can check the entire disk history. Dropping the labels makes that check impossible in general, even given the disks, exact distances and retry bits. Yet the same erasure leaves enough information to recover every message in our family from truthful reports.</p>
+<p class="note">The numbered results below link to Lean statements and proofs. Section 8 describes the arithmetic model and the one external number-theoretic bound.</p>
+</section>
+<section id="review">
+<h2>1. Which corner?</h2>
+<p>The entrance is (0, −1). The first room is centered at (0, 0). At each room, turn left or right by a quarter turn and travel one unit. The last turn reaches the exit. No vertex, including either gate, can occur twice. A word of <i>n</i> letters therefore has <i>n</i> rooms and <i>n</i> + 1 edges. Only the closed, axis-aligned unit squares centered at the rooms enter the geometry.</p>
+<p>Write <i>D</i><sub>k</sub> = (<i>c</i><sub>k</sub>, <i>R</i><sub>k</sub><sup>2</sup>) for the unique minimum enclosing disk of the first <i>k</i> squares. It suffices to cover their corners. Centers of competing disks range over the real plane. A submission gives one proposed disk per arrival, with rational center coordinates and squared radius. It can be wrong.</p>
+<p class="links"><a href="proofs.html#REV-009" title="Alternating unit edges and no repetitions characterize legality">REV-009</a> <a href="proofs.html#GEO-003" title="Existence of the minimum disk">GEO-003</a> <a href="proofs.html#GEO-001" title="Uniqueness of the minimum disk">GEO-001</a> <a href="proofs.html#GEO-008" title="Four corners suffice per square">GEO-008</a></p>
+<h3>Two records of one submission</h3>
+<p>The reader receives the proposed disk, the four exact squared distances from its center to the new corners, and the outcome of the strict check (<a href="#verification">§5</a>) applied to the proposed disk. We assume accurate distances and check outcomes, even for an incorrect disk. Let the ordered record list the distances southwest, northwest, southeast, northeast. The second record replaces each list by its multiset. Times and multiplicities survive.</p>
+<div class="claim"><p><strong>Theorem 1.</strong> The ordered record determines the rooms and whether every submitted disk is minimum. No predicate of the second record decides the latter question for all legal five-room walks, even if every submitted disk covers its entire prefix.</p><p class="links"><a href="proofs.html#OBS-001" title="A labelled record recovers the rooms and permits review">OBS-001</a> <a href="proofs.html#OBS-004" title="The loss map erases only corner order">OBS-004</a> <a href="proofs.html#OBS-003" title="No universal review after removing corner labels">OBS-003</a></p></div>
+<p>For example, the east minus west squared distances along the bottom edge give twice the horizontal displacement of the room center from the proposed center. A corresponding vertical difference recovers the other coordinate.</p>
+<div class="scroll"><table>
+<tr><th>Word</th><th>Fifth room</th><th>Ordered squared distances</th><th>True final squared radius</th></tr>
+<tr><td>LLRLR</td><td>(−2, −2)</td><td>9/2, 5/2, 5/2, 1/2</td><td>9/2</td></tr>
+<tr><td>LLRRL</td><td>(−2, 0)</td><td>5/2, 9/2, 1/2, 5/2</td><td>13/4</td></tr>
+</table></div>
+<p>Use the true disks for the first four common rooms. Then submit center (−1, −1) and squared radius 9/2 for both. Both histories give the retry flags 00001. The one means a second pass was needed. The second walk still fits the fourth disk, centered at (−1, −1/2). The check at the fifth square certifies containment. Establishing minimality also requires a lower bound.</p>
+<p class="links"><a href="proofs.html#OBS-002" title="The five-room fork">OBS-002</a> <a href="proofs.html#GEO-014" title="Accepted rational reports equal the entire real history">GEO-014</a></p>
+</section>
+<section id="family">
+<h2>2. Which walk?</h2>
+<p>Now the reports are truthful. For the reverse history, reverse the order of the same physical squares, keeping their coordinates fixed. Equality in one direction always compares different messages. A walk&#x27;s forward and reverse histories need not equal each other.</p>
+<div class="claim"><p><strong>Theorem 2.</strong> For every <i>N</i> ≥ 1 there are 2<sup>N</sup> distinct legal walks of 44<i>N</i> + 30 rooms with the same gates. At each arrival from either end, the same disk is minimum for every message and covers the union of their prefixes. The family of all inclusion-minimal sets of forcing corners is nonempty and identical across messages, even with each corner indexed by its supplier.</p><p class="links"><a href="proofs.html#REC-000" title="Arithmetic recovery">REC-000</a> <a href="proofs.html#REC-035" title="All indexed minimal supports agree">REC-035</a> <a href="proofs.html#REC-036" title="Common proof by coverage and support">REC-036</a></p></div>
+<h3>What a certificate includes</h3>
+<p>A site is a visit index and a corner of the room at that index. Count visits from the observer’s own end, starting at one in the text and zero in Lean’s lists. A finite set <i>W</i> of sites forces a squared radius <i>r</i> if, for every possible center <i>z</i>, at least one site in <i>W</i> is at squared distance at least <i>r</i> from <i>z</i>. A basis is a forcing set for the minimum radius with no proper forcing subset. We retain the unordered family of all bases, including ties.</p>
+<p>Every nonempty prefix has a basis. Each site in one lies on the rim. In the plane the familiar configurations are opposite endpoints of a diameter and triangles containing the center in their interior [<a href="#ref-3">3</a>, <a href="#ref-4">4</a>]. The formal definition uses the lower bound directly, without needing a classification by size.</p>
+<p class="links"><a href="proofs.html#GEO-019" title="An indexed lower bound certifies a covered disk">GEO-019</a> <a href="proofs.html#GEO-020" title="Nonempty family of minimal supports">GEO-020</a> <a href="proofs.html#GEO-021" title="Every irredundant corner is tight">GEO-021</a></p>
+<h3>A proof common to all messages</h3>
+<p>Given the public family and a visit, a reader can check coverage against the union of possible prefix rooms. One basis drawn from sites supplied by every variant establishes the matching lower bound. This certifies the disk for any member of the family. Membership of a particular walk remains a separate premise.</p>
+<p>Revealing every basis avoids a tie-breaking convention. The observation contains no choice by a sender between tied witnesses.</p>
+<p class="note">Word count. The underlying paths are self-avoiding walks on the directed L-lattice [<a href="#ref-1">1</a>, <a href="#ref-2">2</a>]. Starting vertically, their axes alternate. Fixing the initial sign divides the count by two. The number of legal words of length <i>n</i> ≥ 1 is A322419(<i>n</i> + 1)/2. At five rooms there are sixteen words. The last letter counts even if two exits give the same rooms.</p>
+<p class="links"><a href="proofs.html#LAT-001" title="L-lattice path count">LAT-001</a></p>
+</section>
+<section id="construction">
+<h2>3. A contact outside every basis</h2>
+<p>Write the message as bits <i>b</i><sub>j</sub> indexed from zero. Start with A, put J between consecutive blocks B, and append T. Concatenation is literal. The exponent denotes repetition.</p>
+<pre>A     LRRLRLRLRLRLRRLLRRLLRRLLRLRRL
+B(0)  RRLRLRLLRLLRRL
+B(1)  RRLRLRLLRLRLLR
+J     LRLRLRLRLRLRRL
+T     RLRRL (RRLL)^(4N+2) RL</pre>
+<p>The exit is (1, −3). In block <i>j</i>, set <i>u</i> = 7 + 4<i>j</i> and <i>a</i> = 2 − 2<i>b</i><sub>j</sub>. Only two room centers depend on the bit. At visits 41 + 28<i>j</i> and 42 + 28<i>j</i> they are (2<i>u</i> − 2, <i>a</i>) and (2<i>u</i> − 1, <i>a</i>). The fixed disk here has center (<i>u</i> − 1, 3) and squared radius <i>u</i>² + <i>u</i> + 12½.</p>
+<p class="links"><a href="proofs.html#REC-009" title="Physical route agrees with the turn word">REC-009</a> <a href="proofs.html#REC-001" title="Legality of the flag family">REC-001</a> <a href="proofs.html#REC-008" title="Length of the flag walk">REC-008</a> <a href="proofs.html#REC-025" title="Each variable patch has the required frame">REC-025</a> <a href="proofs.html#REC-024" title="The writing disk stays fixed through the join">REC-024</a></p>
+<figure><svg width="462" height="224" preserveAspectRatio="xMinYMin meet" viewBox="0 0 462 224" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>Visit 42 in the entrance frame. The same two teal corners force the disk. Only the lower detour supplies the third contact, in vermilion. Both walks reach (13, 1) at visit 43.</title>
+
+	<clipPath id="contact-clip">
+		<rect x="0" y="0" width="462" height="224"/>
+	</clipPath>
+	<g id="contact-group" transform="scale(1,-1) translate(0,-224)" style="clip-path: url(#contact-clip)">
+		<g transform="">
+			<rect x="40.89092147372314" y="81.82588079354323" width="11.478319773273363" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="29.412601700449788" y="81.82588079354323" width="11.478319773273366" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="29.412601700449788" y="93.30420056681659" width="11.478319773273366" height="11.478319773273356" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="40.89092147372314" y="93.30420056681659" width="11.478319773273363" height="11.478319773273356" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="40.89092147372314" y="104.78252034008995" width="11.478319773273363" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="52.36924124699651" y="104.78252034008995" width="11.478319773273363" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="52.36924124699651" y="116.26084011336332" width="11.478319773273363" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="63.847561020269865" y="116.26084011336332" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="63.847561020269865" y="127.73915988663668" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="75.32588079354323" y="127.73915988663668" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="75.32588079354323" y="139.21747965991005" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="86.80420056681659" y="139.21747965991005" width="11.478319773273356" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="86.80420056681659" y="150.6957994331834" width="11.478319773273356" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="98.28252034008995" y="150.6957994331834" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="98.28252034008995" y="139.21747965991005" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="109.76084011336332" y="139.21747965991005" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="109.76084011336332" y="150.6957994331834" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="121.23915988663668" y="150.6957994331834" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="121.23915988663668" y="139.21747965991005" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="132.71747965991005" y="139.21747965991005" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="132.71747965991005" y="150.6957994331834" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="144.1957994331834" y="150.6957994331834" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="144.1957994331834" y="139.21747965991005" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="155.67411920645677" y="139.21747965991005" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="155.67411920645677" y="150.6957994331834" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="167.15243897973014" y="150.6957994331834" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="167.15243897973014" y="162.17411920645677" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="178.63075875300348" y="162.17411920645677" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="178.63075875300348" y="150.6957994331834" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="190.10907852627685" y="150.6957994331834" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="190.10907852627685" y="139.21747965991005" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="178.63075875300348" y="139.21747965991005" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="178.63075875300348" y="127.73915988663668" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="167.15243897973014" y="127.73915988663668" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="167.15243897973014" y="116.26084011336332" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="155.67411920645677" y="116.26084011336332" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="155.67411920645677" y="104.78252034008995" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="167.15243897973014" y="104.78252034008995" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="167.15243897973014" y="93.30420056681659" width="11.47831977327337" height="11.478319773273356" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="178.63075875300348" y="93.30420056681659" width="11.47831977327337" height="11.478319773273356" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="178.63075875300348" y="104.78252034008995" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(98%,80%,71%); fill-rule: evenodd;"/>
+			<rect x="190.10907852627685" y="104.78252034008995" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(98%,80%,71%); fill-rule: evenodd;"/>
+			<polyline points="46.63008 87.56504, 35.15176 87.56504, 35.15176 99.04336, 46.63008 99.04336, 46.63008 110.5217, 58.1084 110.5217, 58.1084 122, 69.58672 122, 69.58672 133.4783, 81.06504 133.4783, 81.06504 144.9566, 92.54336 144.9566, 92.54336 156.435, 104.0217 156.435, 104.0217 144.9566, 115.5 144.9566, 115.5 156.435, 126.9783 156.435, 126.9783 144.9566, 138.4566 144.9566, 138.4566 156.435, 149.935 156.435, 149.935 144.9566, 161.4133 144.9566, 161.4133 156.435, 172.8916 156.435, 172.8916 167.9133, 184.3699 167.9133, 184.3699 156.435, 195.8482 156.435, 195.8482 144.9566, 184.3699 144.9566, 184.3699 133.4783, 172.8916 133.4783, 172.8916 122, 161.4133 122, 161.4133 110.5217, 172.8916 110.5217, 172.8916 99.04336, 184.3699 99.04336, 184.3699 110.5217, 195.8482 110.5217" style="stroke: rgb(9%,20%,22%); stroke-linecap: round; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<circle cx="184.36991863964016" cy="110.52168022672663" r="2.3" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.55; fill: rgb(74%,25%,14%); fill-rule: evenodd;"/>
+			<circle cx="195.84823841291353" cy="110.52168022672663" r="2.3" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.55; fill: rgb(74%,25%,14%); fill-rule: evenodd;"/>
+			<circle cx="115.5" cy="122" r="95" style="stroke: rgb(9%,20%,22%); stroke-linecap: butt; stroke-width: 1.2; fill: none; fill-rule: evenodd;"/>
+			<path d="M 115.5,122 L 29.412602,81.825881 Z" style="stroke: rgb(0%,45%,41%); stroke-linecap: butt; stroke-width: 1.05; stroke-dasharray: 3, 2;"/>
+			<circle cx="29.412601700449784" cy="81.82588079354323" r="3.8" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(0%,45%,41%); fill-rule: evenodd;"/>
+			<path d="M 115.5,122 L 201.587398,162.174119 Z" style="stroke: rgb(0%,45%,41%); stroke-linecap: butt; stroke-width: 1.05; stroke-dasharray: 3, 2;"/>
+			<circle cx="201.58739829955022" cy="162.17411920645677" r="3.8" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(0%,45%,41%); fill-rule: evenodd;"/>
+			<circle cx="115.5" cy="122" r="2.2" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.75; fill: rgb(9%,20%,22%); fill-rule: evenodd;"/>
+			<text x="102.3" y="5" style="font-family: Courier-Bold; font-size: 11px;fill: rgb(9%,20%,22%); stroke:none;" transform="translate(0,10) scale(1,-1)">B(0)</text>
+			<rect x="271.89092147372315" y="81.82588079354323" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="260.4126017004498" y="81.82588079354323" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="260.4126017004498" y="93.30420056681659" width="11.47831977327337" height="11.478319773273356" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="271.89092147372315" y="93.30420056681659" width="11.47831977327337" height="11.478319773273356" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="271.89092147372315" y="104.78252034008995" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="283.3692412469965" y="104.78252034008995" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="283.3692412469965" y="116.26084011336332" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="294.84756102026984" y="116.26084011336332" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="294.84756102026984" y="127.73915988663668" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="306.3258807935432" y="127.73915988663668" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="306.3258807935432" y="139.21747965991005" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="317.8042005668166" y="139.21747965991005" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="317.8042005668166" y="150.6957994331834" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="329.28252034008995" y="150.6957994331834" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="329.28252034008995" y="139.21747965991005" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="340.7608401133633" y="139.21747965991005" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="340.7608401133633" y="150.6957994331834" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="352.2391598866367" y="150.6957994331834" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="352.2391598866367" y="139.21747965991005" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="363.71747965991005" y="139.21747965991005" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="363.71747965991005" y="150.6957994331834" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="375.1957994331834" y="150.6957994331834" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="375.1957994331834" y="139.21747965991005" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="386.6741192064568" y="139.21747965991005" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="386.6741192064568" y="150.6957994331834" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="398.1524389797301" y="150.6957994331834" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="398.1524389797301" y="162.17411920645677" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="409.6307587530035" y="162.17411920645677" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="409.6307587530035" y="150.6957994331834" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="421.10907852627685" y="150.6957994331834" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="421.10907852627685" y="139.21747965991005" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="409.6307587530035" y="139.21747965991005" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="409.6307587530035" y="127.73915988663668" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="398.1524389797301" y="127.73915988663668" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="398.1524389797301" y="116.26084011336332" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="386.6741192064568" y="116.26084011336332" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="386.6741192064568" y="104.78252034008995" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="398.1524389797301" y="104.78252034008995" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="398.1524389797301" y="93.30420056681659" width="11.47831977327337" height="11.478319773273356" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="409.6307587530035" y="93.30420056681659" width="11.47831977327337" height="11.478319773273356" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="409.6307587530035" y="81.82588079354323" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(98%,80%,71%); fill-rule: evenodd;"/>
+			<rect x="421.10907852627685" y="81.82588079354323" width="11.47831977327337" height="11.47831977327337" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(98%,80%,71%); fill-rule: evenodd;"/>
+			<polyline points="277.6301 87.56504, 266.1518 87.56504, 266.1518 99.04336, 277.6301 99.04336, 277.6301 110.5217, 289.1084 110.5217, 289.1084 122, 300.5867 122, 300.5867 133.4783, 312.065 133.4783, 312.065 144.9566, 323.5434 144.9566, 323.5434 156.435, 335.0217 156.435, 335.0217 144.9566, 346.5 144.9566, 346.5 156.435, 357.9783 156.435, 357.9783 144.9566, 369.4566 144.9566, 369.4566 156.435, 380.935 156.435, 380.935 144.9566, 392.4133 144.9566, 392.4133 156.435, 403.8916 156.435, 403.8916 167.9133, 415.3699 167.9133, 415.3699 156.435, 426.8482 156.435, 426.8482 144.9566, 415.3699 144.9566, 415.3699 133.4783, 403.8916 133.4783, 403.8916 122, 392.4133 122, 392.4133 110.5217, 403.8916 110.5217, 403.8916 99.04336, 415.3699 99.04336, 415.3699 87.56504, 426.8482 87.56504" style="stroke: rgb(9%,20%,22%); stroke-linecap: round; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<circle cx="415.36991863964016" cy="87.56504068017992" r="2.3" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.55; fill: rgb(74%,25%,14%); fill-rule: evenodd;"/>
+			<circle cx="426.84823841291353" cy="87.56504068017992" r="2.3" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.55; fill: rgb(74%,25%,14%); fill-rule: evenodd;"/>
+			<circle cx="346.5" cy="122" r="95" style="stroke: rgb(9%,20%,22%); stroke-linecap: butt; stroke-width: 1.2; fill: none; fill-rule: evenodd;"/>
+			<path d="M 346.5,122 L 260.412602,81.825881 Z" style="stroke: rgb(0%,45%,41%); stroke-linecap: butt; stroke-width: 1.05; stroke-dasharray: 3, 2;"/>
+			<circle cx="260.4126017004498" cy="81.82588079354323" r="3.8" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(0%,45%,41%); fill-rule: evenodd;"/>
+			<path d="M 346.5,122 L 432.587398,162.174119 Z" style="stroke: rgb(0%,45%,41%); stroke-linecap: butt; stroke-width: 1.05; stroke-dasharray: 3, 2;"/>
+			<circle cx="432.5873982995502" cy="162.17411920645677" r="3.8" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(0%,45%,41%); fill-rule: evenodd;"/>
+			<path d="M 346.5,122 L 432.587398,81.825881 Z" style="stroke: rgb(74%,25%,14%); stroke-linecap: butt; stroke-width: 1.05; stroke-dasharray: 3, 2;"/>
+			<circle cx="432.5873982995502" cy="81.82588079354323" r="3.8" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(74%,25%,14%); fill-rule: evenodd;"/>
+			<circle cx="346.5" cy="122" r="2.2" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.75; fill: rgb(9%,20%,22%); fill-rule: evenodd;"/>
+			<text x="333.3" y="5" style="font-family: Courier-Bold; font-size: 11px;fill: rgb(9%,20%,22%); stroke:none;" transform="translate(0,10) scale(1,-1)">B(1)</text>
+		</g>
+	</g>
+</svg><figcaption>Visit 42 in the entrance frame. The same two teal corners force the disk. Only the lower detour supplies the third contact, in vermilion. Both walks reach (13, 1) at visit 43.</figcaption></figure>
+<p>The diameter endpoints are (−3/2, −1/2) and (2<i>u</i> − 1/2, 13/2). The first variable square is interior. Call the second arrival of the pair the <i>write</i>. Its square touches the circle exactly for bit one. At these visits only the two fixed diameter endpoints can belong to a basis. The third contact at (2<i>u</i> − 1/2, −1/2), when present, adds no new minimal support. The disk stays fixed through the next arrival, where the routes rejoin.</p>
+<p class="links"><a href="proofs.html#GEO-009" title="Two opposite points certify an enclosing disk">GEO-009</a> <a href="proofs.html#REC-015" title="No contact at the first variable room">REC-015</a> <a href="proofs.html#REC-016" title="Optional rim contact">REC-016</a> <a href="proofs.html#REC-032" title="Only the fixed diameter can support a write">REC-032</a></p>
+</section>
+<section id="histories">
+<h2>4. Every later disk</h2>
+<p>There is a second obligation after a write. A later disk can move. Whether a square was interior at one visit does not decide whether it can supply a witness at the next. The estimates below apply to the disk at the visit being checked.</p>
+<figure><svg width="462" height="148" preserveAspectRatio="xMinYMin meet" viewBox="0 0 462 148" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>The complete walk for 101. The three writes are marked at visits 42, 70 and 98. On the way back from the exit the two rows at the bottom supply the horizontal span before the observer reaches any write.</title>
+
+	<clipPath id="whole-clip">
+		<rect x="0" y="0" width="462" height="148"/>
+	</clipPath>
+	<g id="whole-group" transform="scale(1,-1) translate(0,-148)" style="clip-path: url(#whole-clip)">
+		<g transform="">
+			<rect x="21.75" y="29.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="8.25" y="29.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="8.25" y="42.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="21.75" y="42.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="21.75" y="56.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="35.25" y="56.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="35.25" y="69.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="48.75" y="69.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="48.75" y="83.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="62.25" y="83.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="62.25" y="96.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="75.75" y="96.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="75.75" y="110.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="89.25" y="110.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="89.25" y="96.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="102.75" y="96.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="102.75" y="110.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="116.25" y="110.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="116.25" y="96.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="129.75" y="96.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="129.75" y="110.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="143.25" y="110.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="143.25" y="96.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="156.75" y="96.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="156.75" y="110.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="170.25" y="110.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="170.25" y="123.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="183.75" y="123.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="183.75" y="110.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="197.25" y="110.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="197.25" y="96.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="183.75" y="96.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="183.75" y="83.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="170.25" y="83.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="170.25" y="69.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="156.75" y="69.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="156.75" y="56.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="170.25" y="56.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="170.25" y="42.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="183.75" y="42.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="183.75" y="29.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="197.25" y="29.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(98%,80%,71%); fill-rule: evenodd;"/>
+			<rect x="197.25" y="42.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="210.75" y="42.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="210.75" y="56.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="224.25" y="56.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="224.25" y="69.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="237.75" y="69.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="237.75" y="83.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="251.25" y="83.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="251.25" y="96.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="264.75" y="96.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="264.75" y="110.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="278.25" y="110.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="278.25" y="123.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="291.75" y="123.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="291.75" y="110.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="305.25" y="110.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="305.25" y="96.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="291.75" y="96.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="291.75" y="83.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="278.25" y="83.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="278.25" y="69.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="264.75" y="69.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="264.75" y="56.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="278.25" y="56.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="278.25" y="42.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="291.75" y="42.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="291.75" y="56.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="305.25" y="56.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(98%,80%,71%); fill-rule: evenodd;"/>
+			<rect x="305.25" y="42.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="318.75" y="42.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="318.75" y="56.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="332.25" y="56.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="332.25" y="69.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="345.75" y="69.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="345.75" y="83.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="359.25" y="83.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="359.25" y="96.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="372.75" y="96.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="372.75" y="110.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="386.25" y="110.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="386.25" y="123.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="399.75" y="123.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="399.75" y="110.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="413.25" y="110.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="413.25" y="96.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="399.75" y="96.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="399.75" y="83.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="386.25" y="83.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="386.25" y="69.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="372.75" y="69.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="372.75" y="56.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="386.25" y="56.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="386.25" y="42.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="399.75" y="42.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="399.75" y="29.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="413.25" y="29.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(98%,80%,71%); fill-rule: evenodd;"/>
+			<rect x="413.25" y="42.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="426.75" y="42.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="426.75" y="29.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="440.25" y="29.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="440.25" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="426.75" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="426.75" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="413.25" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="413.25" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="399.75" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="399.75" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="386.25" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="386.25" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="372.75" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="372.75" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="359.25" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="359.25" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="345.75" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="345.75" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="332.25" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="332.25" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="318.75" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="318.75" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="305.25" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="305.25" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="291.75" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="291.75" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="278.25" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="278.25" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="264.75" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="264.75" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="251.25" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="251.25" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="237.75" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="237.75" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="224.25" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="224.25" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="210.75" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="210.75" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="197.25" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="197.25" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="183.75" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="183.75" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="170.25" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="170.25" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="156.75" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="156.75" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="143.25" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="143.25" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="129.75" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="129.75" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="116.25" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="116.25" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="102.75" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="102.75" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="89.25" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="89.25" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="75.75" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="75.75" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="62.25" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="62.25" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="48.75" y="15.75" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="48.75" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<rect x="35.25" y="2.25" width="13.5" height="13.5" style="stroke: rgb(57%,67%,65%); stroke-linecap: butt; stroke-width: 0.52; fill: rgb(89%,93%,92%); fill-rule: evenodd;"/>
+			<polyline points="28.5 36, 15 36, 15 49.5, 28.5 49.5, 28.5 63, 42 63, 42 76.5, 55.5 76.5, 55.5 90, 69 90, 69 103.5, 82.5 103.5, 82.5 117, 96 117, 96 103.5, 109.5 103.5, 109.5 117, 123 117, 123 103.5, 136.5 103.5, 136.5 117, 150 117, 150 103.5, 163.5 103.5, 163.5 117, 177 117, 177 130.5, 190.5 130.5, 190.5 117, 204 117, 204 103.5, 190.5 103.5, 190.5 90, 177 90, 177 76.5, 163.5 76.5, 163.5 63, 177 63, 177 49.5, 190.5 49.5, 190.5 36, 204 36, 204 49.5, 217.5 49.5, 217.5 63, 231 63, 231 76.5, 244.5 76.5, 244.5 90, 258 90, 258 103.5, 271.5 103.5, 271.5 117, 285 117, 285 130.5, 298.5 130.5, 298.5 117, 312 117, 312 103.5, 298.5 103.5, 298.5 90, 285 90, 285 76.5, 271.5 76.5, 271.5 63, 285 63, 285 49.5, 298.5 49.5, 298.5 63, 312 63, 312 49.5, 325.5 49.5, 325.5 63, 339 63, 339 76.5, 352.5 76.5, 352.5 90, 366 90, 366 103.5, 379.5 103.5, 379.5 117, 393 117, 393 130.5, 406.5 130.5, 406.5 117, 420 117, 420 103.5, 406.5 103.5, 406.5 90, 393 90, 393 76.5, 379.5 76.5, 379.5 63, 393 63, 393 49.5, 406.5 49.5, 406.5 36, 420 36, 420 49.5, 433.5 49.5, 433.5 36, 447 36, 447 22.5, 433.5 22.5, 433.5 9, 420 9, 420 22.5, 406.5 22.5, 406.5 9, 393 9, 393 22.5, 379.5 22.5, 379.5 9, 366 9, 366 22.5, 352.5 22.5, 352.5 9, 339 9, 339 22.5, 325.5 22.5, 325.5 9, 312 9, 312 22.5, 298.5 22.5, 298.5 9, 285 9, 285 22.5, 271.5 22.5, 271.5 9, 258 9, 258 22.5, 244.5 22.5, 244.5 9, 231 9, 231 22.5, 217.5 22.5, 217.5 9, 204 9, 204 22.5, 190.5 22.5, 190.5 9, 177 9, 177 22.5, 163.5 22.5, 163.5 9, 150 9, 150 22.5, 136.5 22.5, 136.5 9, 123 9, 123 22.5, 109.5 22.5, 109.5 9, 96 9, 96 22.5, 82.5 22.5, 82.5 9, 69 9, 69 22.5, 55.5 22.5, 55.5 9, 42 9" style="stroke: rgb(9%,20%,22%); stroke-linecap: round; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<circle cx="204.0" cy="36.0" r="2.3" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.55; fill: rgb(74%,25%,14%); fill-rule: evenodd;"/>
+			<circle cx="312.0" cy="63.0" r="2.3" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.55; fill: rgb(74%,25%,14%); fill-rule: evenodd;"/>
+			<circle cx="420.0" cy="36.0" r="2.3" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.55; fill: rgb(74%,25%,14%); fill-rule: evenodd;"/>
+			<path d="M 204,39 L 204,132 Z" style="stroke: rgb(74%,25%,14%); stroke-linecap: butt; stroke-width: 0.85; stroke-dasharray: 2, 2;"/>
+			<text x="198.44" y="136" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(74%,25%,14%); stroke:none;" transform="translate(0,272) scale(1,-1)">42</text>
+			<path d="M 312,66 L 312,132 Z" style="stroke: rgb(74%,25%,14%); stroke-linecap: butt; stroke-width: 0.85; stroke-dasharray: 2, 2;"/>
+			<text x="306.44" y="136" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(74%,25%,14%); stroke:none;" transform="translate(0,272) scale(1,-1)">70</text>
+			<path d="M 420,39 L 420,132 Z" style="stroke: rgb(74%,25%,14%); stroke-linecap: butt; stroke-width: 0.85; stroke-dasharray: 2, 2;"/>
+			<text x="414.44" y="136" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(74%,25%,14%); stroke:none;" transform="translate(0,272) scale(1,-1)">98</text>
+		</g>
+	</g>
+</svg><figcaption>The complete walk for 101. The three writes are marked at visits 42, 70 and 98. On the way back from the exit the two rows at the bottom supply the horizontal span before the observer reaches any write.</figcaption></figure>
+<h3>Slack between columns</h3>
+<p>For two squares at the same height and horizontal separation <i>W</i>, interpolating corresponding corners to offset <i>z</i> saves <i>z</i>(<i>W</i> − <i>z</i>) in squared distance relative to the interpolated endpoint costs. Moving from height <i>y</i> to <i>a</i> at disk center height <i>v</i> costs, at the farthest corner,</p>
+<p class="eq">(|<i>a</i> − <i>v</i>| + ½)² − (|<i>y</i> − <i>v</i>| + ½)².</p>
+<div class="claim"><p><strong>Lemma 3.</strong> If the disk covers both squares and 0 &lt; <i>z</i> &lt; <i>W</i>, any intermediate lattice square with vertical cost at most <i>z</i>(<i>W</i> − <i>z</i>) lies strictly inside the disk. This includes equality in the cost bound.</p><p class="links"><a href="proofs.html#GEO-002" title="Horizontal interpolation slack">GEO-002</a> <a href="proofs.html#GEO-011" title="Exact cost of moving vertically">GEO-011</a> <a href="proofs.html#GEO-018" title="Strict slack between columns">GEO-018</a></p></div>
+<p>Before padding, the center height lies between −2 and 7. After the rejoin, the forward prefix contains (−1, 1) and (2<i>u</i>, 1). The saving is at least 14 and the height bound allows a cost of 14. In reverse, the anchors (2, −1) and (8<i>N</i> + 7, −1) give a saving of at least 22 against a cost of at most 18. Thus no variable room supplies a basis corner in these later prefixes.</p>
+<p class="links"><a href="proofs.html#GEO-005" title="Vertical center bound">GEO-005</a> <a href="proofs.html#REC-033" title="Strict interior after the join">REC-033</a> <a href="proofs.html#REC-034" title="Strict interior on the return">REC-034</a></p>
+<p>The construction also permits padding after the return. At every length <i>L</i> ≥ 118 the two disk histories can agree while the strict flags recover floor((<i>L</i> − 30)/44) bits. The padding theorem gives a lower bound on the achievable message length.</p>
+<p class="links"><a href="proofs.html#REC-005" title="Padded linear lower bound">REC-005</a></p>
+</section>
+<section id="verification">
+<h2>5. One bit per arrival</h2>
+<p>Return to the family in <a href="#family">§2</a>. The observer computes the true disk. A second procedure checks containment of the new square at eligible visits. The reader gets a Boolean per arrival. Nothing about the coordinates, supports, disk or ordered distances need be transmitted to decode the message.</p>
+<h3>The strict procedure</h3>
+<p>Eligibility means an integral center and squared radius <i>m</i> + ½ for an integer <i>m</i> ≥ 0. Otherwise emit zero. Each corner displacement has half-integer coordinates. Its squared length <i>D</i> is an even integer plus ½. A supporting corner makes <i>m</i> even, so the next possible value outside the disk is <i>m</i> + 2½.</p>
+<p>Use binary significands of <i>p</i> = max(2, bit length of <i>m</i>) bits, with sufficient exponent range. Convert the corner and center coordinates separately into outward intervals. Subtract in each coordinate, multiply each difference interval by itself and add the products. Round outwards at each operation. Require the upper endpoint <i>U</i> to satisfy</p>
+<p class="eq"><i>U</i> &lt; <i>m</i> + 1.</p>
+<p class="links"><a href="proofs.html#ARI-011" title="Per-operation enclosure">ARI-011</a> <a href="proofs.html#ARI-012" title="Tight downward rounding">ARI-012</a> <a href="proofs.html#ARI-013" title="Tight upward rounding">ARI-013</a></p>
+<p>If unresolved, rebuild from the original inputs at 2<i>p</i> bits. Failure yields no Boolean. On success record whether any corner needed the second pass. Read after the room, then clear. This diagnostic belongs to the verifier. It is distinct from a hardware inexact flag [<a href="#ref-5">5</a>, <a href="#ref-6">6</a>].</p>
+<div class="claim"><p><strong>Theorem 4.</strong> All required checks succeed. After initialization a retry at an eligible arrival occurs exactly when the new square touches the rim. At visit 42 + 28<i>j</i> the flag equals <i>b</i><sub>j</sub>. Every other flag is independent of the message at fixed length.</p><p class="links"><a href="proofs.html#ARI-002" title="Rim criterion for a corner">ARI-002</a> <a href="proofs.html#ARI-005" title="Successful room checks coincide with geometry">ARI-005</a> <a href="proofs.html#REC-010" title="At visit 42 + 28j">REC-010</a> <a href="proofs.html#REC-011" title="All other visits">REC-011</a> <a href="proofs.html#REC-013" title="All required checks succeed">REC-013</a></p></div>
+<p>At initialization (<i>m</i> = 0), the first room succeeds immediately. The coordinate bounds use the entrance frame, since separately rounded inputs can depend on translation. The first retry occurs at visit 6, before any write. If the flag is never cleared, even its entire running history is constant over messages.</p>
+<p class="links"><a href="proofs.html#ARI-006" title="Separate conversion depends on the frame">ARI-006</a> <a href="proofs.html#REC-003" title="Recovery by read and clear">REC-003</a> <a href="proofs.html#REC-012" title="First retry">REC-012</a> <a href="proofs.html#REC-004" title="Loss under sticky accumulation">REC-004</a></p>
+<p>For an executable check, supply rational disks with certificates of coverage and support. Whenever those certificates validate, the checked procedure produces the same retry history.</p>
+<p class="links"><a href="proofs.html#ARI-016" title="Executable eligibility equals exact real eligibility">ARI-016</a> <a href="proofs.html#ARI-017" title="The executable checker implements the mathematical retry transcript">ARI-017</a> <a href="proofs.html#REC-028" title="Recover from a checked rational witness trace">REC-028</a></p>
+<div class="claim"><p><strong>Corollary 5.</strong> With true reports, the reader of <a href="#review">§1</a> can recover the message from disks and distance multisets alone. Membership of the squared radius in the multiset detects contact. No corner order or retry outcomes are needed.</p><p class="links"><a href="proofs.html#OBS-005" title="Unlabelled distances recover the message">OBS-005</a> <a href="proofs.html#OBS-006" title="Project an accurate record to the geometric reading">OBS-006</a></p></div>
+</section>
+<section id="certificates">
+<h2>6. Holding the arithmetic fixed</h2>
+<p>Compute both passes at every eligible corner, even when one suffices. Freeze this record for each walk. Change just the test applied to its upper endpoints. A flag now reports whether the second pass was needed, regardless of how many passes ran. Strict replay returns the original flags.</p>
+<p class="links"><a href="proofs.html#CRT-008" title="All public policies succeed">CRT-008</a> <a href="proofs.html#CRT-009" title="Strict replay agrees with the live verifier">CRT-009</a></p>
+<div class="scroll"><table>
+<tr><th>Rule</th><th>Accept the first upper bound if</th><th>Visit 42</th><th>Visit 70</th></tr>
+<tr><td>Strict</td><td>U &lt; m + 1</td><td>1</td><td>1</td></tr>
+<tr><td>Closed</td><td>U ≤ m + 1</td><td>0</td><td>1</td></tr>
+<tr><td>Wide</td><td>U ≤ m + 2</td><td>0</td><td>0</td></tr>
+</table></div>
+<p class="caption">Room flags on 11. At visit 42 the two room maxima are 69 and 68½. At visit 70 they are 146 and 144½. Even 146 certifies containment because the next possible outside value is 146½.</p>
+<p>All three tests agree on exact lattice distances. For <i>m</i> ≥ 2 they exhaust the first-pass behaviors of downward-closed upper-bound tests that accept the last inside value and reject the first outside one. The restriction to this information and this precision matters.</p>
+<p class="links"><a href="proofs.html#CRT-001" title="Three exact forms of containment">CRT-001</a> <a href="proofs.html#CRT-002" title="Soundness of two-pass certificates">CRT-002</a> <a href="proofs.html#CRT-003" title="Classification on the first-pass grid">CRT-003</a></p>
+<div class="claim"><p><strong>Theorem 6.</strong> Choose among strict, closed and wide by a public function of <i>m</i> alone. Two messages of the same length give identical full flag histories exactly when they agree on a fixed subset of positions. Every subset is realizable. If <i>k</i> positions survive, there are 2<sup>k</sup> histories and 2<sup>N−k</sup> messages per history.</p><p class="links"><a href="proofs.html#CRT-010" title="Reading the write">CRT-010</a> <a href="proofs.html#CRT-011" title="Everything outside the writes">CRT-011</a> <a href="proofs.html#CRT-012" title="Exactly the retained coordinates">CRT-012</a> <a href="proofs.html#CRT-013" title="Any subset from the radius alone">CRT-013</a> <a href="proofs.html#CRT-014" title="How much the certificate reveals">CRT-014</a></p></div>
+<p>At a write, <i>m</i> = <i>u</i>² + <i>u</i> + 12. The verifier can recover <i>u</i> as the integer square root of (<i>m</i> − 12), and hence the position <i>j</i>. Strict keeps a position. Wide erases it. Closed keeps it exactly when <i>u</i>² + <i>u</i> ≥ 2<sup>p−1</sup>. A single selector can serve every length. A program needs a computable selector or a supplied mask.</p>
+<p>Changing the arithmetic gives a separate control. Round the exact squared distance upward just once at each of the same two precisions. The strict flag survives unchanged. Closed now succeeds immediately at every contained corner.</p>
+<p class="links"><a href="proofs.html#CRT-004" title="Closed contact criterion">CRT-004</a> <a href="proofs.html#CRT-005" title="Wide first-pass success">CRT-005</a> <a href="proofs.html#CRT-015" title="The wide rule loses the entire message">CRT-015</a> <a href="proofs.html#CRT-006" title="Round once under the strict rule">CRT-006</a> <a href="proofs.html#CRT-007" title="Round once under the closed rule">CRT-007</a></p>
+<p class="note">Closed loses position zero. Any further loss would give (2<i>u</i> + 1)² + <i>d</i> = 2<sup>p+1</sup> with <i>d</i> in {15, 31, 47} and <i>p</i> + 1 ≥ 30. Beukers [<a href="#ref-7">7</a>] gives an exponent below 18 + 2 log<sub>2</sub> <i>d</i> &lt; 30. Lean takes the last exclusion as a hypothesis. Thus closed gives 2<sup>N−1</sup> histories under this premise. Theorem 6 is unconditional.</p>
+<p class="links"><a href="proofs.html#CRT-016" title="Only three offsets can hide a bit">CRT-016</a> <a href="proofs.html#CRT-017" title="Any further exception needs a large exponent">CRT-017</a> <a href="proofs.html#CRT-019" title="Closed replay erases exactly position zero, conditional on the exponent bound">CRT-019</a></p>
+</section>
+<section id="submission">
+<h2>7. Which pass was submitted?</h2>
+<p>Instead of asking which pass first sufficed, let the sender choose a sufficient pass and report its index. Use the strict rule. At the <i>N</i> writes alone, send zero for the coarse pass and one for the fine pass. The reader knows the deterministic policy and receives only this string <i>y</i>. A message is compatible if the policy sends it to <i>y</i>. The sender may use the whole message <i>b</i>.</p>
+<p>The resulting constraint is componentwise. A coarse submission requires a zero in the message. Fine is always sufficient. Thus a submission is valid exactly when</p>
+<p class="eq"><i>b</i><sub>j</sub> ≤ <i>y</i><sub>j</sub> for every <i>j</i>.</p>
+<p class="links"><a href="proofs.html#SUB-001" title="Sufficient pass indices at the writes">SUB-001</a></p>
+<p>Charge one unit wherever the sender uses fine although coarse would suffice. In the frozen experiment of <a href="#certificates">§6</a> both passes have already run. This charge counts choices of evidence. It measures neither time nor the number of arithmetic operations.</p>
+<div class="claim"><p><strong>Theorem 7.</strong> Fix an integer budget 0 ≤ <i>t</i> ≤ <i>N</i> on every input. Under every valid deterministic policy within budget, some attained submission has at most 2<sup>t</sup> compatible messages. There is a policy within budget for which every attained submission has exactly 2<sup>t</sup> compatible messages.</p><p class="links"><a href="proofs.html#SUB-005" title="Limit on guaranteed ambiguity">SUB-005</a> <a href="proofs.html#SUB-006" title="Attaining guaranteed ambiguity">SUB-006</a></p></div>
+<p>The submission on the all-zero message already gives the upper bound. For the attaining policy, designate <i>t</i> positions in advance. Always submit fine there. Elsewhere submit the first sufficient pass. Here is the complete record for three bits with the middle position designated.</p>
+<div class="scroll"><table>
+<tr><th>Submission</th><th>Messages</th><th>Extra costs in order</th></tr>
+<tr><td>010</td><td>000, 010</td><td>1, 0</td></tr>
+<tr><td>011</td><td>001, 011</td><td>1, 0</td></tr>
+<tr><td>110</td><td>100, 110</td><td>1, 0</td></tr>
+<tr><td>111</td><td>101, 111</td><td>1, 0</td></tr>
+</table></div>
+<h3>The cost of a constant record</h3>
+<p>Only the all-fine submission is valid for every message. Its cost reaches <i>N</i> on the zero message. Summed over all messages the cost is <i>N</i> · 2<sup>N−1</sup>, the number of edges of the Boolean cube [<a href="#ref-8">8</a>]. Each extra submission selects the edge that flips that zero to one. Every edge occurs at its endpoint with the zero.</p>
+<p class="links"><a href="proofs.html#SUB-002" title="Constant pass submission">SUB-002</a> <a href="proofs.html#SUB-003" title="Worst cost of a constant submission">SUB-003</a> <a href="proofs.html#SUB-004" title="Total extra cost and cube edges">SUB-004</a></p>
+</section>
+<section id="sources">
+<h2>8. Sources and scope</h2>
+<p>Ashby [<a href="#ref-9">9</a>] asks when an input string can be inferred from a transducer’s output string. Tait [<a href="#ref-10">10</a>] treats the changing support of a minimum circle and the rules of a labyrinth in separate examples. Here the input is a walk, and each observation specifies exactly which parts of a disk calculation the reader receives.</p>
+<p>For the minimum disk we use the lower-bound viewpoint of [<a href="#ref-3">3</a>, <a href="#ref-4">4</a>]. For arithmetic, the distinction between reported values and diagnostics occurs in [<a href="#ref-5">5</a>]. Testing and clearing arithmetic indicators is documented in [<a href="#ref-11">11</a>]. The interval checks use the filtering principle of [<a href="#ref-6">6</a>]. Our flag records the need for refinement under a specified test.</p>
+<h3>How to check a claim</h3>
+<p>Each identifier names a Lean declaration. Lean uses exact geometry and a binary model with directed rounding, finite inputs and sufficient exponent range. The figures use the Python reference. Shared cases check agreement with Julia and Lean. There is no general equivalence proof for those programs. The exponent exclusion in <a href="#certificates">§6</a> is the sole external mathematical premise used for the closed-rule count.</p>
+<h3>References</h3>
+<p class="ref" id="ref-1"><a href="https://doi.org/10.1088/0305-4470/8/12/007">[1] A. Malakis. Self-avoiding walks on oriented square lattices. <i>J. Phys. A</i> 8 (1975), 1885–1898, <a href="#family">§2</a>.</a></p>
+<p class="ref" id="ref-2"><a href="https://oeis.org/A322419">[2] OEIS Foundation. A322419. Self-avoiding walks on the L-lattice.</a></p>
+<p class="ref" id="ref-3"><a href="https://doi.org/10.1017/S0013091500037238">[3] G. Chrystal. On the problem to construct the minimum circle enclosing <i>n</i> given points in a plane. <i>Proc. Edinburgh Math. Soc.</i> 3, 30–33, p. 31.</a></p>
+<p class="ref" id="ref-4"><a href="https://www.ibr.cs.tu-bs.de/courses/ws2122/ag/otherstuff/smallest-disk-welzl.pdf?lang=en#page=2">[4] E. Welzl. Smallest enclosing disks (balls and ellipsoids). <i>LNCS</i> 555 (1991), 359–370, <a href="#family">§2</a>.</a></p>
+<p class="ref" id="ref-5"><a href="https://www.arithmazium.org/classroom/lib/Kahan_Coonen_The_Near_Orthogonality_of_Syntax_Semantics_and_Dignostics.pdf#page=4">[5] W. Kahan and J. T. Coonen. The near orthogonality of syntax, semantics, and diagnostics in numerical programming environments. In J. K. Reid, ed., <i>The Relationship between Numerical Computation and Programming Languages</i> (1982), 103–112.</a></p>
+<p class="ref" id="ref-6"><a href="https://doi.org/10.1016/S0166-218X(00)00231-6">[6] H. Brönnimann, C. Burnikel and S. Pion. Interval arithmetic yields efficient dynamic filters for computational geometry. <i>Discrete Applied Mathematics</i> 109 (2001), 25–47.</a></p>
+<p class="ref" id="ref-7"><a href="https://matwbn.icm.edu.pl/ksiazki/aa/aa38/aa3844.pdf#page=7">[7] F. Beukers. On the generalized Ramanujan–Nagell equation I. <i>Acta Arith.</i> 38 (1981), 389–410, Corollary 2 of Theorem 1.</a></p>
+<p class="ref" id="ref-8"><a href="https://oeis.org/A001787">[8] OEIS Foundation. A001787. Number of edges of the <i>n</i>-cube.</a></p>
+<p class="ref" id="ref-9"><a href="https://ashby.info/Ashby-Introduction-to-Cybernetics.pdf#page=78">[9] W. Ross Ashby. <i>An Introduction to Cybernetics.</i> Chapman &amp; Hall (1956), §§8/5–8/6.</a></p>
+<p class="ref" id="ref-10"><a href="https://www.maths.ed.ac.uk/~aar/papers/list2.pdf#page=15">[10] P. G. Tait. Listing’s Topologie. <i>Philosophical Magazine</i> 17 (1884), 30–46, §§10 and 17, plate.</a></p>
+<p class="ref" id="ref-11"><a href="https://bitsavers.computerhistory.org/pdf/mit/computer_center/Coding_for_the_MIT-IBM_704_Computer_Oct57.pdf#page=125">[11] MIT Computation Center. <i>Coding for the MIT-IBM 704 Computer.</i> October 1957, XII-3–5.</a></p>
+</section>
+<footer>Lean revision <a href="https://github.com/Protonk/doors/tree/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean">d1e5434cc4</a>
+        · <a href="https://github.com/Protonk/doors/tree/main/paper">Reproduce this edition</a></footer>
+</main>
+</body></html>

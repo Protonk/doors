@@ -1,0 +1,1110 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R /F6 10 0 R 
+  /F7 15 0 R /F8 32 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://protonk.github.io/doors/paper/proofs.html)
+>> /Border [ 0 0 0 ] /Rect [ 65 28 195 42 ] /Subtype /Link /Type /Annot
+>>
+endobj
+5 0 obj
+<<
+/BaseFont /Times-Roman /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+6 0 obj
+<<
+/BaseFont /Times-Italic /Encoding /WinAnsiEncoding /Name /F4 /Subtype /Type1 /Type /Font
+>>
+endobj
+7 0 obj
+<<
+/BaseFont /Courier-Bold /Encoding /WinAnsiEncoding /Name /F5 /Subtype /Type1 /Type /Font
+>>
+endobj
+8 0 obj
+<<
+/Annots [ 4 0 R ] /Contents 130 0 R /MediaBox [ 0 0 592 828 ] /Parent 129 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+9 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://protonk.github.io/doors/paper/proofs.html)
+>> /Border [ 0 0 0 ] /Rect [ 65 28 195 42 ] /Subtype /Link /Type /Annot
+>>
+endobj
+10 0 obj
+<<
+/BaseFont /Symbol /Name /F6 /Subtype /Type1 /Type /Font
+>>
+endobj
+11 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Alternation.lean#L61)
+>> /Border [ 0 0 0 ] /Rect [ 65 566.03 98.87595 576.05 ] /Subtype /Link /Type /Annot
+>>
+endobj
+12 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Disk.lean#L58)
+>> /Border [ 0 0 0 ] /Rect [ 105.8399 566.03 141.1103 576.05 ] /Subtype /Link /Type /Annot
+>>
+endobj
+13 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Disk.lean#L93)
+>> /Border [ 0 0 0 ] /Rect [ 148.0742 566.03 183.3445 576.05 ] /Subtype /Link /Type /Annot
+>>
+endobj
+14 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Support.lean#L38)
+>> /Border [ 0 0 0 ] /Rect [ 190.3084 566.03 225.5788 576.05 ] /Subtype /Link /Type /Annot
+>>
+endobj
+15 0 obj
+<<
+/BaseFont /Times-Bold /Encoding /WinAnsiEncoding /Name /F7 /Subtype /Type1 /Type /Font
+>>
+endobj
+16 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Labels.lean#L52)
+>> /Border [ 0 0 0 ] /Rect [ 79 357.48 113.8028 367.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+17 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Labels.lean#L37)
+>> /Border [ 0 0 0 ] /Rect [ 120.7667 357.48 155.5695 367.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+18 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Labels.lean#L118)
+>> /Border [ 0 0 0 ] /Rect [ 162.5334 357.48 197.3362 367.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+19 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Fork.lean#L29)
+>> /Border [ 0 0 0 ] /Rect [ 65 125.33 99.8028 135.35 ] /Subtype /Link /Type /Annot
+>>
+endobj
+20 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L163)
+>> /Border [ 0 0 0 ] /Rect [ 106.7667 125.33 142.0371 135.35 ] /Subtype /Link /Type /Annot
+>>
+endobj
+21 0 obj
+<<
+/Annots [ 9 0 R 11 0 R 12 0 R 13 0 R 14 0 R 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R ] /Contents 131 0 R /MediaBox [ 0 0 592 828 ] /Parent 129 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+22 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://protonk.github.io/doors/paper/proofs.html)
+>> /Border [ 0 0 0 ] /Rect [ 65 28 195 42 ] /Subtype /Link /Type /Annot
+>>
+endobj
+23 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Capacity.lean#L17)
+>> /Border [ 0 0 0 ] /Rect [ 79 561.08 113.3352 571.1 ] /Subtype /Link /Type /Annot
+>>
+endobj
+24 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Evidence.lean#L9)
+>> /Border [ 0 0 0 ] /Rect [ 120.2991 561.08 154.6343 571.1 ] /Subtype /Link /Type /Annot
+>>
+endobj
+25 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Evidence.lean#L29)
+>> /Border [ 0 0 0 ] /Rect [ 161.5982 561.08 195.9334 571.1 ] /Subtype /Link /Type /Annot
+>>
+endobj
+26 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Basis.lean#L25)
+>> /Border [ 0 0 0 ] /Rect [ 65 341.78 100.2704 351.8 ] /Subtype /Link /Type /Annot
+>>
+endobj
+27 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Basis.lean#L61)
+>> /Border [ 0 0 0 ] /Rect [ 107.2343 341.78 142.5047 351.8 ] /Subtype /Link /Type /Annot
+>>
+endobj
+28 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Basis.lean#L105)
+>> /Border [ 0 0 0 ] /Rect [ 149.4686 341.78 184.739 351.8 ] /Subtype /Link /Type /Annot
+>>
+endobj
+29 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Lattice.lean#L126)
+>> /Border [ 0 0 0 ] /Rect [ 65 103.8063 97.94075 114.3063 ] /Subtype /Link /Type /Annot
+>>
+endobj
+30 0 obj
+<<
+/Annots [ 22 0 R 23 0 R 24 0 R 25 0 R 26 0 R 27 0 R 28 0 R 29 0 R ] /Contents 132 0 R /MediaBox [ 0 0 592 828 ] /Parent 129 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+31 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://protonk.github.io/doors/paper/proofs.html)
+>> /Border [ 0 0 0 ] /Rect [ 65 28 195 42 ] /Subtype /Link /Type /Annot
+>>
+endobj
+32 0 obj
+<<
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F8 /Subtype /Type1 /Type /Font
+>>
+endobj
+33 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Flag.lean#L161)
+>> /Border [ 0 0 0 ] /Rect [ 65 529.93 99.3352 539.95 ] /Subtype /Link /Type /Annot
+>>
+endobj
+34 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Recovery.lean#L20)
+>> /Border [ 0 0 0 ] /Rect [ 106.2991 529.93 140.6343 539.95 ] /Subtype /Link /Type /Annot
+>>
+endobj
+35 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Recovery.lean#L17)
+>> /Border [ 0 0 0 ] /Rect [ 147.5982 529.93 181.9334 539.95 ] /Subtype /Link /Type /Annot
+>>
+endobj
+36 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Frame.lean#L86)
+>> /Border [ 0 0 0 ] /Rect [ 188.8973 529.93 223.2325 539.95 ] /Subtype /Link /Type /Annot
+>>
+endobj
+37 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Histories.lean#L31)
+>> /Border [ 0 0 0 ] /Rect [ 230.1964 529.93 264.5316 539.95 ] /Subtype /Link /Type /Annot
+>>
+endobj
+38 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Support.lean#L50)
+>> /Border [ 0 0 0 ] /Rect [ 65 144.13 100.2704 154.15 ] /Subtype /Link /Type /Annot
+>>
+endobj
+39 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Forward.lean#L57)
+>> /Border [ 0 0 0 ] /Rect [ 107.2343 144.13 141.5695 154.15 ] /Subtype /Link /Type /Annot
+>>
+endobj
+40 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Forward.lean#L63)
+>> /Border [ 0 0 0 ] /Rect [ 148.5334 144.13 182.8686 154.15 ] /Subtype /Link /Type /Annot
+>>
+endobj
+41 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Active.lean#L53)
+>> /Border [ 0 0 0 ] /Rect [ 189.8325 144.13 224.1677 154.15 ] /Subtype /Link /Type /Annot
+>>
+endobj
+42 0 obj
+<<
+/Annots [ 31 0 R 33 0 R 34 0 R 35 0 R 36 0 R 37 0 R 38 0 R 39 0 R 40 0 R 41 0 R ] /Contents 133 0 R /MediaBox [ 0 0 592 828 ] /Parent 129 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+43 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://protonk.github.io/doors/paper/proofs.html)
+>> /Border [ 0 0 0 ] /Rect [ 65 28 195 42 ] /Subtype /Link /Type /Annot
+>>
+endobj
+44 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Slack.lean#L6)
+>> /Border [ 0 0 0 ] /Rect [ 79 266.48 114.2704 276.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+45 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Slack.lean#L57)
+>> /Border [ 0 0 0 ] /Rect [ 121.2343 266.48 156.5047 276.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+46 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Slack.lean#L61)
+>> /Border [ 0 0 0 ] /Rect [ 163.4686 266.48 198.739 276.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+47 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Disk.lean#L131)
+>> /Border [ 0 0 0 ] /Rect [ 65 175.03 100.2704 185.05 ] /Subtype /Link /Type /Annot
+>>
+endobj
+48 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Hidden.lean#L49)
+>> /Border [ 0 0 0 ] /Rect [ 107.2343 175.03 141.5695 185.05 ] /Subtype /Link /Type /Annot
+>>
+endobj
+49 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Hidden.lean#L70)
+>> /Border [ 0 0 0 ] /Rect [ 148.5334 175.03 182.8686 185.05 ] /Subtype /Link /Type /Annot
+>>
+endobj
+50 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Capacity.lean#L51)
+>> /Border [ 0 0 0 ] /Rect [ 65 99.90625 99.3352 110.4063 ] /Subtype /Link /Type /Annot
+>>
+endobj
+51 0 obj
+<<
+/Annots [ 43 0 R 44 0 R 45 0 R 46 0 R 47 0 R 48 0 R 49 0 R 50 0 R ] /Contents 134 0 R /MediaBox [ 0 0 592 828 ] /Parent 129 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+52 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://protonk.github.io/doors/paper/proofs.html)
+>> /Border [ 0 0 0 ] /Rect [ 65 28 195 42 ] /Subtype /Link /Type /Annot
+>>
+endobj
+53 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Corner.lean#L77)
+>> /Border [ 0 0 0 ] /Rect [ 65 429.8702 96.08705 439.8902 ] /Subtype /Link /Type /Annot
+>>
+endobj
+54 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Binary.lean#L122)
+>> /Border [ 0 0 0 ] /Rect [ 103.051 429.8702 134.138 439.8902 ] /Subtype /Link /Type /Annot
+>>
+endobj
+55 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Binary.lean#L153)
+>> /Border [ 0 0 0 ] /Rect [ 141.1019 429.8702 172.189 439.8902 ] /Subtype /Link /Type /Annot
+>>
+endobj
+56 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Retry.lean#L183)
+>> /Border [ 0 0 0 ] /Rect [ 79 290.3153 110.0871 300.3353 ] /Subtype /Link /Type /Annot
+>>
+endobj
+57 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Diagnostic.lean#L164)
+>> /Border [ 0 0 0 ] /Rect [ 117.051 290.3153 148.138 300.3353 ] /Subtype /Link /Type /Annot
+>>
+endobj
+58 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Recovery.lean#L46)
+>> /Border [ 0 0 0 ] /Rect [ 155.1019 290.3153 189.4371 300.3353 ] /Subtype /Link /Type /Annot
+>>
+endobj
+59 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Recovery.lean#L51)
+>> /Border [ 0 0 0 ] /Rect [ 196.401 290.3153 230.7362 300.3353 ] /Subtype /Link /Type /Annot
+>>
+endobj
+60 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Recovery.lean#L42)
+>> /Border [ 0 0 0 ] /Rect [ 237.7001 290.3153 272.0353 300.3353 ] /Subtype /Link /Type /Annot
+>>
+endobj
+61 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Diagnostic.lean#L204)
+>> /Border [ 0 0 0 ] /Rect [ 65 199.5878 96.08705 209.6078 ] /Subtype /Link /Type /Annot
+>>
+endobj
+62 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Recovery.lean#L66)
+>> /Border [ 0 0 0 ] /Rect [ 103.051 199.5878 137.3861 209.6078 ] /Subtype /Link /Type /Annot
+>>
+endobj
+63 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Recovery.lean#L77)
+>> /Border [ 0 0 0 ] /Rect [ 144.3501 199.5878 178.6852 209.6078 ] /Subtype /Link /Type /Annot
+>>
+endobj
+64 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Recovery.lean#L83)
+>> /Border [ 0 0 0 ] /Rect [ 185.6491 199.5878 219.9844 209.6078 ] /Subtype /Link /Type /Annot
+>>
+endobj
+65 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certified.lean#L14)
+>> /Border [ 0 0 0 ] /Rect [ 65 140.2604 96.08705 150.2804 ] /Subtype /Link /Type /Annot
+>>
+endobj
+66 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certified.lean#L56)
+>> /Border [ 0 0 0 ] /Rect [ 103.051 140.2604 134.138 150.2804 ] /Subtype /Link /Type /Annot
+>>
+endobj
+67 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Recovery.lean#L72)
+>> /Border [ 0 0 0 ] /Rect [ 141.1019 140.2604 175.4371 150.2804 ] /Subtype /Link /Type /Annot
+>>
+endobj
+68 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Readings.lean#L63)
+>> /Border [ 0 0 0 ] /Rect [ 79 60.48 113.8028 70.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+69 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Readings.lean#L48)
+>> /Border [ 0 0 0 ] /Rect [ 120.7667 60.48 155.5695 70.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+70 0 obj
+<<
+/Annots [ 52 0 R 53 0 R 54 0 R 55 0 R 56 0 R 57 0 R 58 0 R 59 0 R 60 0 R 61 0 R 
+  62 0 R 63 0 R 64 0 R 65 0 R 66 0 R 67 0 R 68 0 R 69 0 R ] /Contents 135 0 R /MediaBox [ 0 0 592 828 ] /Parent 129 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+71 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://protonk.github.io/doors/paper/proofs.html)
+>> /Border [ 0 0 0 ] /Rect [ 65 28 195 42 ] /Subtype /Link /Type /Annot
+>>
+endobj
+72 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L143)
+>> /Border [ 0 0 0 ] /Rect [ 65 642.03 98.8676 652.05 ] /Subtype /Link /Type /Annot
+>>
+endobj
+73 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L160)
+>> /Border [ 0 0 0 ] /Rect [ 105.8315 642.03 139.6991 652.05 ] /Subtype /Link /Type /Annot
+>>
+endobj
+74 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Certificate.lean#L17)
+>> /Border [ 0 0 0 ] /Rect [ 65 427.83 98.8676 437.85 ] /Subtype /Link /Type /Annot
+>>
+endobj
+75 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Certificate.lean#L62)
+>> /Border [ 0 0 0 ] /Rect [ 105.8315 427.83 139.6991 437.85 ] /Subtype /Link /Type /Annot
+>>
+endobj
+76 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Certificate.lean#L100)
+>> /Border [ 0 0 0 ] /Rect [ 146.663 427.83 180.5306 437.85 ] /Subtype /Link /Type /Annot
+>>
+endobj
+77 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Projection.lean#L29)
+>> /Border [ 0 0 0 ] /Rect [ 79 331.43 112.8676 341.45 ] /Subtype /Link /Type /Annot
+>>
+endobj
+78 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Projection.lean#L37)
+>> /Border [ 0 0 0 ] /Rect [ 119.8315 331.43 153.6991 341.45 ] /Subtype /Link /Type /Annot
+>>
+endobj
+79 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Certificates.lean#L13)
+>> /Border [ 0 0 0 ] /Rect [ 160.663 331.43 194.5306 341.45 ] /Subtype /Link /Type /Annot
+>>
+endobj
+80 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Certificates.lean#L20)
+>> /Border [ 0 0 0 ] /Rect [ 201.4945 331.43 235.3621 341.45 ] /Subtype /Link /Type /Annot
+>>
+endobj
+81 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Certificates.lean#L37)
+>> /Border [ 0 0 0 ] /Rect [ 242.326 331.43 276.1936 341.45 ] /Subtype /Link /Type /Annot
+>>
+endobj
+82 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Contact.lean#L116)
+>> /Border [ 0 0 0 ] /Rect [ 65 179.68 98.8676 189.7 ] /Subtype /Link /Type /Annot
+>>
+endobj
+83 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Contact.lean#L93)
+>> /Border [ 0 0 0 ] /Rect [ 105.8315 179.68 139.6991 189.7 ] /Subtype /Link /Type /Annot
+>>
+endobj
+84 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Certificates.lean#L25)
+>> /Border [ 0 0 0 ] /Rect [ 146.663 179.68 180.5306 189.7 ] /Subtype /Link /Type /Annot
+>>
+endobj
+85 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Contact.lean#L15)
+>> /Border [ 0 0 0 ] /Rect [ 187.4945 179.68 221.3621 189.7 ] /Subtype /Link /Type /Annot
+>>
+endobj
+86 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Contact.lean#L7)
+>> /Border [ 0 0 0 ] /Rect [ 228.326 179.68 262.1936 189.7 ] /Subtype /Link /Type /Annot
+>>
+endobj
+87 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Exceptions.lean#L13)
+>> /Border [ 0 0 0 ] /Rect [ 65 111.13 98.8676 121.15 ] /Subtype /Link /Type /Annot
+>>
+endobj
+88 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Exceptions.lean#L50)
+>> /Border [ 0 0 0 ] /Rect [ 105.8315 111.13 139.6991 121.15 ] /Subtype /Link /Type /Annot
+>>
+endobj
+89 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Certificates.lean#L30)
+>> /Border [ 0 0 0 ] /Rect [ 146.663 111.13 180.5306 121.15 ] /Subtype /Link /Type /Annot
+>>
+endobj
+90 0 obj
+<<
+/Annots [ 71 0 R 72 0 R 73 0 R 74 0 R 75 0 R 76 0 R 77 0 R 78 0 R 79 0 R 80 0 R 
+  81 0 R 82 0 R 83 0 R 84 0 R 85 0 R 86 0 R 87 0 R 88 0 R 89 0 R ] /Contents 136 0 R /MediaBox [ 0 0 592 828 ] /Parent 129 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+91 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://protonk.github.io/doors/paper/proofs.html)
+>> /Border [ 0 0 0 ] /Rect [ 65 28 195 42 ] /Subtype /Link /Type /Annot
+>>
+endobj
+92 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L26)
+>> /Border [ 0 0 0 ] /Rect [ 65 571.1562 99.3352 581.6562 ] /Subtype /Link /Type /Annot
+>>
+endobj
+93 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L128)
+>> /Border [ 0 0 0 ] /Rect [ 79 413.83 113.3352 423.85 ] /Subtype /Link /Type /Annot
+>>
+endobj
+94 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L148)
+>> /Border [ 0 0 0 ] /Rect [ 120.2991 413.83 154.6343 423.85 ] /Subtype /Link /Type /Annot
+>>
+endobj
+95 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L37)
+>> /Border [ 0 0 0 ] /Rect [ 65 99.13 99.3352 109.15 ] /Subtype /Link /Type /Annot
+>>
+endobj
+96 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L49)
+>> /Border [ 0 0 0 ] /Rect [ 106.2991 99.13 140.6343 109.15 ] /Subtype /Link /Type /Annot
+>>
+endobj
+97 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L61)
+>> /Border [ 0 0 0 ] /Rect [ 147.5982 99.13 181.9334 109.15 ] /Subtype /Link /Type /Annot
+>>
+endobj
+98 0 obj
+<<
+/Annots [ 91 0 R 92 0 R 93 0 R 94 0 R 95 0 R 96 0 R 97 0 R ] /Contents 137 0 R /MediaBox [ 0 0 592 828 ] /Parent 129 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+99 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://protonk.github.io/doors/paper/proofs.html)
+>> /Border [ 0 0 0 ] /Rect [ 65 28 195 42 ] /Subtype /Link /Type /Annot
+>>
+endobj
+100 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://doi.org/10.1088/0305-4470/8/12/007)
+>> /Border [ 0 0 0 ] /Rect [ 65 398.04 477.2266 410.4 ] /Subtype /Link /Type /Annot
+>>
+endobj
+101 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://oeis.org/A322419)
+>> /Border [ 0 0 0 ] /Rect [ 65 378.84 351.3709 391.2 ] /Subtype /Link /Type /Annot
+>>
+endobj
+102 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://doi.org/10.1017/S0013091500037238)
+>> /Border [ 0 0 0 ] /Rect [ 65 359.64 504.4289 372 ] /Subtype /Link /Type /Annot
+>>
+endobj
+103 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://doi.org/10.1017/S0013091500037238)
+>> /Border [ 0 0 0 ] /Rect [ 84 347.04 241.9299 359.4 ] /Subtype /Link /Type /Annot
+>>
+endobj
+104 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://www.ibr.cs.tu-bs.de/courses/ws2122/ag/otherstuff/smallest-disk-welzl.pdf?lang=en#page=2)
+>> /Border [ 0 0 0 ] /Rect [ 65 327.84 447.5214 340.2 ] /Subtype /Link /Type /Annot
+>>
+endobj
+105 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://www.arithmazium.org/classroom/lib/Kahan_Coonen_The_Near_Orthogonality_of_Syntax_Semantics_and_Dignostics.pdf#page=4)
+>> /Border [ 0 0 0 ] /Rect [ 65 308.64 503.2547 321 ] /Subtype /Link /Type /Annot
+>>
+endobj
+106 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://www.arithmazium.org/classroom/lib/Kahan_Coonen_The_Near_Orthogonality_of_Syntax_Semantics_and_Dignostics.pdf#page=4)
+>> /Border [ 0 0 0 ] /Rect [ 84 296.04 505.7129 308.4 ] /Subtype /Link /Type /Annot
+>>
+endobj
+107 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://www.arithmazium.org/classroom/lib/Kahan_Coonen_The_Near_Orthogonality_of_Syntax_Semantics_and_Dignostics.pdf#page=4)
+>> /Border [ 0 0 0 ] /Rect [ 84 283.44 263.3848 295.8 ] /Subtype /Link /Type /Annot
+>>
+endobj
+108 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://doi.org/10.1016/S0166-218X\(00\)00231-6)
+>> /Border [ 0 0 0 ] /Rect [ 65 264.24 471.5204 276.6 ] /Subtype /Link /Type /Annot
+>>
+endobj
+109 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://doi.org/10.1016/S0166-218X\(00\)00231-6)
+>> /Border [ 0 0 0 ] /Rect [ 84 251.64 396.399 264 ] /Subtype /Link /Type /Annot
+>>
+endobj
+110 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://matwbn.icm.edu.pl/ksiazki/aa/aa38/aa3844.pdf#page=7)
+>> /Border [ 0 0 0 ] /Rect [ 65 232.44 520.1364 244.8 ] /Subtype /Link /Type /Annot
+>>
+endobj
+111 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://matwbn.icm.edu.pl/ksiazki/aa/aa38/aa3844.pdf#page=7)
+>> /Border [ 0 0 0 ] /Rect [ 84 219.84 142.6379 232.2 ] /Subtype /Link /Type /Annot
+>>
+endobj
+112 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://oeis.org/A001787)
+>> /Border [ 0 0 0 ] /Rect [ 65 200.64 331.0387 213 ] /Subtype /Link /Type /Annot
+>>
+endobj
+113 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ashby.info/Ashby-Introduction-to-Cybernetics.pdf#page=78)
+>> /Border [ 0 0 0 ] /Rect [ 65 181.44 432.0611 193.8 ] /Subtype /Link /Type /Annot
+>>
+endobj
+114 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://www.maths.ed.ac.uk/~aar/papers/list2.pdf#page=15)
+>> /Border [ 0 0 0 ] /Rect [ 65 162.24 474.6928 174.6 ] /Subtype /Link /Type /Annot
+>>
+endobj
+115 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://bitsavers.computerhistory.org/pdf/mit/computer_center/Coding_for_the_MIT-IBM_704_Computer_Oct57.pdf#page=125)
+>> /Border [ 0 0 0 ] /Rect [ 65 143.04 461.5088 155.4 ] /Subtype /Link /Type /Annot
+>>
+endobj
+116 0 obj
+<<
+/Annots [ 99 0 R 100 0 R 101 0 R 102 0 R 103 0 R 104 0 R 105 0 R 106 0 R 107 0 R 108 0 R 
+  109 0 R 110 0 R 111 0 R 112 0 R 113 0 R 114 0 R 115 0 R ] /Contents 138 0 R /MediaBox [ 0 0 592 828 ] /Parent 129 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+117 0 obj
+<<
+/Outlines 119 0 R /PageMode /UseNone /Pages 129 0 R /Type /Catalog
+>>
+endobj
+118 0 obj
+<<
+/Author () /CreationDate (D:20000101000000+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (unspecified) /Title (Doors \267 Recovery and review of minimum disk histories) /Trapped /False
+>>
+endobj
+119 0 obj
+<<
+/Count 9 /First 120 0 R /Last 128 0 R /Type /Outlines
+>>
+endobj
+120 0 obj
+<<
+/Dest [ 8 0 R /Fit ] /Next 121 0 R /Parent 119 0 R /Title (Two questions)
+>>
+endobj
+121 0 obj
+<<
+/Dest [ 21 0 R /Fit ] /Next 122 0 R /Parent 119 0 R /Prev 120 0 R /Title (01   /   Review)
+>>
+endobj
+122 0 obj
+<<
+/Dest [ 30 0 R /Fit ] /Next 123 0 R /Parent 119 0 R /Prev 121 0 R /Title (02   /   Recovery)
+>>
+endobj
+123 0 obj
+<<
+/Dest [ 42 0 R /Fit ] /Next 124 0 R /Parent 119 0 R /Prev 122 0 R /Title (03   /   Construction)
+>>
+endobj
+124 0 obj
+<<
+/Dest [ 51 0 R /Fit ] /Next 125 0 R /Parent 119 0 R /Prev 123 0 R /Title (04   /   Both ends)
+>>
+endobj
+125 0 obj
+<<
+/Dest [ 70 0 R /Fit ] /Next 126 0 R /Parent 119 0 R /Prev 124 0 R /Title (05   /   Verification)
+>>
+endobj
+126 0 obj
+<<
+/Dest [ 90 0 R /Fit ] /Next 127 0 R /Parent 119 0 R /Prev 125 0 R /Title (06   /   Certificates)
+>>
+endobj
+127 0 obj
+<<
+/Dest [ 98 0 R /Fit ] /Next 128 0 R /Parent 119 0 R /Prev 126 0 R /Title (07   /   Submission)
+>>
+endobj
+128 0 obj
+<<
+/Dest [ 116 0 R /Fit ] /Parent 119 0 R /Prev 127 0 R /Title (08   /   Sources)
+>>
+endobj
+129 0 obj
+<<
+/Count 9 /Kids [ 8 0 R 21 0 R 30 0 R 42 0 R 51 0 R 70 0 R 90 0 R 98 0 R 116 0 R ] /Type /Pages
+>>
+endobj
+130 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2954
+>>
+stream
+Gau`U>BAQ/'n4c<302pu(EifcT/sTJUtq&D1Ma%Tg$/-[VBC^M0+(;(n\=MtJ,i-^Fke7u`"NG<4?.Nb*tL[Fn/(B9Z6B'U9s<E.'QRAq.?%@slRR:f?>2Hu>a#8U:#ph,'F/o<Y:rY6R/3@_%4A+tUj5MsL+ZfIHZso0"0Ff7qSu1#jamUNJ^(L'hnPrDs7tehrTh)Qk#5A#KR"1C962/o.DE,RjIECQ[UO5M&$&_]bQKd;o2Lcc\lh`kALsFSkME2+V1NLM=0cLR(lM6LZ5j1e^K9]1'?W9I;-?@aHP(>EGT'^>iJd*_C*&Hj8#/F\6*C,/R):m"1!`Xi(Q_If?G.'f$"\FI.)R]EG?mGW`;bk4Ko.,d=_a1K-:%Z$<Ws"u$Eb%kE@oB%?M9FZZlA;lI3fu6gJUtX<HDti;[mrXYD0=J/,?7qEQVE$^Y%L%A^2Dt?`4X(0qjU'R3%7^:A0@RaF9e6>*q0p4;PW+@O,*@HXokm)#`5fG<<ke5/@(`f-?F<?II17FY/AGHXQ6Td(WQJNpq"N2pfq![ceV-]mHF7#g)RCM,6*,M&Ifc\_(R!=o`F:Y#-`VmTu3'"*H2oh&rgGJ#2mdR&aaGJWgdM<#5F%7sl.(=>EKr4R=A]i3Q%2Q2FRrJfkSVPh$@eTsIT*2EMH\8&sZPO`%dN:EPX:\E_e![[f.]h[J'TbT2VMKYM#p$/=n#>;^sI&,oU`)`)ShIF-YgR?',)l7)=_*%-TbE>YHAO]S)hDK>\dM9s4G(p8!'\tL%CHV"rE@#(t"$XUN+S:lgX-B]0k5nB-%C0#nM2HB^SI,UYM0RO07YX8gpM$PqDk?\CfQL,0UNM;d(rsOY`7B(==QW:f!5+TkFj$F"*/Li6^W\(92]VIh7MB;X,m+*J[,9beNUGqqqe54gULK]_dpnt"DeQUI5&dU5PYfnZ`Ti>U,X0C5UPuA$"Vb0g<\lMhqM!a-/)X.6)7Gh2@&3Z;m=^6q+L15qK^MXk2?n1YHPq\K2/2TRl^pYk=QW.C1@RX@#`5[/j3kJ]j;m0q-:4`^?mjge3kph"<)ECip;mWSiaiu-f(]C+LlGF4W>dK`m4Qmuer`Dh,m]`NZQs[4]FMM?=qs%3kfc@>1N-8pNfAYBik9=>kY4+[iE=R[^K`_)UrdS&Klee@PVIsM91Y&?]2*O6,c_t023LJ@bRH<)<Z'"2njZ)[1c9^A\1;b^`7ldh"%H7dI#sPVXl[t=lS((=a;TK5ECpFWdC4L5mQT/X5!;ZEO8+#n,<LjL5"rS3MG>t-r/CB)79m)+VN(7%A6IiV42GAVZ42oknV-g2_N``.`c`01dJQ5u3&Po^M73*[>;ilMqU.#*/L"P$f:T,iGIajSdn0J*[48F_cTBeeV\hSB()R.!_iu\X<N^3pN:\!UEhl4Mo<3TaZ[$f;sL(F>&VBM\8#<@^e,A2t3PcH'B;3V(03EcIb91b^aojOGe`@TUB]VLAF-i,Bj>^<@iQa>I>3qog_I3s;:'ul-ki%oXmlkip$,XlsAPiZYqeK1FUVag.`\cpF):VN46XgE,FLN#6(XF?1nV*oSLO;'<ZGg"7/*6rN)Ft6\U*uNSZV(4RUA&bcU@Q9Y7/5u`E;XgL/7<.Eb`@T5`?5CDH)%F*FV]s#G/1`s*3QhlD28W6&!$J(>WV'MpWGF$*;62t*o<a_c>(Dg$`CqiU=c1X?Xn#`B)^jn"5@7XpAOX<q'B_H>c,>N@qi_>C!OA"HRi*foVCge`e/P8&A1TH^TX2U8b#O[6d3L,VcP9ke>tFN#Wt4eANO)Rln<+?O'7H0EY.Rc#jt4'*cM`*-YqP+%5.Na!c7GMe]c@LI,=k^g/R*Yp#U4-Fe/5TG[kXKMB7bun4S-bcR5)-.`GK7A3QnKl4]\):[cs3b`6P\I3bL<F;GT,E&o<,kStLT,AM_X]2D=u0f2pQ3SG/#hIY#Dp4+SuJS:Wl_H`I):_%t("%J;BnH/B6N3Robjq#:K*KK9fB^m;c2ZN+2C6),qBKF2-5B0RF6f7PXe6jeptKJmmTL6Fp!:sCl#!@;B0igL`@;+f%?1e.$mNXSAb8MeMb%rfG8Yeu-E82Eh&-R\a;MUL[hEa6n1-gB-q0*>EU'KWHUN@f)^H02r/ae&T<=99C$)6ai/-;?]6gsT\nT%l.M:.b%l<)G8[GiQLLDu$EN.?@d0S)LIT-c%7gnhc8f,1T=ii%8l#a'2AdK"%Hs5J^Qqipk?R2PDBLaWd^Pdgg;AX#sI0K"'&(qb"LYc\127:,DG%GRGIP![RS(+eE;`aKn]1)]rg5MbaU[0/,NIF08V2WOX9EnH#*+VD*<f2UjP?>sc2(NlucZ-(Xl+Q$>q%q,t@A`s+JZ.%T<KRlH&06kmu:Q;E@YCgQ2lQ5pq"jCW+"2+a>-QI@`Tb@Z"Bg\Cfd>=&H6E*ZhA1tGE*CLO)XCJ<VYS\P9%$671h'F8bbT3`Q-S8iaq&?+0c[a/2!XB"`(BI)8;q4[6eh&nYR3A5)ND9'>,CGJfc:!qjL_6q#e@kG/7kmN8iX:F(+E3&E@@IRRKC:>:aY/#>;h+Q4oeMe;'hP^qPVCruiUJc63VqVMhTk_Bhg@Fr8@@CudoWtFm>\RIPj4'U6UuOa\GPq^qTBg!A+_NICU5=#/Rmi+e[dl(VIs1*;f>XknLWfKVLMFThM\/[R)S`TdV+4"YOdq&@9H+Sb`gskY]$ThS,Gf.:aJ$2IeYN95,h*V&V7J<oF_G!+cZ'1OjJS^lB@/Tg>>o0]@.]3o(\,umJ\^6sX4.q8;mPeN]02Bq]=o`Dc&)k7]`cdX1q$nr/5k`&DB2D'qr>3D*pZsU>i,lOS"c/%$b_lZ#G`VpFucqMk#V1Rq*,kbE?KqFHU,EUGKQQ,CJY`p/=LI7.,DsB]:I>]lCAG59mLKbNV"j'abiAi,fib0j0km6"+C<blh-e&mauDP_a(:&!:+G@\G~>endstream
+endobj
+131 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2279
+>>
+stream
+GauHLgN)%,&:O:Sm%`"O1r5(u4`i_ZCNnM&e.Y>h?Mm-RTS/%9KchtZ?f/0i8P']"fU5LpM'[ei?I/%B:lpSW@=BR-dJG4q>R;#a/Me#j'@?<=/sg3_h4o[,G+Eofm#i$8mUD1e+ei+1onp59:+@$RKqN!CP@&3FDEkk1jkmHCXqTIV$>.#YM#:\^.u<Bjs)0RjqX*k&hB=7e`F:18M&)Zg,CIdBJ)SfBY@gTIde9b!.d&u1'RGo;QIEm\cE"JhG4p8E\+XY24er$\`[0jrDIap67T3q/V*]of+!aE3mRQJdNY_l4(iO?EQa?XPpc`/H290",56Q$IcgsMBnLT,AKe2NKasVE9dsYa$6oagQXcbOf<F*cDa$!-=n8k7>L,^&fLN6ZJ@aQC\cYK:BG`H/XULqna\X%nne8^mI;O[##mZ`[mMlYNM\/.+bmiM;FO2Tj9LKIfYC>D]l<<Wb(+C3PRV7<eI?/G<S6SaCs]PC,6>F1StXJ)Yk>-6?bh*4cl#@R,!NGAg)qr0@Wf_Ze4W_,j"W>_frO.k-@WEH[Ze?F"Tr;;V5*[G8Y:.^^BhPR;XO]9t0dgDJ0%_<:gUe6dcg9rJn0U9(HSPkaG@0m.q-fn2b-Ldd]X[[RfZ`9=uNqFpKE]CGrn9+WC8(qOcP1lV!14M%h-[DP"\oT9K<;J`&eZ)"M3*N+<T(4QmI*uagMrsJnX:!Y1:X1C7L3)nB+RrC4)EHgO00?pS]6$5X>a1>IalfFd\7V:\!7m0!-/Th[3b$P)=60j?H7t)fHUkl+#r?VmV3P#Y;AF&"pi?WWT;g82)0a>%<6(jURm$$-ld0RkFdlrm1#Q1$+C74`%'-u*2;%f4ah)/58QBS;dp&IOc!_ot5K)*;djC,K;]NB^09k%f.VY_#U`Qm^EGk&V_e?E[C`jk'C\88%;qdu@+M#<SLpKp2AsA`6;383nX=#IjV5gp5EIH]e6-H^>b113Vc9eCj@uMU<V@b&.TuEr81@[`$Ua$47g+WIeGMRsM2?@sQ0>CiM@+??)'r.i$PNI0!nFLF``4&DQOg$*E."&>U<lbnOS!n_F-?a)aV*+5l-[N2kfo.;8@[mpo(+C]<$<&3;_k?/m&lX_U$Je`H`^qs3*"O!c,Y_Fd4OWlX$970(6iK`hm4g`2e,Y&"gAo-sY8uHK$F2r(a_17"4"lCVe6flAj9iK"`'_F-`KF]4gL@'1Al\mgpP`U9<c"ZH7`Yg;Rb@sB_)54%pR=qA[BuJ?R5']Q-AcaK*7XKLSH]P>l`J[]Pfg#o^RA.?&$,WYP+[QJEY)JKe1$;1A:'sR"NsXog:U9dnnD*G*gnn(-;fb3'AE9`l$H`I7jWb49fU&'k!oL!0sWO8`.CXDLUI;pq2r^ESsQ=iZkXXf8$pl37k,1DK4o8?3GO=&Y`/t?ZS\Hj!(.^nOLc[sm95rM!NE2nCajqq]<8#S/[&sKB&)$(YY#`b4UM]TPKH:iSYA7/M1InnRbOM>:S)'Z=N1(Y4@9V(buD*1o?TSH<&SWZl1*K'(j2Tg`ja1Aj'/i,c>3j"<#qlUA.V3/hV;=RhL?O0QZb5'?1guN12emo6R23?(YdSBAQi$;ae`iT>\_L5XX:3iOcC1>THpl<^1nSIM^L>KNcq3\k[3YU<rZ-1!tKte;ltF3ks8hMh/tp1#nK(^ID@CMg5Okg?qf<;l2l;om%c,SJ97CQ)1N1QHqKZToo=/j&ud6j:3Xa(iJ'=8RG>Q9;<U+8)YFCTa7!5Rf*USQ(;n]RPr8900Rc:2!b^Zap>9s\I?^,hj1Yb&`F;X%Z>OsEij%Q`rn+ul^'#nf+q#QDoKl0aCKY_!I=6HjHTDGMhI2kD4d3U0,<L;2mGHr1HfjbPaWM,f/1r&/*.E_PmjlfA5<6H#7T#KP"QoFSFC=sIh\I%&.rP(/NGja#60%63]^-.9s'l"N!gh='q#C*QG9*RF\eOX9<T(d$?b,@j]#PlEFn<"JGIp;qXF)u[>S4Kk)dZ9]=1?S#pnp%;$Q&;5G.3,')Im\6AsU=[<.N!tJXWj>m-(EeAc$1gb:A<cIl4K\SJ^(T/SiY9nH/*(mEg4XVDXeH3]"@XmFu6?`Dr;24C2`BnP@egMhgUb`[1J1:[oA4NZdTB>Yn%\b4K(,@h-OeW^-.nPB9"o6an(p&)WlS^YucnqKFrC\F&,`ADE"HVee%q-b(M`80pr>WatsHkRpVa*WtSoq8gcKENY`XOJCsMad6&u)i0mPC+D=8D4-t@+5mCKr'.a2g$-<l]:"N6R0e!/0-Q@KiW~>endstream
+endobj
+132 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2351
+>>
+stream
+GatU4?#Sa](4FN4\8U\N'9,3SnPl<$B!=P/_.JW8(7flHA_Q99,$g=gPPOlu/h+o&j(:D%JrDi,`VXf'\X,l9`_YUo/Sh)QkOd_C6:jf@'d\-ie,5MLjqiJ0V3t\NUM71W;j8*gCl49!R>_Mgf"<m):;t(\QI*:AdB@b<pRcr.q>Y.-p[5hG=.W3_fjr_QVaU.X^\9\%h#7-4r]^X+7?]^!N>%0rZSX*Xpmf@W/>`5>(K"&VmQu8idu8#kdY\!)dH?E?XD(XU!MoV&%\1dAn%l+?R]I/tel"S&SNjJTA<CMM=luUa.FL%F-[C28G-L:nMo2&q)3Tue.%YE@"F$Rsc&-UdPe`Xn53g&+N"?G'cb/;51nobb.Q=^Je`0F1G5d2f=16,41n"P_YKkDj_+B35304RpBp>iYP>9Nh2mXa<OjqISBoj%V89.Gj2QO9DkbDk'VbaV'OuCHDe%Aoq$iJ@.9A,D0q>XPo9A48iX=?Zh7kh5uZoH]Ed\E%2V:W@[2,kL,X#);8Br.E_185`SXH\&TV9*CB9@_,3.AKI647QeM:;,bqn78qi%4XA?WMR"3/T!o-5(ijNk\oD^(/2%Jc'!`d*X/?YS<e1eg,P8^!D.ht(qA6e7s0&D%\PY8#*]me,)Qa.Q)dmFN*h>)X6LF`1%.+T?]rl_bhP=^i+/eE$!,Jf^6,:T25S.61FhgNb2L*3pI[W^1A^C_.AM@DGZa7%)gt;ufp`e4Vhg0#-U"?TrOt8Xo-p'];`8.#NXB!gFQo`eCQsKFC)LZ0I\,Ra;AN2@9PnLAgkNMq,Ed&XB&itE/sKQsNI$2M<F]d,MOc,oQ^<&,_kT_"Q>36rh:<"6/sRINL@Z9nV.#J][p.)g%NGN=[uFq2_`$dM.oEA4KqF7&!q=C5[FfriXhZ#/SW=`@8s!\i;49t\!B?mkQ$NhlY[+X>/!tf3b/RQ<3sYc$=WN[a,7Z*:jALSXZiKK`h<1`mDCbDY$n,`83"V_bqHF#[@r+/VJ(-)!=Nm4_latV&b)/F&5J"s:*63Wj&G,D1Y@bbqea\!t>,5hl`S!#<"W7P86O3/kFS)dLNWbWQEGC1g3#RUbPkI8pGm6umWs\A';>;K[YK87P$UL[<L$t_T*Zh%/HRILj&;%r_h=fSIqSfhqKf<l,K3.o'PmoGG,u)iO9[$6:R\7,6@]2B6@I8f&o34sR4)anpC^_t;,PFW("bqB7?30?\(J$b68e3;Z%Gs04YNdDt`)3^h`/CI,m>9kl'?@*&jT1dY+H9Q(&gc$;M0aNgf=,BtEnHWk2?Y,mYKmW4$g"=2SV9l''$@b'DW0[JU@ACKbA#9#6<Ie$<'#a'F]`e"^Xp%LT3aXeJV9FC;DYu5!ZQ#RMU;M:%8M!VBXJop&DCp%K5"A_^^`RFTG8Qlbq"rf`HWNI3HJ6FPc7G;W#K+15rsWHdme:'Hr;YYYY+VcjK_fK/!plJU[![7&\`06Tu/kN,?1BtOD2C+la@Bf`e4ZAC]Q7S'ti3<V1ZJi'HUP7&]]!5N=pPC8Y12aVm783H;oXSWkBRpb6hhX4hINf^Kkn8%JPs\oG$=<e0=)TSBC2;bQ:aNG&p]<d>eTN>3?,7:Zd'JPlNJMU@C8-(05jKn!>P#U?mQ/ICILO]",F>Z&]UTYGTA*+'+SLrJD!Vi32DC23S#__amre,`Kcche_1+T;Js`1&ik`5:Q$b*eWjS;IrY/+SB'X+\c@>i%_p`*N7c7nhEfcE0S9ZfWsr<SC1'g;#H=oI[l;Z%U]gYZ"sR8h^_G5jDJ`%dmT;H-c&?nO9JX:LN_/*Y84:r*"Fe1J7S0/oWEsm0DP'qF\-8<\E_&IM1qTIqPR].)mp-6g2]h9gZj<M4@^S92+NWH<alU6BLGrQq`^U8WLrD#/R1&hZ9Kqr4gK^P%O`+@'_3]EN*<MoOM\%%WqOLqTE%bMe/99/*BJ2u@AaSt"JW7mTl2Jgp4Fape6Mg'F?@T8iS&hC)E@\MfI"^^JEa,Enh^^GbrEGlI]iEhfdJHC)/f=K2U3[)dZ]C.4L=e`D#jQE[Kp<Klrj"u&T3<W"ECfS>$^q\n9R%dlOEor;Xj_[WY3TsW4s^HPX=\"GJhH4p_-""6SN:ZR(C6m%gj%>P-:Cch5]XE;S>!ZW3+Vh<h;!3#KV1')9Qi0K$V$qES"Jh&CWo<.pQu?aZ(6gI##h"pZOIQk.V^W=W6PB$dn&1VU[9kq)u<'*ButeJ=PpV:%MohATXNK+"@$V_hZ`KIoapXm\[A+Z<?ke(be.h&:;AP80o:c+.jDiDA6j)q<=(Sqr$Qlc]2d)H+6'Bolq9nnaM<nDu:>bha@sD8)I-4\(>\+%$$eW?2Pdn&PSo~>endstream
+endobj
+133 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 4022
+>>
+stream
+Gau`X?#uf"(4Gq\\1_(:P;jKQ"mBA:1:'P%.9@k^na8TBGH5[A*]*$b#Oj^Z^OE@3oKbhaa*++\G1-[fkM@^p+ZNR<')\Hcn+HbNjoSk=97\k.\-=F=J;Z5Yk2O>;%$Z;VOq2L57*%dXpd&V[8n^HQU3(&`JP8qN35FZpn(sVMIg$W1iSoch6!$[_Pc1,LU'V'TfD,7:h2h"XcN!G.iqmpa7TE$G:mFp$R:9--pmEL70f]4$KLcFD-ab,;((VNjArcTSrabLM-Z\^."m7(f3AX^+Psl-f?hEHRXSWJ3Rp\`Z.Ce#J`On-m0u>^)RYa]9EY8V3F,W(f,Z38;5][3@>V^F9`<;uSlLhV+cl4g4)oFV)^t5f-lFtpEd+n;"[4@sK<48FXWp$H8@fAIgN7cTAa1aG/,:9Drf47jD9Ts-fap?P)Z\H?Z?Z">[d,1(,.(cYW:dWRG<J;SP#/'q9p_Gbh"2o?W%J3Xm&p1=0c,Xd@.%V7qWd7bG>41=[D%?'MZ>Bl[mu+W0ql7D^Y>=-NY(n+WWpK2tZITWPb3`JAI4F2jhe[f9J_7UqKqdEiEI1pL`s%%'9teLeY)C#/C8a2GUG$Jh-ZFY9PeZ'520M1Mb.?i\%bgK^lmlA-4;cjA@Z3"NJ,-&qYFG5^oR4:IWG%4I9,O+L<.rrmcA,*BM.esJCH_[Tm/6e*s.#^8?i;pnHFZU"?NCRhcYT<M1``4>J,JOQ#,[d/T=cj*%0i.<9muj&^R#o0j-L1D$jB@=7Y-[g&2c9/\GUthcLt#`lRkP#:>J`>I7;c?k,ZV.nu)9E.g"V[G*L40f'/"GS3g<N1I^c07H(G3_3Z8ceZKdVduq[dZg;Do!dg>g,k.tnItms:J[WCZggZ/*D228'd]0;F8C<V&c3-+&p$esGoUI$P`e<H7%uObETE5aTL8$8>:s:m\f1AbsjQY\c$hH[]n0_F-+)R".f<-VeSaNNGB=KDFdWa:P:>E96dGdCD?p97@qrJ=bCBn^]X7#+&))J@\/CfC4E>F"[a-S?@&'ifeYMd&U1G`GqG&BqEWo;/QJo\`)c%a>F%\*'.hL:_8b)gIZR^<;8V6ai!LGClJMMI^0\Kn.o+u(4CLFB<[')2KW5G%fM5D\]]F7unLoA9*KM\g[Q2"9.OU0b:h$Je27(!d^L]80o%0\nLHL^4/0bn?FSOVIgN@2ETnC/PKB06A\[2-`mJc?((!M84fa$O<'LDn[nh^F6MXH-4PMR2%)3&SsI:+78`gBd.NLcK'#qOqF98/@$T[9aOIV"ij`f8M2cdY"HqoP3Epm`Mddbk;JZ.Uuo1KVqH[>/5JiTZ?\TFR?1Ci"UCI<$,^"SQ[81HdmT>B,kHoCM[,b-8si34'rdN13+jKmN%7dZ+)iA/22j%`0->.i/,0NkOk6C852^.0G?K6;Zm'XMGC%:-`Mg,5Ug-]k.oJ#BE0V!IKWHrQ4SA9ejTE4@p#8X'OBa;607MXh-INX.(Vdou!FLn6nY[6g[iWMiX@c(.#Cb[T.M^WXZhdPXISjiENBW5GWo*$\P55KbD4?P,&#Iu1F=Y[n9P#F+!*j"%U:gT^#>?S0#gQAeI,-fAlK>W9nKK<$1d;e_&B8;mW?O)n1H,'O\T&.bS<CgX15fk/9;\.b0d;T+Z^=FC^c:[T,SP%;*#*-c.Z'Yr67"4ZCMW(*W#F!=d"er0W%&KnM4?r-H7APJ7U[>G2)BuT8(1THo2k29Lugrf.9#h?W2_,b7F#M=a:;Qu%LYE9/=FE"+:'S?I1:fWe<n(H1$L9W_rA8a,EJD.[lK]k]`Aehjsm'*L;7o.>!icQ66%BA$-b1L7RW"KUEibP&%%E@&l"AZRo("2*0;c'j-\XPMb>eKJT4=()>J;:LF'GIOq]^l\!5r598rWcU?ah?67HPmB^+0am>7<hSe3i6'?$h"%Pd*n<HoNN,GTL:/dtTU!pA?$0#V`r(cUN<&2]Gn='\0W)P/O<RC=W0Ed!4mNkGfTqi09Um_Wq[N(0ZXjPZ%S5t%/=S'LlG=C>_mbEHDUF/J;*2QFZ"CYKMDW97Sf1t;&4)-8s+[R<VCJn<[[KdP6=E@Vq"4pU5RH$5q4Y"eR5rG'_rS"l+Bk!Fgo%3)]t#S>%Q$-pW-.?QSln=#0Nh\>Vs2uk1f&Pi!F4qtkd;*,h<>Zbcl1.<sQ=#f(EXtGkLPm=`FhB%_<P?fsXYP`Wk:=p6@c*QV/r>BTfM'RJufHJ6;5r[0dKTe5gp$e5k&J[,\@R,$m@>sb>$^a]#Ct)@9%"'rj#:q#i-?UNDQ>f.,a*\BEal'6-V7bnW92kj39'K3cZM>B"U9R(']49[?dbNqpqNIVV^;ok#\k)?I&*Ins*7_CQCcQj4?pO@PTb^WRG:f7n?#j<lc<3eF4_LO6eqi#UN"NBV)2[-)q!YqS7h^WCRPt;&2lr$GG'[;B328qq>sk+$TsU+:m\gr:TC_SZO*UQUB80InX\Q&l^%e?8XK'h820A@R^%c(lStoP\<i]+OrWnbKKjc994A[^1\/SM`7\="PHMN)LA1_@T:bNo0ajsA0"823ca#h,&Pjq#PI)%PKQ80M[QOgTTYd9?F*iPD9\:-9@N\VZS(RM$gU=N5^"81XS(Q>MnN!JXeP:Hc`7I&tN_`kV3UgEu=-VU<d;D3K_)Zm_poa:0`X-Johcht9X="d25VU<F]ruksDAXR_"`l^86;_<XbYqkaP86tk1kHIKsA@\."irLsQ-VkAML/5Mfjci[qn&\]\kcgRk4c>5DbfdSfb@>*G5Z(7<Ng9,8#aJqDXGdB4Wg9ZA1*3Yr2,B6sEK<N\'UpN2!V80;_N0uP!!O*B:cVCm!u@oBoN2tA:p;1oSAR\6"\[u33s<2h7pj.N$8lG"ph^IQ_&O5MEUQc?T!+(\RT\`3,Zo`],j1>c25uk60e79C.+m^E/QNNccAkM:.sZo)*8oIk22C/@;2It4BLq.UE_PX-?-aB'8iaLN9?5o&KJ"mEZH@/,1QOOt=`,PL&.RNH;9YCaC3EQI=M[)+j+&Og*qPE'G'ki'=VNT/;CLY.%LjHUp,#cS#jPF[iRfU7qXWuQEB@Z5<Eqa3ee5Gl`T=&HnC?g`juCH;^7&t8[h`X4YSR!P_71j"j23up(#"LToGiQc9;b;.GegthNAlZV;BEs:hM=]Bf0UqC?c:rK3`3rH)0n>-d`5W\5p(;mO[/>oMFr`169b)1W=jL3!J7YEPK3o'-PC]X%Dk#0XcFaua9XG]$_A>0j>mC`&p].TaZ@9C@6:jW`:(JX,k>>C.$YiFjAZ)-G=HsH:J=[F;7#Z-*>2pO^t^pCY5>IFC^D!<_\c"V:kt?!'#pljgd(QBq6BAPU5\S27AU4+6USoN4nFX:/oq!3JigDZ*cR61D_/D9ZYqC6+ept333J9d<)<9J(>Q0Co>&s5D^>fD%W<nC[c(I4]s/,br:AcIi1.i+/C:.N(8dQ,8A42Fr==C+s+BVE>]GQN5n7dNQB$/:_DR0j)\h6<0,mUGB!6u>l>8cX-6?0(p'</6^+JVe$.j$6..)Ht*?LX97/F4A_mX8p]q*5edr+Qe6@,O:\*40Ih)G(>$bN]_mTSiBDK#8Lg$(<?^*?XiF'Bl[C?eT+H`6XaiuWHooJ^_rm!mU`q%VR&]n$SV"hbpO0l0d?_stS1,,iH!_9?d/Gk35QY`m>7_>re*2p-GjgJiL..D(AWdrr-Ec(;Ee%XlS;g9<u78@bU=4-Hrk`kH,eibDg1Rt<oX_J3$6>tM&n-1J@qn'*QM9'kIV7]NRSiNR%!%=25XXZ;d&J$1f2Ref;-HOT[7M.::I@n.2KX*2,,q[DF+_P)bF;/^(,9krtACi"_m]@(P7e$q]DLU5`JA^\3FU5#^hhp`a0&.6$TQ]6Y9\t6h,mY(aaM(X)MW&]S/S$Ie'(1U3Oaq_No#B^,kGn5\1Xq')O3`VZX[sje%B=bhPgt=AM\_B#d+)Xa`lgiZaFg,:fm=^!9lulVU0qJng.V<_t+re.ApW^>-g=V,)DUq/'3L$ipF5c3[S)Th8~>endstream
+endobj
+134 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3959
+>>
+stream
+Gb!;i968lH'#*[5i&FJJRWso:WqI'Dltj,#\2IAf%]_`h1QY"OL/^]9MGs?@gPlCsUh2/B@e\H>b9gQ6fD)oX1dS]CMB)W:nF(ZN`3WD4oS!uWM:2hU9kM?.9C_rP,a9h<6?/SsYrEPf.<8M+77pc"U;+XD1A2%Yek'km'<CS/^&$j`,B<QLS:2,59Wa7&1Loh%1cIaWVssH6X4)QSk<FG\^Fuq(FJT\>F\3DbY#VWq'#4?`Oqi\\4)"e3V8Z1Db(eDH]KV/SX0NoZ61%0#'3D4W_Fn7F@MnFYmsI2,+poSRdMGBBp"CB-8tf4]X@_4^ZW=i3bZW=3k_?AoG;pWEiab[G6FhFWk+]YoT"`PQ7K]CN+Sa)iiq]_Fhh`ojfo&Q\]UaWP$iV[W9<0iFd?&[kPU_lJYQA]4gs[e2HdN7r(5#t<m7)3\gZGd_S$!M!"j0`$]=o/2-GGrU-e?)sY.KDI?a'BP("s,3h:0g+>s4"@KpGHbVa7EL;08oV\'<9Y@ak-=ZlLFi]%Ok>Ym[MIIYXEYlg6b:DT:6<+P\B<?F9_+0bY\8nAEoF5aXj-qe^Pd7gV,7?"b;?N40Gf\Sp1pZ+fep[sjN(6u\9XbTXfJ-j+OT@#VYk-iAC6o'cTDfd>8^gO\0CE3&,bm%AG26^&3a=?2ae0^G7;$EQF4$47L@S/"k0SB+<l(DSbUiEp/0I],Vr>+oJ=$_^h&$6aO-rrKMiq^)aBMh4rb_MMh<Np`rX&W*Ss7ENE@/eEaPXE6!MRL3J*_(*\rA#U#o(!Mpo1ti">=MZ7D$QR>)Xbs2n9LR$.0rch"EA8nRaf2cUa2OlqS=1ZZ2Ca\ueJuDFEESNrRNjXI.W*J2\Ho)i&"+0k0Z.mmkq&n'#``[A&=:%C9TEGL"h\MBmWi'PGgVm"WZmY>BM=K(E<bp,4`Gl/kVP%&(V!X_94S"Mb/JI+'%,?l0QP_HPFQX,.:j@Z>=;t)\WjO]lXWCng2U(8)>CUr`oJSIdP1MD&WOuQ;mt]X-kdSaH`in"Hl>Op9P!G$i7)%cj-g4k,qg1gqF.`@(QE4fU%O<[NQYZO-@+"Kr&i$r)U<cp4kuBO)Mfm[f8DUT@q&?ZMG\:(NJgB13;#aS9IlGf"lhW]d?o(s>r]k&/YXtF$JKO7O,I[f/mcNn4taZ+\`_[,cDQ3ra$ceeXDd/D*7m;lSF9?#)V=gSZ[`jOCYtiYM\hAr?Q^\@dCB*:RK:'79^`2Fb/O!j+JLSFBiN3Q[tr&CUrbXi7VK*cA<Ia'ED?L70I@j)LW>:l6Y+ti=M_LlN6bJ)BM:hBUG+28(QWZi_2H<$,TT"PJoU<OkCpQ^9LR;`0.RkQO6JeS.iJq\nYHRC(`/8'b5kX#-6h],%otA:*pGa,?8NuQl16B*0J4F2X#OEB*[9(2PH5k5oC/-]en7E],*G,1Ad.5SZ/@_`M.fRN)TK+GoO#%oGZ:2G,8#ol8BH*7P5^@b'9>0:fgnNk+gPQ>)Q>\l7P*`=Lh/[b.2e189$U?I_g*Y>36suVE$TH@4pUqIR4_r]EoH\#^`d!@*AE3!/RFEh_Ca<_dj9_u12=DS1=R$B>ioae6`P7W<TZ>A<XQfOA>Fo)8@q[9C72\:j-U46Usej6C8&grHcf3d,+kc2Mc.mU;iY$a4&>+2>.?\6]uYn..Q?rulB,7$Ee+bfF@nsP#_%mB*+P0]&N)j[/M]V1#X0Ptetek90P!Lo9$;W,_CB'h1/K<RWJYG_8E3QJc:/Uk`'Le%7D>"eZ@cCqV-t:d;Q30$Z,i%=eLZi9%If8a%Bc-G&d`Gne8DR,"J6=3>,u,iQ86rX]6tm?_E?Sr5a`al0$AYeNCVa6D9!W9i:K,Hq(d4U@kZt2/#2Z\.eX]`/93!=F?1_2YQ938Tts$Y.1o.EXqmF5EX4iT;RP)^[NS"4N85kGRT2!r0(tU6WA8uV1+j"e?=P8jAW^t(+n;!NK=Vg9(U]a8WA5=,,3,EBUhd%Wdop9e1>d=NQ,-iE)4.4+]V`h*.2Nj<kA\#0atV?^)&HA/FH)QmJ1NH./Q2,-.a+6?.-'<UR]`VfcZDRCcpI!]RO[osN[TN3>a[4LWgYB89)9uB]#:%HVOSjp`WXh^]V`Bi)@Q]R)^B4*RAB%sYRaBXJ&8?m*8,I1'\Jia4(V%<9\CD0@XN$#F""#\3%Vt7=@51>]Toh&6=tCi=3-]$>tCF2(i.Q:)N$n3R)!kOLamujqn&SMl]^B8I/[N]1g-4E]9G-LClRo_;22AA3*\>!0Na=TB.,W;J1g6U0$8olPa#&3rG=Q8JGnS<Y^7Lm#ZC$XMXl1P_&>"qW7dP33\j=Q1`I2jd]C9/@$>139X'psA$ug5ls-mogJEHp5LSm>LapnZZ]fbY*%[,T>)X'EUWLtP6ZV,K"YW:pJPdf"[hq0t=KK8idKaHW"_a.)hAHGF6^10;(4ccV;uU/Dkbn\MiN(,)@4ogc\+uAP5H#Os%m0GcQ/>tWe@kd_\ec1r;.lRGNQnfBLliYH@3gUu#@0YN!,;9XYeM!*':u8['S@'3-q^JT:1F]-Z0lee><cTdbjAVSdIkj[;QS(3WqW)oE"2s0C[UKeXl!Msb7N3E!/_g*Ru=l6#V[RpWXU+)n*5,V]O!sDICI+W.8$K;]qMBlj'=&/mVWB9H/=N*[#OT7Z/hqNRm4K-XLDZKY$5o65rKgb](<c4\%[WQWHruHZF0.1W6g;DCSJT'5!F';Z"EMd$TSTWC0.UJ33I<ehKdu[GMATm4$3YGXj0N?4VAVi773V983JGl=M4^Z+DV\VF<YV$GJKJ^0!E9fL,j,M]'_#=C67rL$T!@8IZ6dCgsonlSU0+/i?jLag@YGfh6e3C9e(hEf(T9$3peOP#!X0nr/\b@6-rhtqP2c9XZfA6e6.&6>kZ9*l`'.o7<erG7'8HccZQ>D[0M=ODJjk0oXZCY>5<>_h*D>Y2iPXbMQ<A\>GO&KL8_(=);ZAO++P=hXH,1@>G0?Q*p%Z3aR,+:K<UE#3F1,t>Qu/MWql1;VJXHi$@$:==gW$bO"@e`YVL+36(R@)eA'V\cW5P`"clC@K2+ikmDgDrT_i;S3:-D5Yhq[a\)L*7ip>'\.b/1)*$)i,s4%)r1OQLX7o\\<h!K%`22/eG<=\]+(P[as'fos:)_T?"<>+'A[f^=Sei5aZh2u[6(b9sBX20)lN:]9!,(@2W7pB;D\%!p(5'"&<,%3XY`SWk"JNDBMkUMG$9pk];^M.*<@rU_<J^o<jVg3dDJ1MfXeA5mYo*f9b%^5n&bM]f0-ASjEf&IOd4^cq/6p(5O%E@10Df7P\c3"1'B#JkNI6S/>]Xqkg@UFW+!6]&(dE2s$Y<:TG_=V+8A:40F*/m[M$BJ6FB7)p+J+Y)5aT5]S61e!QPXeC84)55/i!KA'b#ecOm$"mVBB8bkf,NM!*s^qpbC!,_njksf(0$YM2A=u%Yj2SBq_taE&KD'q=8*YRh><,mpR+dmb5cl#PF[.@WdH?CfG?lHXjj%)hAi#3E!Q39i(i4-g&soZlYE^X:cih9S4B;#=Ic>!gYceo'^W]_&PStpZ%]IBdc"oEYg%e.KnBHYp@H9]%B;H/eB^YIn$g15"fP(98*\"tN,IWBJR1!,6fW"Lof*CDX@2QR$[gf=:jd7epJ$(M"mpNU(J!5[_3lBqBQ=F=e/j!ra\PsrLBh+'BasJNLGRpGk@npS7fMuVmn[u+O-Z4>"d@n4WA!2%e$BaMh;><u2[m,^-a$mE^^$\qJ)_%YcjUk3qA/5K-p7J-Jo<;N_`5#kQ_1YI_ksUZ=SD:P<dFb8s45'pf's?D*C/NW6O<?rGkAU_[^=]9"s>P,p#Q1JLYW_d?.Y\hh5<G2k(iXZSY&&kC(+5@3=ncG5HtNX_;_to`di+2m1nbFLe"edUM!JL:i-&HYjS&(LAK=g_B6-hGc7ac3'Qg6-$r:V>B$l_ZGaDc#:3.E$`KUtp&~>endstream
+endobj
+135 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2452
+>>
+stream
+Gatm<?$"c/&q0MXfLMc\(k1a[k4ZV_m>bh*j111rqf(?rMM*63,bY42AbXg6ZN)Gr'&ujCN8p:W5jVtSm+DJ/']LK\rtdQ?q`2@%M("6q^8*.d;O[VXfCKA/*n/=BLV^>:%OjrTE&P\-.%6)NdOUn-FfStZ15fgPe*,u,]DGBBB`9C(J*7[7B;J08bU2RlC7#U\48f*PqYp3Np;>GYp?ptWX2-'?B&e]!aXiIX$3!];A/<Ym0,Hp?dIs;SL8P@.Pf4=1<7.V%DK!uHlZNm/2g=2"&j%aq'mW0dk#U!+Z%b<3W/O-1->?>Q_n4%M3/Fi/DOL%2X=kBFJOpJB*+M8oj8BPE$0!qdin70C6csYQG;fh:2fLp"NfUJrmM\A!Bk\eKj]]jJ]K3:k+8idU3R/s;(*c:])\.KlD``i/a9=3V1"a5W[abgi7<U7rRFe`j-J?a5S5/'ojqq&*,P34N.oa2rXY=XmeZGKBRa2"?OV*:^9%mrYLpGQ_MR=irRsl;$Hu!fVE"Y\nh><2aP53PgR%.@nQ!DF"-0S2EBoP'Q7:*jt8g&18]iV5nF<6)aTT@6uA[C).aqq(cDZ)mN?-3AN2j\(/bslE*-h`pl`]l"+9)`YuVSK&IJWC2q=PfEK>)SFI98Td9JsY71WJ*)&8d)>0#mfOZ3]BWecd2f_EVXUn3T;G(X(>`6Z$jl3QB$SP%!]+2.-NI:Lk\4qBQWX)+tIB"WCH*6Ka-26@\r[R$7(g6J\:kBQDF+M[YC<-mr$S0qP1V@g7')0O20BnUSZDNA[1$9mrh(Y;`m:_j5f9Th7")mglP.AQ"HXaJS`eB6E>X>o3r0mkQ\0i)Oi30*-KUh2u'M@DgOtbn.j;%&D@A_'$\S%#<)/E^d]TiFRR;GfLKCL+d<rj=(!)bJ9pZiSUVF<L76^_&ZDl%Sq&/!N3B_'662h7N''G;Wt]i.2Ikq9CZnG>;%TS1mfUkm%'sQ0lXqtne]=R<!(FftEpE1,^uM$u_P`/dI-J_]bM(n/"8dLk_f(*%[M!MHFp[c'E?^u4Wo42ea8n_g5,\Z"g/F3Y+BM<>6jI*$QYpi'-ca+I+QR.(ldF`Y,@,iSVfi*,!\&Yu"V?$rZi)qO<4A-X)m$n4!9WAUKEnC//OTtKYXVSbk=T'Hc8uS3fbVfJpSu2WB-0CHH_Bqm$;?soW>`tp?WsELIL&K`N^Qf`'J']Ho='9]@%RX=RH=%@!(t^JS0lV`Js*qBf/S_@BoK#7btEpT0Yr"n"iJs-[!/L=321mC\D@bI"7pu;BU@kj0C9;<+eAkZ/;si-J7uGe5h0E%nJFS?EHVOS)NCofDr6:HjK+CbC]&f,N<_t;f>=#9B>KtSfKa\fD_05h-+/^J7TGMD]L48W['D/qWE&=^U,70h!t`TZRY&@EnTf8hE;JK>QPBmfB.5<<ZVeD"?p03q/C;i>qEq$7UP-'k_;l-:5PIUf?!hj7pECqCN.#@Mb*QA'r1-lg^>u2H$<Y\,:o$,0b'__f@q>ZE;5n/=H:<O^#;lh44bD@OonI9Z\h4UUHAX>a/:o-lR7hj/jX^17G"L^YNlgnr!t`XQYS52OQj2Mk)FH7NV[O0t:TU!lVE)lu]]1h=kt.Ho]>+pY&Gee/;,\C',jHniTW>'o)B<%ISP8\?&g\He$b1#KQ$F\UEpSB#Bjj=!J-^hF:+75UjcM$M<Z?'V"RBnb=%>U+WYQA`Iat`Y4mN8!WffHroFuk+%ZqJVAPNoI!BqQt\AeHLck!f1#<3@@c-V?A)rLCICOkQ8P_6!B"5Ltp'H</!JV*<#.*#mJT6AB;)c78EVnk43Oq'?42GR'^:M5.5!,DKSEJ9#Z'kTt2pX^KP>iFW)1%k@i=%P$aJN+O&e*j%uY3[lH+%GE"VOo8aG]W,S,djn;@er\^^?\sQ<EKJ#_pH-*dt7J&U"6jjCk.9&UC=(IY9<n)j:;K96M#PulmW`sM*.^BI_0)ceb/P0hCC4liu6,<Z5H"l#q1&W.!;Se'd1*L^-X*;X5)Bj=d(puf=3LFG?H]b[V8jpJkiELm,a.(,9P22G[@(r]6RCc7^H5/Kp/4sr_8K7LEI?ZK>9PQ[%Ei%l>VK09>9@'+bG+:l=p7;+/Zu?-sE)r90.h##@L#Ob:gFZMgOL'CB7T'e2*"Y:eSXPG.b[>4+H\NF49TN<L6Oo<l!UNQbg\IFP>3C>dc0n0*T"om.f04UE-U`WII(9ac*EZddJQQNYC_K-UT?L)T16u3_=r@\P#)`7WBEX<1\%Yc:`WC5OZN4PZCf'VkNJT?MlnJhd,;VdG9l9rOiTC^pcRk,77IJO.@-Q)ip1:*_F/iiPEoIWV@-_EORmR6stb!Mg?PR=j'Os_iAUEUi4rbMkDFJ$Do;e5:R.Npeg\cc<]N#NK2$l:+M$MK>d`FMn<nDLtU"MD3pcV[#MuldKK$qIi<!EIWTtu1L9o#:qkf&~>endstream
+endobj
+136 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2609
+>>
+stream
+Gatm<969,O'#+6EoMMs"3<]*iX-1B=C[Y"JPuKlgmNKjV-6W[R?Qht`SlG]9\cG"eTOcS`b%7'mBE6kJm]Sj*JVub:r(V3^mhbKmQ3$$M=9A(7*u7)Xc/QU]3Q+DR3qH,5K&[)R4NDr17:?2hMH!`f.LMo;_'4Zf^OQ7YmaF7"4Mp)bh1E>+ms.YJKnHBE!l00\]tV$]I(]E&rF']P4k5Bo(5E<g.-<(:nGh;:@LdV^\T!-#2A_)#Gj[j-!KYH+#+mM/hr[\\H,3#6[Oh-^Z/S8&$IFcGA1id06Y@(.9Er5o-]((T9u+<W,JRS4g=#iX@QQ98LCm%Ej2U-jTK*MF?GPU7.(Tu:;X\Ne5]>"kcPShR*VaQ@V5dW`Z^)_KeZ<iFW!&FO7Aa9.s+3HsRthihZT!*!W8F4eLRI'(,XWNRbIhR/#nLURL.Z,222DItZ`IM"Ann.`1'pNT(UCb#E<2Odr[A3]\m6pg,..N^[?R:0HD*1F'"(Y?Q?DZ39T!?i)j*9DE4m%+9#>)=)rl#bnO$8UVIU$.#msJ.XX[J+/CLOtG]F:AJ7U'.:m;o(]ddgI5pL>p9kt0lB\^-hN>K*oL-j$^VO'8T-0d=N-n^jj``7%V]_:45U2]$h;lc^feMH`Qs-gAKZn\ed0a<?QL0_k7m@69YT2?Z!o@Z,1%)0gd9\k5n:DGm64Hn&(Q&)>Z\%$J7\_1eR\SFF21d5J;i'gDrR;etAVr1spO<=l:4g5(Wg.Y8n8fTgq)tICdrK&;1Z:DN+24gp5b_NLCP>TNfAb\B0GSk9Lo09'O"$W@.pS,`;Sepe[8+&:X*30KH#IXuP8I3/r3MBU,VSsLg&)+e8[tn/D!.2W,@DWVq_7d;l6h&k`!7tAQG9CD<dR!b3Rn<'e_nAUbm^_e/A,B,lS`SY2L\lgIKAobk,0*%>s&Jo-rcP7@^p,,p2WeV\`ERdcktu<sJA7/CH_5##/qbr#HObMGm3hQjP5CL2<c1*J3@@%mgjJg9[hH>Bo#h/.\/r'\gIHMHa"E[8(]"_%E6#;.m5G\p*:_BL9OfesoLp7natbnPNBg]UO:f#BGj\2W_Yp?bR^@,*U2kfJ:SNmm&0/R_4cb2s.?R8%?B#Hd6_hSIhe3I4Hp\p27MAo`C8hckYmE6R("Dp85pi>Vdd18\QNjHfCX^_S[aCIDn1:kG!qn3NA7t-U=S7*&=Et2=SqZj?WGXZK8JFLYbVHO3];B:mfQ('cNBra]!rGe@)PdBH;M>7NYV!;bqqUn#eS"]Fd_0=p!qr,^4V,5Y$,\01)fPPX(4CNf(k-$Wl@W?"B3!N/LcmZF[+l?7Cp$ir_&nU/<u12*B?_@ZKG_<f-?*[!CrN!k[?ck/g"LK%UH9g`)\+E<\AhMTPSFB1q1>:[W^+"T$R;FsN3GVmJpE"n*,/r3\nCn&U.5(2H8_8ZfmH]_m2:)O/:mtF#%HrpJ\_Amg5W^jhf6Xln?D?ho*6a)Anj0`_5&k(nZnIjQZJ6I7ku#$?AYW]+to)1g9\AD/j8E;2KYH"=Op<V%iLMc[]mf/q/fqtMp/'9VB#.P7s67\dP*f++t[iZ2-I#BeumLY<d9LHTG!CGITUuP:h#kMaR=)6.D+rsEa+G_I79$Uq%5,If))+O6i/!l-o)dCo>^:]DTIoIOf?Y.J]<8%;f4`m\2C@C$e<R:oHfo'97qbBSD`*-U#TStlD_0rOrKl\(Ff&*(AVZt%<i="Xq#%Q6V"T)NnU*1Ys3$Bl[AlKQ017V%\&LsI@04h,3$M?`D$<;Z=WH'J[3C,As:3X]Lf)P$@B#M:3kenPj@(`"i1s4Ga$),3NngaS'Yp]orrXZA4^Fu&l%F&Y-BUX/(]m@D4Ib`-oc8[@4u#5"dCO-V#P,-%Zii@ik(i]dr'DQTKT_M`p_ejp1JR13j-eVH;iM4N9U[G,-dr<YLs5S*Y5@j/t,R6<gk/8S*g9=>`c@d/#d:QU21Fj.O#hc6)_+cXEVK<VOr3_?d9dSj%K&6pqi'L$bZj[<NM;'Bpg,e-uF]Q=X2MPf*dN9Ufl70WYW-j&>5sLk0\h.H(;S@>TjZ.],-</kbjWWJ]5>:#%t]iGerp:(j['fGRL8677M&qM-;aanCtOu*4W=3$e6hEZk\`6X:a,&EAR4=1(l&TTGJYqPM'i>7*Pt^Ui#eYp2-:1f98%!]/G^0l&_]0\JZJt>3'uDAsMO7<G4'5mI6k"EH@X[T9N*k2Bm>9eL6hM8\TdJ]UkA!iM8:kklVIn/(Uj6Z+VIs[`!E71t^5`Up_pXa"M''V'"p)*g,ZmX@pe6iY@kVD'$eq6,TR9Zda#hq\^K,T\F)u#^R*Aq#.f,jR7lQM&G2f@DLY*"*6:%!T1,6)'*#8@(Mu@K.>eT(0lI30#<VJ1;)agAi8u#%NZNn%iN&aDgGsJ^!Q2ah>Sfc@DMWCIDX/2r"f7fQR^hN.V,L?rgB$rY&enr^ggL6a6%+B%R1_to:kfX0ugkO2r[EonZF0FP,pP8+@.]eI]Z3^dqZN+g#fM@\%:beereu?3KhAW?;.Nqk6rS*c[M[g#\W9kfA>A)V<si"hEZlt,P73hC=6?tVm-=_$,>>FN_Pg'M^G:t0=,Wf2t&tR2?~>endstream
+endobj
+137 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2214
+>>
+stream
+Gatm<968iG&AJ$Clr!0&1r6)7l6NLfVN\r^=IC5!*bZ1LOH>,^OHuGEhd$508>6fpl$.$li*p'GrUtj\\G3u6hlHs*\Ua!M#0__=&m4&pY]pU9M[R5d6)']OB5X&AE.ZG2k4lbp*/.4m8<d8Z\.C"r(+%1R]=WE>rt?qI_;]+.Y`fCqcO"'a(Nj3f\AmG'%klhQ]"``;pNEpkM-ZE8%%K<I=;^)]h";<khZ&&`KHY.b.W'@s6OBG&l_agP05P0?-aYUQ6YI]oI8Bb0R\pn!->e"LX%%[5#]dr&^^m_%R#WKb4NEA4:<e/3p#TYQ(>m/[j-o!T'G$iuNp$53QgEh\Kof8>hthlNT^0=8Hkng5f32^#fVD-U2H?F(LJfr<c[Qg8I>:$KQ6XVA[_-CnF^d,D6Mc)3bq[OQA8oscR(]M!_p]Ud&lSC*<%HT2r[^L?)Y@^R'H,4MU#6A:CCZ5'3NjT19;snH<^L2Sc+^R-U#m:s2]s$h`A&%9lcF\g\4:=KC6:AM[fq!6L!cu5YA]'MmFb^U1dj*OD(QZdAdV]29C319jgBc<XL4?fVDT:VI6k.+?16!8<(=`U"`C:o#oM+R8oBpFOn4=ZV5T&^6j=T5M!We!Q>uGNk%.OTUSq!M'$T.)o?W3;A#N4EV:*oP$`_9Y\Odb1:iHt=m=7&cd4%a62"FlRMrBK7oGLi%n*O;QG&)Fkf>E9EP;S/*_:eM-'$'HET[VfKl':SE@6BV@T.S:2EN$<Z.&iWQ$E[6X[:Rg?Vcbl]Tr;_;UXi_GP`QVtrR-Rlb/4pIW-%YimQMgrgUa42&6)9VoN@.\RBkHp?/*&)P^?(3OTU)*ZN^qi]B7YC%#+9aJa0I8I7L%5RsWFC@NkQ1"1'S;-fQ(i44:F0F(.W..WT!G:b_c']X(48^"scRe?9g4Z]AGN+7-9$7Q"X^N9fkYgXLQIOk7nm$4f')7<c//TZIV_<&uAFh\]iU@+ABop2GWYh$==0YW/M_>aM!D:,ekKc`MFV4BCpW?e9"O4\3*4<nQ//82XslN3:gAKYT"!(<p$kX*%M1>M0d;#KmUi1'PCnjk$1GBDcJ]CI*$&YT8cbNo32]#2)lF3di9uKR;%$_%d\I243nbP:[5;7!LP^8-=>U3Nog'VDhED<414k'c6'9qMuDcZ7oOkjTD[5BL0F?Q^j.:U0@nFf[]lWEc?Iu#,oTo)$mkl),$qN'BV]O&+#f^i6>,.^YN#=cUG^=!(SE3hB.J_g`Om2$#)Mb2(p+r%KQ&jLVg0<_HDH:e*n)ai1\Cs3',km([bACDBJ;]SNuLQ@P7Y@lDMWS6D/%&;/KK)a:GjWc&r+ISY<TP[!%sVYn.J/9h')F9<=JeBb90I5/u;6;PCIK;Bc/3#%(Wq912KMfQ*>_M`IPXC6@B^qKcf>VD.+t"tW,o9Q8#lm,l*E3B6:Nlf`ON#&6W/.>JZuljO"us)8TZCNPrriSYOl-bI4QA>ie(+dY(tAi2W'Spont:d'Anhn`GQ^DTd5)Z36di^saZNo>*<[aJuO7,#n?\e22!GMq&HPW<!E)Z;[`R^g:N<ao(fmGZ:_gINVIZ4Z7jo>ahJjbo.&&?e$C:/HdcD@4??nol`EN"bCB?.i`=%fAWP6<Ta]DNL"p>KUKI>DcX+%M)+BF\Nh?,P&M*]mE+Oq+6%uH'.-XSukr#ami(6Op$?)mSNZVGthYV=NI!407a"U2msU$`P)*&8]KaK:Il*Q,HB/Ea)pfsI,@%EXppZD+o%7f8VeSuNGc,I4mi+hl+34#<4qh9(M>-Y/K+XJ9k:B4e(+aqQP:JSn#Z9CVl]bJI<RqChhliDUtC`cGLd#h'@p[6Zc9`lH7qgO+-l9chF[1)VV;%`Im9M'E^HP($]1e'8.^(/OW^"A,:Z6jXrk:K+MrZR\pj"s4fUQLXrk8uf.OX\jkX?hZ@k]lfj*$';.M_Bp$-/>5Y<W'.@Re]V2-r4:/4(W@mOc*8&'Sa1Uh%Mh\mN5DHt'oU:\Gh%9:Dn7/:YY#_+ah+`$+0dA%hY<*A4JQUJg?T:S)G\5iA8HCg[g?50"U#2PlLJ(<#QX+O^V.s?S@>j`2AT!&Q>Vra6X0E+L4ZhAsfht)>PG]-L>3#XhJ=]`8o=_!%17JMC4CfuRR164JANMQFZ:,./J>#&[4>AN(Rrn7U\1E/p[pO474rfa*)R6/e1<VVVk`LCBgro@guk8.D$$YTfp)?~>endstream
+endobj
+138 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2439
+>>
+stream
+Gatm<>>s9I)L^dMHr!tlQ4^]3dN`1._@-P_HY^%so$E]VFq7K[dZSR>?b`LCZ>gZ=@BpRN2KJ,qS9)E&m#d2Jci20]U5q)k\a[]3Bso-;F@)F%dJ<.M?M>nVQX)!'0>$:uOdd\Bn[s)ZO^=KO?>gPpima`+8Y]X1DXOADB_Egurn/7GSdM7>8`O3&e4kb_"M`ETJ)?ffn)*6FY*VmGEoPUCU):(j)l,[RrHdNm&Zq+iopGq^;WPml>sZr75-;b[q?6`Z]_6pdHlKj9B9MP728&"UWMpD`EfW_!&8#')S4M`<NZX$\1[3bqY=JJW"9H<X29/Ec5(mkph[^nqr>u#FMN"NuMh$lu64[njUVrk*C3@O3@PXiB;\e3]p+Q@Ai,Jh"hX&X4iiQ/*G<CdcA?Nc=Bt]sRkW\r3XF@6b^#BY:OH<Js!&?.eOtp:0F'MpgXa*YLX\*'PBI<&Xc+&5lID7,Z2U=<B1h38RHdDYrc"#7:c@CAMifpR4>T2@>>?+9SU_^1:$7X-+UeL!Ri"cW?=LSHQYpTl:hnXWG68V[5MJ80`F`?\.XrdiK10`4`Iq*&D)]edn27J=OX9:5S2(K`gecTR<MU]<$qM@'r_/.(HYn1j\'3S7MJ;V,[3,A@EE`#&=]t2d!`epiL3Wh9Pc>p)XP&^#F+:aMO-/SN\H(hTf^;\KQ8S_(<h;r"B2:olieKXB._:OqRPU<1&?qfMqLPu827C+Ih,I4SbBu_9R2*tn5_`;Yd*(nW6O9\?>Z(gWnRgZZh$>2/FQ"@)#%9N99bg3dRZ*_P:0Jc&Kfmi^Ro=;qEUWfhtjXP%?h85.+jE\b.A[=+]'bD&)T\XIN$W5gaj/9cO9L&a%ETcM6K)9Ii9oFTT%7*VLSL>dCi`:fAKoi`E&>0)aCaTQ<&kO(?1CTg"H8D<^7qW5K/Xa$^O$9O#26':Ym^%M%nrV<S$68O%:+$]2$!rbA\Z#js,CPc\-HSlt/_N%NF2XfTd%0S3E:6GRQ<\u,]s.u%RL@7,:T8A@cl2QEM$^s:7^WgQ\/KuX.@Rt?q_$MR(*XEH#6(`&d_%ll=n7UQKikdP5P'?9Bi[jo>_#5l^!(GA\mhOTA^!Qr6b:d[A(\^g^U8c'eu;6_g.0J>pnU5SP&&-tIr,AMAk_W_<*GuC(:NWFikYRec-!VUE#1D3Q5+7R.L-<0nABK[Cn%)5<L@h=XFuLpi>V\\rPb?=?AdH;ESe;o""iF`5;oX+115?/P+hXDEA=Q8].KKE+[872A!O9ip2#%(q2R=ZN48#;\^B3NfX:Qsc%cZFfKE'5?8k(Q"/ca%3crURp*]q:PS]6fp8!?RPjRu(5a%?I?2(;4[a5%e8-=Ce@'Gqm0#Cm"UYd'&?#B)YC&ck-GU#iE@H=8)o^H8t=HWr"DrN'W1:EGD3sN,b%O)T7aS]<UndcseF+-,<@n2s[7=,sJId!W3iaq1nFkiba[\Ud^0^Vt%e"=i631SO&%\9`o#"r6QDVbPVigUas[!bkElldradf)AqpBntYeRNWK.0)BDq[sQIOr]j3Q8,BH-M`aPDRIVn5W1Y._"1S[=3t]g194`2kXRiS_LZJj(#WBZ:uE?FlG/J<>>!j_d*Ea/K,<Erpp=Q8G,o3c9=&HaW/s#'l2!=l$;o?8=8hVs#ct)QB@?ku+tW_jcr/1(=qIMGP1]^pA`b?@JfhiVG+tT3-TV[]*tJ7pYh%OXd77eFW&!bTRfsGj%U'Ia`)<;ZMe6H7YBhE4p2,ag[Udgf9]HpN'Efegs60ELYZ"ReDb<@sQVTpuBch=7\s+Oth]9;g+s.KESac[`-F,_imB-%R<4gECo@>4N-o$jrbndSO`mX7GlRPZjQ7`!mn0=KYb/CbPdg^-:o_a?Qp*1*kanp7Fa^OU$3V605"I"[1UL6u[kmUWs/]Aqm(W4<.K>D`WbO*lk\$'ZP0<dh7h7AbfYVY6jDAB:ue:'\hp5CN'D)\Ad3r)4oRHE.]:91BK/*QYD9c*reF&RVW]<87Xhi=Zi4q'Hk_-eeh59Q!t6[f&dH2@khG5]$[[)@0aGfRTeq^7RSqTk7(@2H.CL6k7USRr>+;a\]8Ds`:'de/jCp6<ok:H;?W'nodhr>-0A5Z&X2q\L8j`;k6eZ9R6(PJ930_0;EfNiCeoQ?L3lo4@[OCqtJJW&r;Yq:eBQQ[#\jfUpGKrQG1dVs9`;2\q#IOJY"Fb1l>-'l1V<##IihU\0]sc;q#ubig/@#t)lC,aoR$QpG52P7q.`aiWU\TM42[P3o_+Y@2J;Qpo)Ddt23eqg?-E^5JDY8el(iL6n-i^s#j0b4bRF[Ue:c\3&23@Y778KXPR\C(a:5dICJr)SLB3(8BrN_?p0bImj'iB8#Tofah$JbWHC!+_8l_?%o`u=h+"so&DUHDV,oDD$)cRA;r?%#Pe@Xs'/kOgHcXh"pc7J(E4a9KE~>endstream
+endobj
+xref
+0 139
+0000000000 65535 f 
+0000000061 00000 n 
+0000000168 00000 n 
+0000000275 00000 n 
+0000000387 00000 n 
+0000000565 00000 n 
+0000000674 00000 n 
+0000000784 00000 n 
+0000000894 00000 n 
+0000001109 00000 n 
+0000001287 00000 n 
+0000001365 00000 n 
+0000001623 00000 n 
+0000001884 00000 n 
+0000002145 00000 n 
+0000002409 00000 n 
+0000002518 00000 n 
+0000002777 00000 n 
+0000003042 00000 n 
+0000003308 00000 n 
+0000003565 00000 n 
+0000003831 00000 n 
+0000004110 00000 n 
+0000004289 00000 n 
+0000004546 00000 n 
+0000004808 00000 n 
+0000005071 00000 n 
+0000005326 00000 n 
+0000005587 00000 n 
+0000005848 00000 n 
+0000006107 00000 n 
+0000006373 00000 n 
+0000006552 00000 n 
+0000006658 00000 n 
+0000006909 00000 n 
+0000007173 00000 n 
+0000007437 00000 n 
+0000007703 00000 n 
+0000007973 00000 n 
+0000008231 00000 n 
+0000008499 00000 n 
+0000008767 00000 n 
+0000009034 00000 n 
+0000009314 00000 n 
+0000009493 00000 n 
+0000009747 00000 n 
+0000010008 00000 n 
+0000010268 00000 n 
+0000010524 00000 n 
+0000010791 00000 n 
+0000011058 00000 n 
+0000011319 00000 n 
+0000011585 00000 n 
+0000011764 00000 n 
+0000012027 00000 n 
+0000012295 00000 n 
+0000012564 00000 n 
+0000012827 00000 n 
+0000013100 00000 n 
+0000013368 00000 n 
+0000013635 00000 n 
+0000013903 00000 n 
+0000014172 00000 n 
+0000014439 00000 n 
+0000014707 00000 n 
+0000014975 00000 n 
+0000015242 00000 n 
+0000015513 00000 n 
+0000015781 00000 n 
+0000016036 00000 n 
+0000016297 00000 n 
+0000016636 00000 n 
+0000016815 00000 n 
+0000017080 00000 n 
+0000017352 00000 n 
+0000017615 00000 n 
+0000017885 00000 n 
+0000018155 00000 n 
+0000018419 00000 n 
+0000018689 00000 n 
+0000018956 00000 n 
+0000019224 00000 n 
+0000019491 00000 n 
+0000019750 00000 n 
+0000020015 00000 n 
+0000020281 00000 n 
+0000020546 00000 n 
+0000020809 00000 n 
+0000021073 00000 n 
+0000021344 00000 n 
+0000021611 00000 n 
+0000021957 00000 n 
+0000022136 00000 n 
+0000022403 00000 n 
+0000022668 00000 n 
+0000022939 00000 n 
+0000023201 00000 n 
+0000023470 00000 n 
+0000023739 00000 n 
+0000023998 00000 n 
+0000024177 00000 n 
+0000024362 00000 n 
+0000024529 00000 n 
+0000024711 00000 n 
+0000024895 00000 n 
+0000025133 00000 n 
+0000025397 00000 n 
+0000025663 00000 n 
+0000025929 00000 n 
+0000026119 00000 n 
+0000026306 00000 n 
+0000026508 00000 n 
+0000026710 00000 n 
+0000026875 00000 n 
+0000027082 00000 n 
+0000027281 00000 n 
+0000027540 00000 n 
+0000027889 00000 n 
+0000027979 00000 n 
+0000028281 00000 n 
+0000028358 00000 n 
+0000028455 00000 n 
+0000028569 00000 n 
+0000028685 00000 n 
+0000028805 00000 n 
+0000028922 00000 n 
+0000029042 00000 n 
+0000029162 00000 n 
+0000029280 00000 n 
+0000029382 00000 n 
+0000029500 00000 n 
+0000032547 00000 n 
+0000034919 00000 n 
+0000037363 00000 n 
+0000041478 00000 n 
+0000045530 00000 n 
+0000048075 00000 n 
+0000050777 00000 n 
+0000053084 00000 n 
+trailer
+<<
+/ID 
+[<3d92f1e2e675ffc775cf3e4005c50ca6><3d92f1e2e675ffc775cf3e4005c50ca6>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 118 0 R
+/Root 117 0 R
+/Size 139
+>>
+startxref
+55616
+%%EOF

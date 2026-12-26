@@ -5,6 +5,10 @@
 
 **How much of a computation can disappear from a correct answer?**
 
+[Read the paper](https://protonk.github.io/doors/paper/) ·
+[PDF](https://protonk.github.io/doors/paper/doors.pdf) ·
+[Lean statements](https://protonk.github.io/doors/paper/proofs.html)
+
 A Doors walk starts at (0, 0), facing north from (0, −1). Each L or R
 turns you 90° and moves you one square. The last move takes you outside.
 Every square in **entrance → rooms → exit** must be distinct. That’s why

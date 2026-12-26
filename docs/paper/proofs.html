@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doors · Lean statements</title>
+<link rel="stylesheet" href="paper.css">
+</head><body>
+<nav><a href="./">Doors</a><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/docs/FORMALIZATION.md">Checking the proofs</a></nav>
+<main>
+<h1>Lean statements</h1>
+<p>These types come from Lean at <a href="https://github.com/Protonk/doors/tree/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean">d1e5434cc4</a>.
+Each declaration opens at the proof. The assumptions below summarize the hypotheses.
+The displayed type gives the full statement. Linked names within it open the definitions.</p>
+<section id="ARI-002">
+<p class="key">ARI-002</p><h2>Rim criterion for a corner</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Retry.lean#L183"><code>Doors.Arithmetic.verify_eq</code></a></p>
+<pre>∀ {m : ℕ} {cx cy x y : ℤ},
+  m % 2 = 0 →
+    cx ^ 2 + cy ^ 2 ≤ ↑m →
+      x % 2 = 1 →
+        y % 2 = 1 →
+          <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Corner.lean#L6">Doors.Arithmetic.dist4</a> cx cy x y ≤ 4 * ↑m + 2 →
+            <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Corner.lean#L31">Doors.Arithmetic.verify</a> m cx cy x y = some (decide (0 &lt; m ∧ <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Corner.lean#L6">Doors.Arithmetic.dist4</a> cx cy x y = 4 * ↑m + 2))</pre>
+<dl><dt>Assumptions</dt><dd>Contained corner with odd doubled coordinates, origin bound and even m, sufficient exponent range.</dd>
+<dt>Scope</dt><dd>A retry occurs precisely on the rim away from initialization.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show ARI-002</code></dd></dl>
+</section>
+<section id="ARI-005">
+<p class="key">ARI-005</p><h2>Successful room checks coincide with geometry</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Diagnostic.lean#L164"><code>Doors.retryFlags_eq</code></a></p>
+<pre>∀ {s : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>}, (0, 0) ∈ List.take 1 s → <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Diagnostic.lean#L32">Doors.retryFlags</a> s = some (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Rim.lean#L17">Doors.geometricFlags</a> s)</pre>
+<dl><dt>Assumptions</dt><dd>First room is the origin.</dd>
+<dt>Scope</dt><dd>No branch fails. Each arithmetic bit agrees with eligible rim contact.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show ARI-005</code></dd></dl>
+</section>
+<section id="ARI-006">
+<p class="key">ARI-006</p><h2>Separate conversion depends on the frame</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Diagnostic.lean#L204"><code>Doors.translation_changes_retry</code></a></p>
+<pre><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Diagnostic.lean#L13">Doors.verifyRoom</a> 4 0 0 (0, 0) = some false ∧ <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Diagnostic.lean#L13">Doors.verifyRoom</a> 4 8 0 (8, 0) = some true</pre>
+<dl><dt>Assumptions</dt><dd>Integral-center test disk, no minimum hypothesis.</dd>
+<dt>Scope</dt><dd>The same relative position can have another retry result after translation.</dd>
+<dt>Axioms</dt><dd>propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show ARI-006</code></dd></dl>
+</section>
+<section id="ARI-011">
+<p class="key">ARI-011</p><h2>Per-operation enclosure</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Corner.lean#L77"><code>Doors.Arithmetic.distanceBounds_holds</code></a></p>
+<pre>∀ (p : ℕ) (cx cy x y : ℤ), (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Corner.lean#L10">Doors.Arithmetic.distanceBounds</a> p cx cy x y).Holds (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Corner.lean#L6">Doors.Arithmetic.dist4</a> cx cy x y)</pre>
+<dl><dt>Assumptions</dt><dd>Scaled integer inputs.</dd>
+<dt>Scope</dt><dd>Per-operation enclosure</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show ARI-011</code></dd></dl>
+</section>
+<section id="ARI-012">
+<p class="key">ARI-012</p><h2>Tight downward rounding</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Binary.lean#L122"><code>Doors.Arithmetic.down_maximal_dyadic</code></a></p>
+<pre>∀ {p k : ℕ} {n z : ℤ}, 1 ≤ p → <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Binary.lean#L18">Doors.Arithmetic.Fits</a> p n → n ≤ z * 2 ^ k → n ≤ <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Binary.lean#L22">Doors.Arithmetic.down</a> p z * 2 ^ k</pre>
+<dl><dt>Assumptions</dt><dd>Positive precision, dyadic competitor.</dd>
+<dt>Scope</dt><dd>Tight downward rounding</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show ARI-012</code></dd></dl>
+</section>
+<section id="ARI-013">
+<p class="key">ARI-013</p><h2>Tight upward rounding</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Binary.lean#L153"><code>Doors.Arithmetic.up_minimal_dyadic</code></a></p>
+<pre>∀ {p k : ℕ} {n z : ℤ}, 1 ≤ p → <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Binary.lean#L18">Doors.Arithmetic.Fits</a> p n → z * 2 ^ k ≤ n → <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Binary.lean#L23">Doors.Arithmetic.up</a> p z * 2 ^ k ≤ n</pre>
+<dl><dt>Assumptions</dt><dd>Positive precision, dyadic competitor.</dd>
+<dt>Scope</dt><dd>Tight upward rounding</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show ARI-013</code></dd></dl>
+</section>
+<section id="ARI-016">
+<p class="key">ARI-016</p><h2>Executable eligibility equals exact real eligibility</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certified.lean#L14"><code>Doors.Rational.parameters_iff</code></a></p>
+<pre>∀ (d : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L15">Doors.Rational.Report</a>) (v : ℤ × ℤ × ℕ), <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certified.lean#L8">Doors.Rational.parameters</a> d = some v ↔ d.disk = <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Diagnostic.lean#L23">Doors.eligibleDisk</a> v</pre>
+<dl><dt>Assumptions</dt><dd>Any rational report and candidate integral parameters</dd>
+<dt>Scope</dt><dd>Executable eligibility equals exact real eligibility</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show ARI-016</code></dd></dl>
+</section>
+<section id="ARI-017">
+<p class="key">ARI-017</p><h2>The executable checker implements the mathematical retry transcript</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certified.lean#L56"><code>Doors.Rational.checkedFlags_eq</code></a></p>
+<pre>∀ {rs : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>} {ds : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L15">Doors.Rational.Report</a>},
+  <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L49">Doors.Rational.certificates</a> rs ds = true → <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certified.lean#L53">Doors.Rational.checkedFlags</a> rs ds = <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Diagnostic.lean#L32">Doors.retryFlags</a> rs</pre>
+<dl><dt>Assumptions</dt><dd>Accepted rational certificates for all prefixes</dd>
+<dt>Scope</dt><dd>The executable checker implements the mathematical retry transcript</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show ARI-017</code></dd></dl>
+</section>
+<section id="CRT-001">
+<p class="key">CRT-001</p><h2>Three exact forms of containment</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Certificate.lean#L17"><code>Doors.Arithmetic.Rule.exact</code></a></p>
+<pre>∀ (r : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Certificate.lean#L7">Doors.Arithmetic.Rule</a>) {m : ℕ}, m % 2 = 0 → ∀ {d : ℤ}, d % 8 = 2 → (r.accept m d = true ↔ d ≤ 4 * ↑m + 2)</pre>
+<dl><dt>Assumptions</dt><dd>Even m. Four times the squared distance is 2 modulo 8.</dd>
+<dt>Scope</dt><dd>All three tests coincide on the exact distance lattice.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show CRT-001</code></dd></dl>
+</section>
+<section id="CRT-002">
+<p class="key">CRT-002</p><h2>Soundness of two-pass certificates</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Certificate.lean#L62"><code>Doors.Arithmetic.read_sound</code></a></p>
+<pre>∀ (r : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Certificate.lean#L7">Doors.Arithmetic.Rule</a>) {m : ℕ},
+  m % 2 = 0 →
+    ∀ {cx cy x y : ℤ},
+      x % 2 = 1 →
+        y % 2 = 1 →
+          ∀ {bit : Bool},
+            r.read m (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Certificate.lean#L47">Doors.Arithmetic.evidence</a> m cx cy x y) = some bit → <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Corner.lean#L6">Doors.Arithmetic.dist4</a> cx cy x y ≤ 4 * ↑m + 2</pre>
+<dl><dt>Assumptions</dt><dd>Even m, odd doubled corner coordinates.</dd>
+<dt>Scope</dt><dd>A successful read entails containment.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show CRT-002</code></dd></dl>
+</section>
+<section id="CRT-003">
+<p class="key">CRT-003</p><h2>Classification on the first-pass grid</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Certificate.lean#L100"><code>Doors.Arithmetic.classify</code></a></p>
+<pre>∀ {m : ℕ},
+  2 ≤ m →
+    ∀ (a : ℤ → Bool),
+      (∀ (u v : ℤ), u ≤ v → a v = true → a u = true) →
+        a (4 * ↑m + 2) = true →
+          a (4 * ↑m + 10) = false →
+            ∃ r, ∀ (u : ℤ), <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Binary.lean#L18">Doors.Arithmetic.Fits</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Corner.lean#L20">Doors.Arithmetic.precision</a> m) u → a u = r.accept m u</pre>
+<dl><dt>Assumptions</dt><dd>m ≥ 2. Downward closed on quarter units, accepts the last inside and rejects the next outside lattice value.</dd>
+<dt>Scope</dt><dd>Every such upper-bound predicate agrees with one of the three cuts on representable values.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show CRT-003</code></dd></dl>
+</section>
+<section id="CRT-004">
+<p class="key">CRT-004</p><h2>Closed contact criterion</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Contact.lean#L116"><code>Doors.Arithmetic.closed_contact</code></a></p>
+<pre>∀ {m : ℕ} {cx cy x y : ℤ},
+  4 ≤ <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Corner.lean#L20">Doors.Arithmetic.precision</a> m →
+    m % 2 = 0 →
+      cx ^ 2 + cy ^ 2 ≤ ↑m →
+        x % 2 = 1 →
+          y % 2 = 1 →
+            <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Corner.lean#L6">Doors.Arithmetic.dist4</a> cx cy x y ≤ 4 * ↑m + 2 →
+              Doors.Arithmetic.Rule.closed.read m (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Certificate.lean#L47">Doors.Arithmetic.evidence</a> m cx cy x y) =
+                some (decide (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Corner.lean#L6">Doors.Arithmetic.dist4</a> cx cy x y = 4 * ↑m + 2 ∧ <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Contact.lean#L69">Doors.Arithmetic.largeAxis</a> m cx cy x y))</pre>
+<dl><dt>Assumptions</dt><dd>p ≥ 4. Even m, origin bound and odd doubled coordinates. Contained corner. Sufficient exponent range.</dd>
+<dt>Scope</dt><dd>Retry iff the corner touches the rim and a component square reaches the binade of m.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show CRT-004</code></dd></dl>
+</section>
+<section id="CRT-005">
+<p class="key">CRT-005</p><h2>Wide first-pass success</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Contact.lean#L93"><code>Doors.Arithmetic.wide_first</code></a></p>
+<pre>∀ {m : ℕ} {cx cy x y : ℤ},
+  4 ≤ <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Corner.lean#L20">Doors.Arithmetic.precision</a> m →
+    m % 2 = 0 →
+      cx ^ 2 + cy ^ 2 ≤ ↑m →
+        x % 2 = 1 →
+          y % 2 = 1 →
+            <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Corner.lean#L6">Doors.Arithmetic.dist4</a> cx cy x y ≤ 4 * ↑m + 2 →
+              Doors.Arithmetic.Rule.wide.read m (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Certificate.lean#L47">Doors.Arithmetic.evidence</a> m cx cy x y) = some false</pre>
+<dl><dt>Assumptions</dt><dd>p ≥ 4. Even m, origin bound and odd doubled coordinates. Contained corner. Sufficient exponent range.</dd>
+<dt>Scope</dt><dd>No wide retry for a contained corner.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show CRT-005</code></dd></dl>
+</section>
+<section id="CRT-006">
+<p class="key">CRT-006</p><h2>Round once under the strict rule</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Contact.lean#L15"><code>Doors.Arithmetic.once_strict</code></a></p>
+<pre>∀ {m : ℕ} {cx cy x y : ℤ},
+  m % 2 = 0 →
+    cx ^ 2 + cy ^ 2 ≤ ↑m →
+      x % 2 = 1 →
+        y % 2 = 1 →
+          <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Corner.lean#L6">Doors.Arithmetic.dist4</a> cx cy x y ≤ 4 * ↑m + 2 →
+            Doors.Arithmetic.Rule.strict.read m (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Certificate.lean#L52">Doors.Arithmetic.once</a> m cx cy x y) =
+              <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Corner.lean#L31">Doors.Arithmetic.verify</a> m cx cy x y</pre>
+<dl><dt>Assumptions</dt><dd>Even m, origin bound and odd doubled coordinates. Contained corner. Sufficient exponent range.</dd>
+<dt>Scope</dt><dd>Rounding the exact squared distance upward once per precision gives the original strict diagnostic.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show CRT-006</code></dd></dl>
+</section>
+<section id="CRT-007">
+<p class="key">CRT-007</p><h2>Round once under the closed rule</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Contact.lean#L7"><code>Doors.Arithmetic.once_closed</code></a></p>
+<pre>∀ {m : ℕ} {cx cy x y : ℤ},
+  <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Corner.lean#L6">Doors.Arithmetic.dist4</a> cx cy x y ≤ 4 * ↑m + 2 →
+    Doors.Arithmetic.Rule.closed.read m (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Certificate.lean#L52">Doors.Arithmetic.once</a> m cx cy x y) = some false</pre>
+<dl><dt>Assumptions</dt><dd>Contained corner. Sufficient exponent range.</dd>
+<dt>Scope</dt><dd>First-pass success with a single upward rounding and the inclusive m+1 cut.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show CRT-007</code></dd></dl>
+</section>
+<section id="CRT-008">
+<p class="key">CRT-008</p><h2>All public policies succeed</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L143"><code>Doors.Certificate.guaranteed</code></a></p>
+<pre>∀ (f : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L11">Doors.Certificate.Policy</a>) {s : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>},
+  (0, 0) ∈ List.take 1 s →
+    ∀ i &lt; s.length,
+      ∃ b,
+        (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L35">Doors.Certificate.history</a> f s)[i]? = some (some b) ∧
+          (b = true → (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Rim.lean#L17">Doors.geometricFlags</a> s)[i]? = some true) ∧
+            (f = <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L13">Doors.Certificate.fixed</a> <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Certificate.lean#L8">Doors.Arithmetic.Rule.strict</a> → (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Rim.lean#L17">Doors.geometricFlags</a> s)[i]? = some b)</pre>
+<dl><dt>Assumptions</dt><dd>First room at the origin. In-range index.</dd>
+<dt>Scope</dt><dd>Every arrival has a bit. A retry implies an eligible geometric flag.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show CRT-008</code></dd></dl>
+</section>
+<section id="CRT-009">
+<p class="key">CRT-009</p><h2>Strict replay agrees with the live verifier</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L160"><code>Doors.Certificate.strict_history</code></a></p>
+<pre>∀ {s : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>},
+  (0, 0) ∈ List.take 1 s →
+    some (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L35">Doors.Certificate.history</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L13">Doors.Certificate.fixed</a> <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Certificate.lean#L8">Doors.Arithmetic.Rule.strict</a>) s) =
+      Option.map (List.map some) (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Diagnostic.lean#L32">Doors.retryFlags</a> s)</pre>
+<dl><dt>Assumptions</dt><dd>First room at the origin.</dd>
+<dt>Scope</dt><dd>The complete strict transcript matches the original retry calculation.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show CRT-009</code></dd></dl>
+</section>
+<section id="CRT-010">
+<p class="key">CRT-010</p><h2>Reading the write</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Projection.lean#L29"><code>Doors.Certificate.sample</code></a></p>
+<pre>∀ (f : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L11">Doors.Certificate.Policy</a>) (bs : List Bool) (k j : ℕ) (hj : j &lt; bs.length),
+  (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L35">Doors.Certificate.history</a> f (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L50">Doors.flagPadded</a> bs k))[41 + 28 * j]? =
+    some (some (bs[j] &amp;&amp; <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Write.lean#L17">Doors.Certificate.passes</a> f j))</pre>
+<dl><dt>Assumptions</dt><dd>In-range message index. Public policy.</dd>
+<dt>Scope</dt><dd>The sample at visit 42+28j equals the bit AND the policy visibility, including with padding.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show CRT-010</code></dd></dl>
+</section>
+<section id="CRT-011">
+<p class="key">CRT-011</p><h2>Everything outside the writes</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Projection.lean#L37"><code>Doors.Certificate.elsewhere</code></a></p>
+<pre>∀ (f : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L11">Doors.Certificate.Policy</a>) {bs cs : List Bool},
+  bs.length = cs.length →
+    ∀ (k i : ℕ),
+      (∀ j &lt; bs.length, i ≠ 41 + 28 * j) →
+        (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L35">Doors.Certificate.history</a> f (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L50">Doors.flagPadded</a> bs k))[i]? =
+          (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L35">Doors.Certificate.history</a> f (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L50">Doors.flagPadded</a> cs k))[i]?</pre>
+<dl><dt>Assumptions</dt><dd>Equal message lengths and common padding.</dd>
+<dt>Scope</dt><dd>All other visits are independent of the message under any policy.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show CRT-011</code></dd></dl>
+</section>
+<section id="CRT-012">
+<p class="key">CRT-012</p><h2>Exactly the retained coordinates</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Certificates.lean#L13"><code>Doors.Results.certificate_projection</code></a></p>
+<pre>∀ {bs cs : List Bool} (f : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L11">Doors.Certificate.Policy</a>),
+  bs.length = cs.length →
+    (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L35">Doors.Certificate.history</a> f (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> bs) = <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L35">Doors.Certificate.history</a> f (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> cs) ↔
+      ∀ j &lt; bs.length, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Write.lean#L17">Doors.Certificate.passes</a> f j = true → bs[j]? = cs[j]?)</pre>
+<dl><dt>Assumptions</dt><dd>Equal message lengths and a rule depending only on m.</dd>
+<dt>Scope</dt><dd>Equality of whole certificate histories iff messages agree on every visible coordinate.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show CRT-012</code></dd></dl>
+</section>
+<section id="CRT-013">
+<p class="key">CRT-013</p><h2>Any subset from the radius alone</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Certificates.lean#L20"><code>Doors.Results.certificate_select</code></a></p>
+<pre>∀ {bs cs : List Bool} (g : ℕ → Bool),
+  bs.length = cs.length →
+    (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L35">Doors.Certificate.history</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Projection.lean#L9">Doors.Certificate.select</a> g) (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> bs) =
+        <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L35">Doors.Certificate.history</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Projection.lean#L9">Doors.Certificate.select</a> g) (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> cs) ↔
+      ∀ j &lt; bs.length, g j = true → bs[j]? = cs[j]?)</pre>
+<dl><dt>Assumptions</dt><dd>Equal message lengths. Fixed Boolean selector on natural indices.</dd>
+<dt>Scope</dt><dd>One policy realizes the chosen projection at every length.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show CRT-013</code></dd></dl>
+</section>
+<section id="CRT-014">
+<p class="key">CRT-014</p><h2>How much the certificate reveals</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Certificates.lean#L37"><code>Doors.Results.certificate_counts</code></a></p>
+<pre>∀ (f : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L11">Doors.Certificate.Policy</a>) (n : ℕ),
+  have k := Fintype.card { j // <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Write.lean#L17">Doors.Certificate.passes</a> f ↑j = true };
+  have send := fun b =&gt; <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L35">Doors.Certificate.history</a> f (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> (List.ofFn b));
+  (Set.range send).ncard = 2 ^ k ∧ ∀ (b : Fin n → Bool), {c | send c = send b}.ncard = 2 ^ (n - k)</pre>
+<dl><dt>Assumptions</dt><dd>Fixed length n and public policy.</dd>
+<dt>Scope</dt><dd>With k retained positions there are exactly 2^k histories and 2^(n-k) messages per history.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show CRT-014</code></dd></dl>
+</section>
+<section id="CRT-015">
+<p class="key">CRT-015</p><h2>The wide rule loses the entire message</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Certificates.lean#L25"><code>Doors.Results.certificate_wide</code></a></p>
+<pre>∀ {bs cs : List Bool},
+  bs.length = cs.length →
+    <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L35">Doors.Certificate.history</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L13">Doors.Certificate.fixed</a> <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Certificate.lean#L8">Doors.Arithmetic.Rule.wide</a>) (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> bs) =
+      <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L35">Doors.Certificate.history</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L13">Doors.Certificate.fixed</a> <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Certificate.lean#L8">Doors.Arithmetic.Rule.wide</a>) (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> cs)</pre>
+<dl><dt>Assumptions</dt><dd>Equal message lengths.</dd>
+<dt>Scope</dt><dd>All forward histories agree for the wide certificate.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show CRT-015</code></dd></dl>
+</section>
+<section id="CRT-016">
+<p class="key">CRT-016</p><h2>Only three offsets can hide a bit</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Exceptions.lean#L13"><code>Doors.Certificate.obstruction</code></a></p>
+<pre>∀ (j : ℕ),
+  <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Write.lean#L14">Doors.Certificate.visible</a> j = false →
+    ∃ d,
+      (d = 15 ∨ d = 31 ∨ d = 47) ∧
+        (2 * <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Write.lean#L9">Doors.Certificate.u</a> j + 1) ^ 2 + d = 2 ^ (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Corner.lean#L20">Doors.Arithmetic.precision</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Write.lean#L10">Doors.Certificate.radius</a> j) + 1)</pre>
+<dl><dt>Assumptions</dt><dd>Prescribed closed rule and write geometry.</dd>
+<dt>Scope</dt><dd>An invisible index forces (2u+1)²+d = 2^(p+1) with d in {15,31,47}.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show CRT-016</code></dd></dl>
+</section>
+<section id="CRT-017">
+<p class="key">CRT-017</p><h2>Any further exception needs a large exponent</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Exceptions.lean#L50"><code>Doors.Certificate.large_exponent</code></a></p>
+<pre>∀ {j : ℕ},
+  0 &lt; j → <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Write.lean#L14">Doors.Certificate.visible</a> j = false → 30 ≤ <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Corner.lean#L20">Doors.Arithmetic.precision</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Write.lean#L10">Doors.Certificate.radius</a> j) + 1</pre>
+<dl><dt>Assumptions</dt><dd>Closed rule. Positive zero-based index.</dd>
+<dt>Scope</dt><dd>An invisible positive index forces p+1 ≥ 30.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show CRT-017</code></dd></dl>
+</section>
+<section id="CRT-019">
+<p class="key">CRT-019</p><h2>Closed replay erases exactly position zero, conditional on the exponent bound</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Certificates.lean#L30"><code>Doors.Results.certificate_closed</code></a></p>
+<pre>∀ {bs cs : List Bool},
+  <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Exceptions.lean#L9">Doors.Certificate.BeukersBound</a> →
+    bs.length = cs.length →
+      (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L35">Doors.Certificate.history</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L13">Doors.Certificate.fixed</a> <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Certificate.lean#L8">Doors.Arithmetic.Rule.closed</a>) (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> bs) =
+          <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L35">Doors.Certificate.history</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certificate.lean#L13">Doors.Certificate.fixed</a> <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Arithmetic/Certificate.lean#L8">Doors.Arithmetic.Rule.closed</a>) (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> cs) ↔
+        ∀ j &lt; bs.length, 0 &lt; j → bs[j]? = cs[j]?)</pre>
+<dl><dt>Assumptions</dt><dd>Equal message lengths. Explicit BeukersBound hypothesis.</dd>
+<dt>Scope</dt><dd>Complete closed histories agree iff all positive-index bits agree.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show CRT-019</code></dd></dl>
+</section>
+<section id="GEO-001">
+<p class="key">GEO-001</p><h2>Uniqueness of the minimum disk</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Disk.lean#L93"><code>Doors.IsMinimumDisk.unique</code></a></p>
+<pre>∀ {d e : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L20">Doors.Disk</a>} {s : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>}, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L33">Doors.IsMinimumDisk</a> d s → <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L33">Doors.IsMinimumDisk</a> e s → d = e</pre>
+<dl><dt>Assumptions</dt><dd>Two minima for the same list.</dd>
+<dt>Scope</dt><dd>Same center and squared radius against arbitrary real competitors.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show GEO-001</code></dd></dl>
+</section>
+<section id="GEO-002">
+<p class="key">GEO-002</p><h2>Horizontal interpolation slack</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Slack.lean#L6"><code>Doors.interpolation_slack</code></a></p>
+<pre>∀ (x c W z : ℝ), (W - z) * (x - c) ^ 2 + z * (x + W - c) ^ 2 = W * ((x + z - c) ^ 2 + z * (W - z))</pre>
+<dl><dt>Assumptions</dt><dd>Real arguments. The containment application takes 0 ≤ z ≤ W.</dd>
+<dt>Scope</dt><dd>Saving z(W−z) in squared distance.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show GEO-002</code></dd></dl>
+</section>
+<section id="GEO-003">
+<p class="key">GEO-003</p><h2>Existence of the minimum disk</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Disk.lean#L58"><code>Doors.exists_minimumDisk</code></a></p>
+<pre>∀ (s : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>), s ≠ [] → ∃ d, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L33">Doors.IsMinimumDisk</a> d s</pre>
+<dl><dt>Assumptions</dt><dd>Finite nonempty room list.</dd>
+<dt>Scope</dt><dd>A real disk minimizing the maximum corner distance exists.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show GEO-003</code></dd></dl>
+</section>
+<section id="GEO-005">
+<p class="key">GEO-005</p><h2>Vertical center bound</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Disk.lean#L131"><code>Doors.IsMinimumDisk.bounds_y</code></a></p>
+<pre>∀ {d : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L20">Doors.Disk</a>} {s : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>} {a b : ℝ},
+  <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L33">Doors.IsMinimumDisk</a> d s → s ≠ [] → (∀ p ∈ s, a ≤ ↑p.2 ∧ ↑p.2 ≤ b) → a ≤ d.y ∧ d.y ≤ b</pre>
+<dl><dt>Assumptions</dt><dd>Nonempty list in the stated band.</dd>
+<dt>Scope</dt><dd>A minimum center stays between the extreme room heights.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show GEO-005</code></dd></dl>
+</section>
+<section id="GEO-008">
+<p class="key">GEO-008</p><h2>Four corners suffice per square</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Support.lean#L38"><code>Doors.covers_iff_corners</code></a></p>
+<pre>∀ {s : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>} {d : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L20">Doors.Disk</a>},
+  <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L30">Doors.Covers</a> d s ↔ ∀ p ∈ s, ∀ (z : ℝ × ℝ), <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L17">Doors.Corner</a> p z → <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L12">Doors.sqDist</a> z d.center ≤ d.r2</pre>
+<dl><dt>Assumptions</dt><dd>Real competitors.</dd>
+<dt>Scope</dt><dd>Four corners suffice per square</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show GEO-008</code></dd></dl>
+</section>
+<section id="GEO-009">
+<p class="key">GEO-009</p><h2>Two opposite points certify an enclosing disk</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Support.lean#L50"><code>Doors.diameter_minimum</code></a></p>
+<pre>∀ {s : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>} {d : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L20">Doors.Disk</a>},
+  <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L30">Doors.Covers</a> d s →
+    ∀ {p q : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>},
+      p ∈ s →
+        q ∈ s →
+          ∀ (u v : ℝ × ℝ),
+            <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L14">Doors.InRoom</a> p u →
+              <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L14">Doors.InRoom</a> q v →
+                u.1 + v.1 = 2 * d.x → u.2 + v.2 = 2 * d.y → <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L12">Doors.sqDist</a> u d.center = d.r2 → <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L33">Doors.IsMinimumDisk</a> d s</pre>
+<dl><dt>Assumptions</dt><dd>Coverage, occupied points, midpoint and rim equation.</dd>
+<dt>Scope</dt><dd>Two opposite points certify an enclosing disk</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show GEO-009</code></dd></dl>
+</section>
+<section id="GEO-011">
+<p class="key">GEO-011</p><h2>Exact cost of moving vertically</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Slack.lean#L57"><code>Doors.vertical_cost</code></a></p>
+<pre>∀ (d : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L20">Doors.Disk</a>) (x y a : ℤ),
+  <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L27">Doors.far</a> d.x d.y (x, a) - <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L27">Doors.far</a> d.x d.y (x, y) = (|↑a - d.y| + 1 / 2) ^ 2 - (|↑y - d.y| + 1 / 2) ^ 2</pre>
+<dl><dt>Assumptions</dt><dd>Fixed column.</dd>
+<dt>Scope</dt><dd>Change in farthest squared distance.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show GEO-011</code></dd></dl>
+</section>
+<section id="GEO-014">
+<p class="key">GEO-014</p><h2>Accepted rational reports equal the entire real history</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L163"><code>Doors.Rational.certificates_sound</code></a></p>
+<pre>∀ {rs : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>} {ds : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L15">Doors.Rational.Report</a>},
+  <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L49">Doors.Rational.certificates</a> rs ds = true → List.map <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L52">Doors.Rational.Report.disk</a> ds = <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/History.lean#L7">Doors.diskHistory</a> rs</pre>
+<dl><dt>Assumptions</dt><dd>Acceptance of the prefix certificates.</dd>
+<dt>Scope</dt><dd>Accepted rational reports equal the entire real history</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show GEO-014</code></dd></dl>
+</section>
+<section id="GEO-018">
+<p class="key">GEO-018</p><h2>Strict slack between columns</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Slack.lean#L61"><code>Doors.Covers.interpolate_strict</code></a></p>
+<pre>∀ {s : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>} {d : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L20">Doors.Disk</a>},
+  <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L30">Doors.Covers</a> d s →
+    ∀ {l r y x a : ℤ},
+      (l, y) ∈ s →
+        (r, y) ∈ s →
+          l &lt; r →
+            l &lt; x →
+              x &lt; r →
+                (|↑a - d.y| + 1 / 2) ^ 2 - (|↑y - d.y| + 1 / 2) ^ 2 ≤ (↑x - ↑l) * (↑r - ↑x) →
+                  <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L27">Doors.far</a> d.x d.y (x, a) &lt; d.r2</pre>
+<dl><dt>Assumptions</dt><dd>A covering disk and two rooms at equal height. Strict column order and the stated vertical cost bound.</dd>
+<dt>Scope</dt><dd>At any interior column, paying up to the interpolation budget keeps the whole square strictly inside.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show GEO-018</code></dd></dl>
+</section>
+<section id="GEO-019">
+<p class="key">GEO-019</p><h2>An indexed lower bound certifies a covered disk</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Basis.lean#L25"><code>Doors.Basis.minimum_of_forces</code></a></p>
+<pre>∀ {s : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>} {d : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L20">Doors.Disk</a>} {w : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Basis.lean#L11">Doors.Basis.Witness</a>},
+  <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L30">Doors.Covers</a> d s → (∀ a ∈ w, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Basis.lean#L13">Doors.Basis.supplied</a> s a) → <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Basis.lean#L16">Doors.Basis.forces</a> d w → <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L33">Doors.IsMinimumDisk</a> d s</pre>
+<dl><dt>Assumptions</dt><dd>Finite set of indexed corners satisfying forces.</dd>
+<dt>Scope</dt><dd>Every competing center has a supplied corner at least as far as the candidate radius. Together with coverage this proves minimality.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show GEO-019</code></dd></dl>
+</section>
+<section id="GEO-020">
+<p class="key">GEO-020</p><h2>Nonempty family of minimal supports</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Basis.lean#L61"><code>Doors.Basis.inhabited</code></a></p>
+<pre>∀ (s : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>), s ≠ [] → (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Basis.lean#L22">Doors.Basis.bases</a> s).Nonempty</pre>
+<dl><dt>Assumptions</dt><dd>Nonempty finite room list.</dd>
+<dt>Scope</dt><dd>There exists an inclusion-minimal finite set of indexed corners forcing the minimum radius.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show GEO-020</code></dd></dl>
+</section>
+<section id="GEO-021">
+<p class="key">GEO-021</p><h2>Every irredundant corner is tight</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Basis.lean#L105"><code>Doors.Basis.tight</code></a></p>
+<pre>∀ {w : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Basis.lean#L11">Doors.Basis.Witness</a>} {s : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>} {a : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Basis.lean#L10">Doors.Basis.Site</a>},
+  w ∈ <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Basis.lean#L22">Doors.Basis.bases</a> s →
+    a ∈ w → <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L12">Doors.sqDist</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L55">Doors.Rational.point</a> a.2) (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Disk.lean#L109">Doors.minimumDisk</a> s).center = (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Disk.lean#L109">Doors.minimumDisk</a> s).r2</pre>
+<dl><dt>Assumptions</dt><dd>Indexed support of this list.</dd>
+<dt>Scope</dt><dd>Each member of an inclusion-minimal forcing set lies on the boundary of the minimum disk.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show GEO-021</code></dd></dl>
+</section>
+<section id="LAT-001">
+<p class="key">LAT-001</p><h2>L-lattice path count</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Lattice.lean#L126"><code>Doors.Lattice.count</code></a></p>
+<pre>∀ (n : ℕ), 1 ≤ n → Nat.card (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Lattice.lean#L60">Doors.Lattice.Walk</a> (n + 1)) = 2 * Nat.card (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Lattice.lean#L10">Doors.Lattice.Words</a> n)</pre>
+<dl><dt>Assumptions</dt><dd>Positive n. The root is the entrance. Both initial signs are allowed.</dd>
+<dt>Scope</dt><dd>The number of rooted alternating self-avoiding paths of n+1 edges with a vertical first edge is twice the number of valid n-letter words.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show LAT-001</code></dd></dl>
+</section>
+<section id="OBS-001">
+<p class="key">OBS-001</p><h2>A labelled record recovers the rooms and permits review</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Labels.lean#L52"><code>Doors.Review.audit_iff</code></a></p>
+<pre>∀ (rs : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>) (ds : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L15">Doors.Rational.Report</a>),
+  rs.length = ds.length →
+    <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Labels.lean#L47">Doors.Review.reconstruct</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Labels.lean#L32">Doors.Review.full</a> rs ds) = rs ∧
+      (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Labels.lean#L50">Doors.Review.audit</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Labels.lean#L32">Doors.Review.full</a> rs ds) ↔ List.map <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L52">Doors.Rational.Report.disk</a> ds = <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/History.lean#L7">Doors.diskHistory</a> rs)</pre>
+<dl><dt>Assumptions</dt><dd>One proposed rational disk per arrival. Exact SW, NW, SE, NE order.</dd>
+<dt>Scope</dt><dd>Recover every center of a room from exact labelled squared distances. The mathematical test recognizes exactly the true histories.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show OBS-001</code></dd></dl>
+</section>
+<section id="OBS-002">
+<p class="key">OBS-002</p><h2>The five-room fork</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Fork.lean#L29"><code>Doors.Observation.Fork.fork</code></a></p>
+<pre><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L28">Doors.Valid</a> [<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L12">Doors.Turn.L</a>, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L12">Doors.Turn.L</a>, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L12">Doors.Turn.R</a>, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L12">Doors.Turn.L</a>, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L12">Doors.Turn.R</a>] ∧
+  <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L21">Doors.trace</a> (0, -1) (0, 0) [<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L12">Doors.Turn.L</a>, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L12">Doors.Turn.L</a>, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L12">Doors.Turn.R</a>, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L12">Doors.Turn.L</a>, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L12">Doors.Turn.R</a>] =
+      <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Fork.lean#L8">Doors.Observation.Fork.rooms</a> (-2, -2) ++ [(-3, -2)] ∧
+    <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L28">Doors.Valid</a> [<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L12">Doors.Turn.L</a>, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L12">Doors.Turn.L</a>, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L12">Doors.Turn.R</a>, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L12">Doors.Turn.R</a>, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L12">Doors.Turn.L</a>] ∧
+      <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L21">Doors.trace</a> (0, -1) (0, 0) [<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L12">Doors.Turn.L</a>, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L12">Doors.Turn.L</a>, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L12">Doors.Turn.R</a>, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L12">Doors.Turn.R</a>, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L12">Doors.Turn.L</a>] =
+          <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Fork.lean#L8">Doors.Observation.Fork.rooms</a> (-2, 0) ++ [(-3, 0)] ∧
+        <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L49">Doors.Rational.certificates</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Fork.lean#L8">Doors.Observation.Fork.rooms</a> (-2, -2)) <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Fork.lean#L20">Doors.Observation.Fork.submitted</a> = true ∧
+          <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L49">Doors.Rational.certificates</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Fork.lean#L8">Doors.Observation.Fork.rooms</a> (-2, 0))
+                (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Fork.lean#L12">Doors.Observation.Fork.initialReports</a> ++ [<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Fork.lean#L10">Doors.Observation.Fork.fourth</a>]) =
+              true ∧
+            <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L21">Doors.Rational.q</a> Doors.Observation.Fork.fourth.r2 &lt; <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L21">Doors.Rational.q</a> Doors.Observation.Fork.candidate.r2 ∧
+              <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Fork.lean#L23">Doors.Observation.Fork.readings</a> (-2, -2) = <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Fork.lean#L23">Doors.Observation.Fork.readings</a> (-2, 0) ∧
+                <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Fork.lean#L23">Doors.Observation.Fork.readings</a> (-2, -2) = [some false, some false, some false, some false, some true] ∧
+                  List.map <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Fork.lean#L26">Doors.Observation.Fork.distance4</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L24">Doors.Rational.corners2</a> (-2, -2)) =
+                      List.map <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Fork.lean#L26">Doors.Observation.Fork.distance4</a> [(-5, 1), (-5, -1), (-3, 1), (-3, -1)] ∧
+                    [(-5, 1), (-5, -1), (-3, 1), (-3, -1)].Perm (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L24">Doors.Rational.corners2</a> (-2, 0))</pre>
+<dl><dt>Assumptions</dt><dd>Concrete words LLRLR and LLRRL in the entrance frame.</dd>
+<dt>Scope</dt><dd>Legality, positive certificates for the two actual histories, unequal final radii, equal strict readings on a common submission and permuted corner distances.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show OBS-002</code></dd></dl>
+</section>
+<section id="OBS-003">
+<p class="key">OBS-003</p><h2>No universal review after removing corner labels</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Labels.lean#L118"><code>Doors.Review.no_audit</code></a></p>
+<pre>¬∃ test,
+    ∀ (w : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L11">Doors.Turn</a>),
+      <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L28">Doors.Valid</a> w →
+        w.length = 5 →
+          ∀ (ds : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L15">Doors.Rational.Report</a>),
+            <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Labels.lean#L72">Doors.Review.enclosed</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Word.lean#L8">Doors.wordRooms</a> w) ds →
+              (test (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Labels.lean#L27">Doors.Review.record</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Word.lean#L8">Doors.wordRooms</a> w) ds) ↔
+                List.map <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L52">Doors.Rational.Report.disk</a> ds = <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/History.lean#L7">Doors.diskHistory</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Word.lean#L8">Doors.wordRooms</a> w))</pre>
+<dl><dt>Assumptions</dt><dd>Valid five-turn words. All submitted disks cover their respective prefixes.</dd>
+<dt>Scope</dt><dd>No predicate of the submitted disks, distance multisets and strict outcomes recognizes all true histories, even under a promise of coverage.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show OBS-003</code></dd></dl>
+</section>
+<section id="OBS-004">
+<p class="key">OBS-004</p><h2>The loss map erases only corner order</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Labels.lean#L37"><code>Doors.Review.forget_eq</code></a></p>
+<pre>∀ (rs : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>) (ds : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L15">Doors.Rational.Report</a>),
+  <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Labels.lean#L35">Doors.Review.forget</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Labels.lean#L32">Doors.Review.full</a> rs ds) = <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Labels.lean#L27">Doors.Review.record</a> rs ds</pre>
+<dl><dt>Assumptions</dt><dd>Arbitrary lists, zipped to the shorter length.</dd>
+<dt>Scope</dt><dd>Forgetting labels on the ordered record gives the exact observation in OBS-003.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show OBS-004</code></dd></dl>
+</section>
+<section id="OBS-005">
+<p class="key">OBS-005</p><h2>Unlabelled distances recover the message</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Readings.lean#L63"><code>Doors.Results.recovery_unlabelled</code></a></p>
+<pre>∀ {bs : List Bool},
+  bs ≠ [] → <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Recovery.lean#L10">Doors.decodeFlags</a> (List.map <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Readings.lean#L15">Doors.Review.contact</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Readings.lean#L12">Doors.Review.radii</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> bs))) = bs</pre>
+<dl><dt>Assumptions</dt><dd>Nonempty Boolean message, true forward history.</dd>
+<dt>Scope</dt><dd>On the encoding family, the actual disk and multiset of exact squared distances per arrival decode all bits, without retry flags.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show OBS-005</code></dd></dl>
+</section>
+<section id="OBS-006">
+<p class="key">OBS-006</p><h2>Project an accurate record to the geometric reading</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Readings.lean#L48"><code>Doors.Review.strip_flags</code></a></p>
+<pre>∀ {s : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>} {ds : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L15">Doors.Rational.Report</a>},
+  List.map <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L52">Doors.Rational.Report.disk</a> ds = <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/History.lean#L7">Doors.diskHistory</a> s →
+    List.map (fun t =&gt; (t.1, t.2.1)) (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Labels.lean#L27">Doors.Review.record</a> s ds) = <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Readings.lean#L12">Doors.Review.radii</a> s</pre>
+<dl><dt>Assumptions</dt><dd>The supplied disks equal the entire true history.</dd>
+<dt>Scope</dt><dd>Removing the flags from the unordered record gives the reading used for geometric recovery.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show OBS-006</code></dd></dl>
+</section>
+<section id="REC-000">
+<p class="key">REC-000</p><h2>Arithmetic recovery</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Capacity.lean#L17"><code>Doors.Results.recovery</code></a></p>
+<pre>∀ (n : ℕ),
+  0 &lt; n → <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Capacity.lean#L8">Doors.Results.Carries</a> n (44 * n + 30) (fun b =&gt; <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> (List.ofFn b)) (1, -3) <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Recovery.lean#L10">Doors.decodeFlags</a></pre>
+<dl><dt>Assumptions</dt><dd>Positive N. Ideal exponent range.</dd>
+<dt>Scope</dt><dd>Exactly 2^N distinct legal routes of length 44N+30, common forward and reverse disks, Boolean decoding and sticky loss.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show REC-000</code></dd></dl>
+</section>
+<section id="REC-001">
+<p class="key">REC-001</p><h2>Legality of the flag family</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Recovery.lean#L20"><code>Doors.Results.recovery_legal</code></a></p>
+<pre>∀ {bs : List Bool}, bs ≠ [] → <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L32">Doors.Legal</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> bs) (1, -3)</pre>
+<dl><dt>Assumptions</dt><dd>Nonempty Boolean list.</dd>
+<dt>Scope</dt><dd>The walk through its final exit is legal with the entrance reserved.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show REC-001</code></dd></dl>
+</section>
+<section id="REC-003">
+<p class="key">REC-003</p><h2>Recovery by read and clear</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Recovery.lean#L66"><code>Doors.Results.recovery_read_clear</code></a></p>
+<pre>∀ {bs : List Bool}, bs ≠ [] → Option.map <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Recovery.lean#L10">Doors.decodeFlags</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Diagnostic.lean#L32">Doors.retryFlags</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> bs)) = some bs</pre>
+<dl><dt>Assumptions</dt><dd>Nonempty message, public clock and prescribed precision.</dd>
+<dt>Scope</dt><dd>Decode from the Boolean vector alone.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show REC-003</code></dd></dl>
+</section>
+<section id="REC-004">
+<p class="key">REC-004</p><h2>Loss under sticky accumulation</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Recovery.lean#L83"><code>Doors.Results.recovery_sticky</code></a></p>
+<pre>∀ {bs cs : List Bool},
+  bs ≠ [] →
+    bs.length = cs.length →
+      Option.map <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Recovery.lean#L13">Doors.stickyHistory</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Diagnostic.lean#L32">Doors.retryFlags</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> bs)) =
+        Option.map <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Recovery.lean#L13">Doors.stickyHistory</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Diagnostic.lean#L32">Doors.retryFlags</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> cs))</pre>
+<dl><dt>Assumptions</dt><dd>Equal positive lengths.</dd>
+<dt>Scope</dt><dd>The entire sticky transcript agrees across messages.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show REC-004</code></dd></dl>
+</section>
+<section id="REC-005">
+<p class="key">REC-005</p><h2>Padded linear lower bound</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Capacity.lean#L51"><code>Doors.Results.recovery_lower_bound</code></a></p>
+<pre>∀ (rooms : ℕ),
+  118 ≤ rooms →
+    have n := (rooms - 30) / 44;
+    have k := (rooms - 30) % 44;
+    <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Capacity.lean#L8">Doors.Results.Carries</a> n rooms (fun b =&gt; <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L50">Doors.flagPadded</a> (List.ofFn b) k) (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L45">Doors.padGate</a> k) (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Recovery.lean#L7">Doors.decodeN</a> n)</pre>
+<dl><dt>Assumptions</dt><dd>n ≥ 118.</dd>
+<dt>Scope</dt><dd>At length n recover floor((n−30)/44) bits.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show REC-005</code></dd></dl>
+</section>
+<section id="REC-008">
+<p class="key">REC-008</p><h2>Length of the flag walk</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Recovery.lean#L17"><code>Doors.Results.recovery_length</code></a></p>
+<pre>∀ {bs : List Bool}, bs ≠ [] → (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> bs).length = 44 * bs.length + 30</pre>
+<dl><dt>Assumptions</dt><dd>Positive message length.</dd>
+<dt>Scope</dt><dd>44N+30 rooms.</dd>
+<dt>Axioms</dt><dd>Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show REC-008</code></dd></dl>
+</section>
+<section id="REC-009">
+<p class="key">REC-009</p><h2>Physical route agrees with the turn word</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Flag.lean#L161"><code>Doors.trace_flagWord</code></a></p>
+<pre>∀ {bs : List Bool}, bs ≠ [] → <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L21">Doors.trace</a> (0, -1) (0, 0) (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Flag.lean#L33">Doors.flagWord</a> bs) = <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> bs ++ [(1, -3)]</pre>
+<dl><dt>Assumptions</dt><dd>Nonempty message.</dd>
+<dt>Scope</dt><dd>Execute all turns through the exit.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show REC-009</code></dd></dl>
+</section>
+<section id="REC-010">
+<p class="key">REC-010</p><h2>At visit 42 + 28j</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Recovery.lean#L46"><code>Doors.Results.recovery_bit</code></a></p>
+<pre>∀ (bs : List Bool) (j : ℕ) (hj : j &lt; bs.length),
+  ((<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Diagnostic.lean#L32">Doors.retryFlags</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> bs)).bind fun f =&gt; f[41 + 28 * j]?) = some bs[j]</pre>
+<dl><dt>Assumptions</dt><dd>Valid zero-based bit index.</dd>
+<dt>Scope</dt><dd>The arithmetic flag equals the supplied bit.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show REC-010</code></dd></dl>
+</section>
+<section id="REC-011">
+<p class="key">REC-011</p><h2>All other visits</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Recovery.lean#L51"><code>Doors.Results.recovery_elsewhere</code></a></p>
+<pre>∀ {bs cs : List Bool},
+  bs.length = cs.length →
+    ∀ (i : ℕ),
+      (∀ j &lt; bs.length, i ≠ 41 + 28 * j) →
+        ((<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Diagnostic.lean#L32">Doors.retryFlags</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> bs)).bind fun f =&gt; f[i]?) =
+          (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Diagnostic.lean#L32">Doors.retryFlags</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> cs)).bind fun f =&gt; f[i]?</pre>
+<dl><dt>Assumptions</dt><dd>Equal lengths, index outside signal positions.</dd>
+<dt>Scope</dt><dd>No other flag can differ across the family.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show REC-011</code></dd></dl>
+</section>
+<section id="REC-012">
+<p class="key">REC-012</p><h2>First retry</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Recovery.lean#L77"><code>Doors.Results.recovery_first</code></a></p>
+<pre>∀ (bs : List Bool),
+  Option.map (List.take 6) (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Diagnostic.lean#L32">Doors.retryFlags</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> bs)) = some [false, false, false, false, false, true]</pre>
+<dl><dt>Assumptions</dt><dd>The common approach.</dd>
+<dt>Scope</dt><dd>The first set flag occurs at visit six.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show REC-012</code></dd></dl>
+</section>
+<section id="REC-013">
+<p class="key">REC-013</p><h2>All required checks succeed</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Recovery.lean#L42"><code>Doors.Results.recovery_success</code></a></p>
+<pre>∀ (bs : List Bool), <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Diagnostic.lean#L32">Doors.retryFlags</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> bs) = some (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Rim.lean#L17">Doors.geometricFlags</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> bs))</pre>
+<dl><dt>Assumptions</dt><dd>Original frame.</dd>
+<dt>Scope</dt><dd>Every flag agrees with the geometric criterion.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show REC-013</code></dd></dl>
+</section>
+<section id="REC-015">
+<p class="key">REC-015</p><h2>No contact at the first variable room</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Forward.lean#L57"><code>Doors.Flag.first_interior</code></a></p>
+<pre>∀ {h : ℤ},
+  14 ≤ h →
+    ∀ (b : Bool),
+      <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L27">Doors.far</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Forward.lean#L7">Doors.Flag.focus</a> h).x (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Forward.lean#L7">Doors.Flag.focus</a> h).y (h - 2, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Frame.lean#L13">Doors.Flag.height</a> b) &lt; (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Forward.lean#L7">Doors.Flag.focus</a> h).r2</pre>
+<dl><dt>Assumptions</dt><dd>h ≥ 14.</dd>
+<dt>Scope</dt><dd>The first variable room is strictly interior to the writing disk.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show REC-015</code></dd></dl>
+</section>
+<section id="REC-016">
+<p class="key">REC-016</p><h2>Optional rim contact</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Forward.lean#L63"><code>Doors.Flag.second_rim</code></a></p>
+<pre>∀ {h : ℤ}, 14 ≤ h → ∀ (b : Bool), <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L36">Doors.Rim</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Forward.lean#L7">Doors.Flag.focus</a> h) (h - 1, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Frame.lean#L13">Doors.Flag.height</a> b) ↔ b = true</pre>
+<dl><dt>Assumptions</dt><dd>h ≥ 14.</dd>
+<dt>Scope</dt><dd>The second variable room meets the writing disk rim exactly for a one.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show REC-016</code></dd></dl>
+</section>
+<section id="REC-024">
+<p class="key">REC-024</p><h2>The writing disk stays fixed through the join</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Histories.lean#L31"><code>Doors.Flag.Frame.during</code></a></p>
+<pre>∀ {l r : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>} {j n k : ℕ},
+  <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Frame.lean#L20">Doors.Flag.Frame</a> j n k l r →
+    ∀ (b : Bool) (i : ℕ),
+      l.length ≤ i →
+        i ≤ l.length + 3 →
+          <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Disk.lean#L109">Doors.minimumDisk</a> (List.take i (l ++ <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Frame.lean#L14">Doors.Flag.patch</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Frame.lean#L9">Doors.Flag.column</a> j) b ++ r)) =
+            <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Forward.lean#L7">Doors.Flag.focus</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Frame.lean#L9">Doors.Flag.column</a> j)</pre>
+<dl><dt>Assumptions</dt><dd>A frame and any prefix from immediately before the patch through its rejoin.</dd>
+<dt>Scope</dt><dd>The writing disk stays fixed through the join</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show REC-024</code></dd></dl>
+</section>
+<section id="REC-025">
+<p class="key">REC-025</p><h2>Each variable patch has the required frame</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Frame.lean#L86"><code>Doors.Flag.isolate</code></a></p>
+<pre>∀ (a c : List Bool) (k : ℕ),
+  ∃ l r,
+    <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Frame.lean#L20">Doors.Flag.Frame</a> a.length (a.length + c.length + 1) k l r ∧
+      ∀ (b : Bool), <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L50">Doors.flagPadded</a> (a ++ b :: c) k = l ++ <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Frame.lean#L14">Doors.Flag.patch</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Frame.lean#L9">Doors.Flag.column</a> a.length) b ++ r</pre>
+<dl><dt>Assumptions</dt><dd>Any prefix and suffix of bits, any padding.</dd>
+<dt>Scope</dt><dd>Each variable patch has the required frame</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show REC-025</code></dd></dl>
+</section>
+<section id="REC-028">
+<p class="key">REC-028</p><h2>Recover from a checked rational witness trace</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Recovery.lean#L72"><code>Doors.Results.recovery_certified</code></a></p>
+<pre>∀ {bs : List Bool},
+  bs ≠ [] →
+    ∀ {ds : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L15">Doors.Rational.Report</a>},
+      <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L49">Doors.Rational.certificates</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> bs) ds = true →
+        Option.map <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Recovery.lean#L10">Doors.decodeFlags</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Certified.lean#L53">Doors.Rational.checkedFlags</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> bs) ds) = some bs</pre>
+<dl><dt>Assumptions</dt><dd>Nonempty message and accepted certificates for each prefix</dd>
+<dt>Scope</dt><dd>The certificate producer may choose any witnesses the checker accepts. Only the flags reach the decoder.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show REC-028</code></dd></dl>
+</section>
+<section id="REC-032">
+<p class="key">REC-032</p><h2>Only the fixed diameter can support a write</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Active.lean#L53"><code>Doors.Flag.diameter_only</code></a></p>
+<pre>∀ {s : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>} {w : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Basis.lean#L11">Doors.Basis.Witness</a>} {h : ℤ},
+  14 ≤ h →
+    (∀ p ∈ s, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Frame.lean#L16">Doors.Flag.inside</a> h p) →
+      <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Disk.lean#L109">Doors.minimumDisk</a> s = <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Forward.lean#L7">Doors.Flag.focus</a> h →
+        w ∈ <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Basis.lean#L22">Doors.Basis.bases</a> s →
+          ∀ a ∈ w, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L55">Doors.Rational.point</a> a.2 = (-3 / 2, -1 / 2) ∨ <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Rational.lean#L55">Doors.Rational.point</a> a.2 = (↑h - 1 / 2, 13 / 2)</pre>
+<dl><dt>Assumptions</dt><dd>Writing box, h ≥ 14 and the focus disk.</dd>
+<dt>Scope</dt><dd>Every member of every minimal support is one of the fixed opposite corners.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show REC-032</code></dd></dl>
+</section>
+<section id="REC-033">
+<p class="key">REC-033</p><h2>Strict interior after the join</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Hidden.lean#L49"><code>Doors.Flag.after_join_strict</code></a></p>
+<pre>∀ {s : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>} {k : ℕ} {h : ℤ},
+  14 ≤ h →
+    <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Frame.lean#L12">Doors.Flag.Band</a> k s →
+      (-1, 1) ∈ s →
+        (h, 1) ∈ s →
+          ∀ (b : Bool),
+            ∀ p ∈ <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Frame.lean#L14">Doors.Flag.patch</a> h b,
+              <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L27">Doors.far</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Disk.lean#L109">Doors.minimumDisk</a> s).x (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Disk.lean#L109">Doors.minimumDisk</a> s).y p &lt; (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Disk.lean#L109">Doors.minimumDisk</a> s).r2</pre>
+<dl><dt>Assumptions</dt><dd>The stated band and endpoint hypotheses.</dd>
+<dt>Scope</dt><dd>Both alternative squares miss the rim strictly after rejoining.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show REC-033</code></dd></dl>
+</section>
+<section id="REC-034">
+<p class="key">REC-034</p><h2>Strict interior on the return</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Hidden.lean#L70"><code>Doors.Flag.reverse_hidden_strict</code></a></p>
+<pre>∀ {s : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>} {j n k : ℕ},
+  k = 0 ∨ 2 ≤ n →
+    j &lt; n →
+      <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Frame.lean#L12">Doors.Flag.Band</a> k s →
+        (2, -1) ∈ s →
+          (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Frame.lean#L10">Doors.Flag.endColumn</a> n, -1) ∈ s →
+            ∀ (b : Bool),
+              ∀ p ∈ <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Frame.lean#L14">Doors.Flag.patch</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Frame.lean#L9">Doors.Flag.column</a> j) b,
+                <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L27">Doors.far</a> (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Disk.lean#L109">Doors.minimumDisk</a> s).x (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Disk.lean#L109">Doors.minimumDisk</a> s).y p &lt; (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Disk.lean#L109">Doors.minimumDisk</a> s).r2</pre>
+<dl><dt>Assumptions</dt><dd>Eligible padding, stated band, bit index and return endpoints.</dd>
+<dt>Scope</dt><dd>Every variable square is strictly interior when reached from the other end.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show REC-034</code></dd></dl>
+</section>
+<section id="REC-035">
+<p class="key">REC-035</p><h2>All indexed minimal supports agree</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Evidence.lean#L9"><code>Doors.Results.common_evidence</code></a></p>
+<pre>∀ (n : ℕ),
+  0 &lt; n →
+    ∀ (back : Bool) (i : ℕ),
+      0 &lt; i →
+        i ≤ 44 * n + 30 →
+          ∃ d B,
+            B.Nonempty ∧
+              ∀ (bs : List Bool),
+                bs.length = n →
+                  have s := List.take i (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Common.lean#L104">Doors.Flag.view</a> back (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> bs));
+                  <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L33">Doors.IsMinimumDisk</a> d s ∧ <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Basis.lean#L22">Doors.Basis.bases</a> s = B</pre>
+<dl><dt>Assumptions</dt><dd>Positive n, prefix length from 1 to 44n+30. The observer numbers rooms from zero at its own end.</dd>
+<dt>Scope</dt><dd>For each visit and direction, the same minimum disk and nonempty family of all irredundant indexed supports serve every message.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show REC-035</code></dd></dl>
+</section>
+<section id="REC-036">
+<p class="key">REC-036</p><h2>Common proof by coverage and support</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Results/Evidence.lean#L29"><code>Doors.Results.uniform_certificate</code></a></p>
+<pre>∀ (n : ℕ),
+  0 &lt; n →
+    ∀ (back : Bool) (i : ℕ),
+      0 &lt; i →
+        i ≤ 44 * n + 30 →
+          ∃ d w,
+            <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Basis.lean#L19">Doors.Basis.Irredundant</a> d w ∧
+              ∀ (bs : List Bool),
+                bs.length = n →
+                  have s := List.take i (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/Common.lean#L104">Doors.Flag.view</a> back (<a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Construction/FlagWord.lean#L41">Doors.flagWalk</a> bs));
+                  <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Room.lean#L30">Doors.Covers</a> d s ∧ ∀ a ∈ w, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Basis.lean#L13">Doors.Basis.supplied</a> s a</pre>
+<dl><dt>Assumptions</dt><dd>Positive n and visit within 44n+30. The encoded family is public.</dd>
+<dt>Scope</dt><dd>At every visit in either direction one disk covers every variant and a single minimal forcing set is supplied by every variant.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show REC-036</code></dd></dl>
+</section>
+<section id="REV-009">
+<p class="key">REV-009</p><h2>Alternating unit edges and no repetitions characterize legality</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Alternation.lean#L61"><code>Doors.legal_iff</code></a></p>
+<pre>∀ {rooms : List <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>} {gate : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Geometry/Grid.lean#L7">Doors.Grid</a>},
+  <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Basic.lean#L32">Doors.Legal</a> rooms gate ↔
+    rooms.head? = some (0, 0) ∧ ((0, -1) :: (rooms ++ [gate])).Nodup ∧ <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Walk/Alternation.lean#L20">Doors.Along</a> (0, -1) false (rooms ++ [gate])</pre>
+<dl><dt>Assumptions</dt><dd>Fixed entrance and heading.</dd>
+<dt>Scope</dt><dd>Alternating unit edges and no repetitions characterize legality</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show REV-009</code></dd></dl>
+</section>
+<section id="SUB-001">
+<p class="key">SUB-001</p><h2>Sufficient pass indices at the writes</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L26"><code>Doors.Submission.allowed_iff</code></a></p>
+<pre>∀ {n : ℕ} (b y : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L16">Doors.Submission.Message</a> n), <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L20">Doors.Submission.allowed</a> b y ↔ <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L22">Doors.Submission.sufficient</a> b y</pre>
+<dl><dt>Assumptions</dt><dd>Write visits only. The protocol permits a finer submission when coarse succeeds.</dd>
+<dt>Scope</dt><dd>A submission can use coarse precisely at writes with bit zero. Fine is always allowed.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show SUB-001</code></dd></dl>
+</section>
+<section id="SUB-002">
+<p class="key">SUB-002</p><h2>Constant pass submission</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L37"><code>Doors.Submission.constant_iff</code></a></p>
+<pre>∀ {n : ℕ} (y : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L16">Doors.Submission.Message</a> n),
+  (∀ (b : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L16">Doors.Submission.Message</a> n), <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L20">Doors.Submission.allowed</a> b y) ↔ y = fun x =&gt; true</pre>
+<dl><dt>Assumptions</dt><dd>Fixed message length.</dd>
+<dt>Scope</dt><dd>The only pass string valid for every message is all fine.</dd>
+<dt>Axioms</dt><dd>Quot.sound</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show SUB-002</code></dd></dl>
+</section>
+<section id="SUB-003">
+<p class="key">SUB-003</p><h2>Worst cost of a constant submission</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L49"><code>Doors.Submission.worst</code></a></p>
+<pre>∀ {n : ℕ} (y : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L16">Doors.Submission.Message</a> n),
+  (∀ (b : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L16">Doors.Submission.Message</a> n), <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L20">Doors.Submission.allowed</a> b y) →
+    (∀ (b : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L16">Doors.Submission.Message</a> n), <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L46">Doors.Submission.excess</a> b y ≤ n) ∧
+      <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L46">Doors.Submission.excess</a> (fun x =&gt; false) y = n</pre>
+<dl><dt>Assumptions</dt><dd>One admissible output used on every input.</dd>
+<dt>Scope</dt><dd>At most n additional fine submissions, with equality on the zero message.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show SUB-003</code></dd></dl>
+</section>
+<section id="SUB-004">
+<p class="key">SUB-004</p><h2>Total extra cost and cube edges</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L61"><code>Doors.Submission.total</code></a></p>
+<pre>∀ (n : ℕ), (∑ b, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L46">Doors.Submission.excess</a> b fun x =&gt; true) = n * 2 ^ (n - 1)</pre>
+<dl><dt>Assumptions</dt><dd>Unit cost per fine submission where coarse would have sufficed.</dd>
+<dt>Scope</dt><dd>Across the whole n-cube all fine costs n times 2^(n−1) extra submissions.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show SUB-004</code></dd></dl>
+</section>
+<section id="SUB-005">
+<p class="key">SUB-005</p><h2>Limit on guaranteed ambiguity</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L128"><code>Doors.Submission.upper</code></a></p>
+<pre>∀ {n t : ℕ} {send : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L16">Doors.Submission.Message</a> n → <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L16">Doors.Submission.Message</a> n},
+  <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L89">Doors.Submission.Budget</a> t send → ∃ b, {c | send c = send b}.ncard ≤ 2 ^ t</pre>
+<dl><dt>Assumptions</dt><dd>Admissible deterministic policy, worst-case excess at most t.</dd>
+<dt>Scope</dt><dd>Some submission is compatible with at most 2^t messages.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show SUB-005</code></dd></dl>
+</section>
+<section id="SUB-006">
+<p class="key">SUB-006</p><h2>Attaining guaranteed ambiguity</h2>
+<p><a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L148"><code>Doors.Submission.attain</code></a></p>
+<pre>∀ {n : ℕ},
+  ∀ t ≤ n,
+    ∃ send, <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L89">Doors.Submission.Budget</a> t send ∧ ∀ (b : <a href="https://github.com/Protonk/doors/blob/d1e5434cc4912c1c8f04ab7a15d205cf59e3c09a/lean/Doors/Observation/Submission.lean#L16">Doors.Submission.Message</a> n), {c | send c = send b}.ncard = 2 ^ t</pre>
+<dl><dt>Assumptions</dt><dd>0 ≤ t ≤ n, n-bit messages.</dd>
+<dt>Scope</dt><dd>A deterministic policy within budget t leaves exactly 2^t messages compatible with every realized submission.</dd>
+<dt>Axioms</dt><dd>Classical.choice, Quot.sound, propext</dd>
+<dt>Inspect locally</dt><dd><code>python3 tools/claims.py show SUB-006</code></dd></dl>
+</section>
+</main>
+</body></html>
