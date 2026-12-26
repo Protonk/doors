@@ -2,9 +2,9 @@
 
 import argparse
 from math import pi, sqrt
-from pathlib import Path
 
 from examples.convergence import footprint
+from examples import output_path
 from doors_core.solid import MIN_ROOMS, inner_radius2, solid_plan
 from doors_core.walk import enclosing_circle, valid_runs
 from doors_core.weave import check, counts, layout, weave
@@ -69,8 +69,9 @@ def main():
             report(n)
     else:
         survey()
-        Path("run-solid.svg").write_text(comparison(), encoding="utf-8")
-        print("run-solid.svg")
+        output = output_path("run-solid.svg")
+        output.write_text(comparison(), encoding="utf-8")
+        print(output)
 
 
 if __name__ == "__main__":

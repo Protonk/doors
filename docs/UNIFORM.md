@@ -35,7 +35,7 @@ near 0.500°, almost twice the error at 0°.
 
 ```sh
 python3 -m examples.worst                   # compare at fixed slab heights
-python3 -m examples.worst --rooms 50000     # write run-worst-50000.svg
+python3 -m examples.worst --rooms 50000     # write out/run-worst-50000.svg
 python3 -m examples.worst --rooms 10000 50000 200000
 ```
 

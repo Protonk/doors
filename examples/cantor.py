@@ -11,6 +11,7 @@ from doors_core.cantor import (
 )
 from doors_core.reversal import supports
 from doors_core.walk import place
+from examples import OUTPUT
 from examples.reversal import GRID, MUTED, PURPLE, TEAL, dot, line, text
 
 FIGURES = Path(__file__).resolve().parents[1] / "docs" / "figures"
@@ -136,7 +137,8 @@ def main():
     parser.add_argument("--check", action="store_true", help="count forks and test both instruments")
     parser.add_argument("--message", default=DEFAULT, help="a nonempty string of zeros and ones")
     output = parser.add_mutually_exclusive_group()
-    output.add_argument("--html", type=Path, help="write a self-contained interactive page")
+    output.add_argument("--html", type=Path, nargs="?", const=OUTPUT / "run-cantor.html",
+                        help="write a standalone page (default: out/run-cantor.html)")
     output.add_argument("--figures", action="store_true", help="rebuild the companion data in docs")
     args = parser.parse_args()
     if not args.message or set(args.message)-set("01"):
@@ -149,7 +151,9 @@ def main():
         template = (FIGURES/"cantor.html").read_text(encoding="utf-8")
         html = template.replace('<script src="cantor-data.js"></script>',
                                 "<script>"+data_script(bits)+"</script>")
+        args.html.parent.mkdir(parents=True, exist_ok=True)
         args.html.write_text(html, encoding="utf-8")
+        print(args.html)
     if args.figures:
         (FIGURES/"cantor.svg").write_text(message_svg(), encoding="utf-8")
         (FIGURES/"cantor-data.js").write_text(data_script(tuple(map(int, DEFAULT))), encoding="utf-8")

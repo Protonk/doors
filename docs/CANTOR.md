@@ -16,9 +16,9 @@ separate experiments. GitHub displays the HTML source. For a single
 file to open in a browser, run the first command below.
 
 ```sh
-python3 -m examples.cantor --html run-cantor.html
+python3 -m examples.cantor --html
 python3 -m examples.cantor --message 000
-python3 -m examples.cantor --message 1001101 --html run-custom.html
+python3 -m examples.cantor --message 1001101 --html out/run-custom.html
 python3 -m examples.cantor --check
 python3 -m unittest tests.test_cantor
 ```

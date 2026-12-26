@@ -26,7 +26,7 @@ python3 -m unittest tests.test_weave tests.test_cases
 ```
 
 The first command checks every twelve-letter word, compares odd slab
-heights 7 through 61 and draws `run-solid.svg`. The table uses exact
+heights 7 through 61 and draws `out/run-solid.svg`. The table uses exact
 capacities and disk sizes, so even the last row can be computed without
 storing 42 million rooms. Both drawings use walks checked by replaying the
 doors. The second command builds and checks each requested walk and

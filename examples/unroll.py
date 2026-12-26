@@ -2,8 +2,8 @@
 
 import argparse
 from math import atan2, ceil, cos, degrees, sin, sqrt, tau
-from pathlib import Path
 
+from examples import output_path
 from doors_core.strip import Strip
 from doors_core.walk import corners, place, sample, squared_distance
 
@@ -195,7 +195,7 @@ def select_run(parser):
 def main():
     _, rooms, caption, name = select_run(argparse.ArgumentParser(description=__doc__))
     strip = Strip(rooms)
-    output = Path(f"run-{name}-strip.svg")
+    output = output_path(f"run-{name}-strip.svg")
     output.write_text(svg(rooms, strip, caption), encoding="utf-8")
     print(f"{caption}   D²={4*strip.r2}   Share={strip.occupied/strip.disk_area:.6f}")
     print(f"Added={float(strip.added):.6f}   Before={float(strip.before):.6f}   "

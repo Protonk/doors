@@ -1,8 +1,8 @@
 """Self-avoiding runs through rooms with left and right doors."""
 
 import argparse
-from pathlib import Path
 
+from examples import output_path
 from doors_core.walk import measure, sample
 
 
@@ -40,7 +40,7 @@ def main():
         parser.error("a run needs at least one room")
     doors, rooms = sample(args.n, args.seed)
     d, share = measure(rooms)
-    output = Path(f"run-{args.n}-{args.seed}.svg")
+    output = output_path(f"run-{args.n}-{args.seed}.svg")
     output.write_text(svg(rooms, doors, args.seed), encoding="utf-8")
     print(f"n={args.n}  seed={args.seed}  doors={doors}")
     print(f"D={d:.6f}  Share={share:.6f}  drawing={output}")

@@ -94,7 +94,7 @@ python3 -m unittest tests.test_reversal
 ```
 
 The first command draws the four examples in this note. A supplied word
-produces a single `run-*-reversal.svg`. The report uses `.` for choice
+produces a single `out/run-*-reversal.svg`. The report uses `.` for choice
 and `!` for compulsion. Add `--history` to see each room, decision,
 center and squared radius in the same physical frame. Both the census
 and the continuation search are intended for small examples. The number

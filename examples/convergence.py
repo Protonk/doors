@@ -3,8 +3,8 @@
 import argparse
 from fractions import Fraction
 from math import cos, pi, sin, sqrt, tau
-from pathlib import Path
 
+from examples import output_path
 from doors_core.fit import cells, score
 from doors_core.targets import chords, mitchell
 from doors_core.thickness import boundary_profile
@@ -88,9 +88,9 @@ def main():
     for i in range(3):
         out.append(text(43, 585 + i*80, f"{1-i/2:g}", 15, "end"))
     out.append(text(675, 811, "One turn from due east   ·   Each plotted value averages one of 1,024 angular intervals.", 17))
-    name = "run-fixed.svg" if args.rooms else "run-convergence.svg"
-    Path(name).write_text("\n".join(out + ["</svg>", ""]), encoding="utf-8")
-    print(name)
+    output = output_path("run-fixed.svg" if args.rooms else "run-convergence.svg")
+    output.write_text("\n".join(out + ["</svg>", ""]), encoding="utf-8")
+    print(output)
 
 
 if __name__ == "__main__":

@@ -1,9 +1,9 @@
 """Enumerate small runs, compare two fits, and find the closest walk to a curve."""
 
 import argparse
-from pathlib import Path
 
 from examples.approximate import PURPLE, LEFT, WIDTH, grid, path, traces
+from examples import output_path
 from doors_core.search import catalog, nearest, wins
 from doors_core.strip import Strip
 from doors_core.targets import chords, mitchell
@@ -80,7 +80,7 @@ def main():
 
     print(f"Table wins   {table_wins} of {total} strings")
     best = min(matches)
-    output = Path(f"run-{best[1]}-match.svg")
+    output = output_path(f"run-{best[1]}-match.svg")
     output.write_text(mitchell_svg(best), encoding="utf-8")
     print(f"Closest among the lengths searched   {output}")
 

@@ -2,8 +2,8 @@
 
 import argparse
 from math import ceil, fsum, isclose, tau
-from pathlib import Path
 
+from examples import output_path
 from doors_core.fit import experiment, intervals
 from doors_core.strip import Strip
 from doors_core.thickness import profile, value
@@ -145,7 +145,7 @@ def main():
     table = f"Joint {k} + {k}" if args.joint else f"{k} + {k} offsets"
     names = ["Share", f"{k} knots", table, f"{2*k} knots"]
     suffix = "-joint" if args.joint else ""
-    output = Path(f"run-{name}-fit-{k}{suffix}.svg")
+    output = output_path(f"run-{name}-fit-{k}{suffix}.svg")
     output.write_text(svg(p, fits, names, caption), encoding="utf-8")
     print(caption, " ", output)
     print("Estimate            RMS    MSE removed    A worst interval  Fraction of remaining MSE")

@@ -2,8 +2,8 @@
 
 import argparse
 from math import dist, sqrt
-from pathlib import Path
 
+from examples import output_path
 from doors_core.reversal import (census, contacts, decisions, history, knowledge,
                                  matching_walks, path, reverse, summarize, supports)
 from examples.unroll import COLORS, INK, RED, text
@@ -235,7 +235,7 @@ def main():
         except ValueError as error:
             parser.error(str(error))
         name = word if len(word) <= 190 else str(len(word))
-        output = Path(f"run-{name}-reversal.svg")
+        output = output_path(f"run-{name}-reversal.svg")
         output.write_text(svg(word, points, forward, backward), encoding="utf-8")
         print(output)
 

@@ -24,7 +24,7 @@ python3 -m examples.walk 32 --seed 42
 python3 -m examples.unroll 32 --seed 42
 ```
 
-Open `run-32-42.svg` and `run-32-42-strip.svg` in a browser. The second
+Open `out/run-32-42.svg` and `out/run-32-42-strip.svg` in a browser. The second
 drawing shows the same walk, its gaps, and the strip. To try a specific
 walk, run `python3 -m examples.unroll --doors LLRRLLRRLLR`. The [strip notes](STRIP.md)
 pair it with another eleven-room walk of the same diameter.
@@ -78,7 +78,7 @@ visit 16 to see when the two disks agree again. To make a standalone
 page with your own message, run
 
 ```sh
-python3 -m examples.cantor --message 1011001 --html run-cantor.html
+python3 -m examples.cantor --message 1011001 --html
 ```
 
 The [measurement notes](SENSING.md) ask how few reports the reader
@@ -106,7 +106,7 @@ logarithm error, `log₂(1 + x) − x`, scaled to peak at 1 over one turn.
 | `python3 -m examples.convergence --rooms 10000 50000 200000` | How root mean square (RMS) error changes with the room count. |
 | `python3 -m examples.worst --rooms 50000` | Which direction has the largest error for each of two constructions. |
 
-The scripts write drawings to the current directory as `run-*.svg`.
+The scripts write drawings to the repository’s `out/` directory.
 Use `--help` on any script for its options. Keep `compare.py` and
 `search.py` to short walks since they enumerate every door string.
 

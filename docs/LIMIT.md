@@ -39,7 +39,7 @@ python3 -m examples.convergence
 python3 -m examples.convergence --rooms 10000 50000 200000
 ```
 
-Open `run-convergence.svg` and `run-fixed.svg`. The top row draws the rooms
+Open `out/run-convergence.svg` and `out/run-fixed.svg`. The top row draws the rooms
 and the target boundary. Below it, each purple value averages the thickness
 in one of 1,024 angular intervals. The SVG stores each complete door string
 in a `metadata` element. The first command lets the geometry determine the

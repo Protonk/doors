@@ -2,9 +2,9 @@
 
 import argparse
 from math import degrees, sqrt
-from pathlib import Path
 
 from examples.convergence import footprint
+from examples import output_path
 from doors_core.weave import at_length, neighbor_plans, smallest_shift, weave
 from doors_core.worst import measure
 from examples.unroll import INK, RED, text
@@ -88,7 +88,7 @@ def main():
             print(f"{b:>4}   {name:>8} {len(rooms):10,}    {east:.6f}    {worst:.6f}    {degrees(angle):7.3f}°")
 
     if draw:
-        output = Path(f"run-worst-{args.rooms[0]}.svg")
+        output = output_path(f"run-worst-{args.rooms[0]}.svg")
         output.write_text("\n".join(out + ["</svg>", ""]), encoding="utf-8")
         print(output)
 
