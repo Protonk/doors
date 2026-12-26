@@ -1,4 +1,5 @@
 import Doors.Observation.Recovery
+import Doors.Observation.Certified
 import Doors.Construction.CantorBlocks
 import Doors.Walk.Flag
 import Doors.Geometry.Rational
@@ -31,23 +32,18 @@ structure Example where
   deriving FromJson
 
 def diagnostics (p : Grid) (d : Report) : Option (Attempts × Bool × Bool) := do
-  let cx := q d.x
-  let cy := q d.y
-  let r := q d.r2
-  if cx.den != 1 || cy.den != 1 || r.den != 2 then
-    return ([], false, false)
-  let m := r.num.toNat / 2
+  let some (cx,cy,m) := parameters d | return ([], false, false)
   let bits := precision m
-  let read ← verifyRoom m cx.num cy.num p
+  let read ← verifyRoom m cx cy p
   let mut steps := []
   let mut wide := false
   for (x,y) in corners2 p do
-    let retry ← verify m cx.num cy.num x y
-    let retries ← verifyAt (max 2 (m.log2+1+2)) m cx.num cy.num x y
+    let retry ← verify m cx cy x y
+    let retries ← verifyAt (max 2 (m.log2+1+2)) m cx cy x y
     wide := wide || retries
     let passes := if retry then [bits, 2*bits] else [bits]
     steps := steps ++ [passes.map fun k =>
-      let bounds := distanceBounds k cx.num cy.num x y
+      let bounds := distanceBounds k cx cy x y
       [(k:ℤ), bounds.lo, bounds.hi]]
   return (steps, read, wide)
 
@@ -68,7 +64,8 @@ def run (c : Example) : Except String Unit := do
     | throw "uncertified corner"
   unless rows.map Prod.fst == c.attempts do throw "attempts"
   let flags := rows.map (·.2.1)
-  unless flags == c.flags && rows.map (·.2.2) == c.wide do throw "retry"
+  unless checkedFlags rooms c.forward == some c.flags && flags == c.flags &&
+      rows.map (·.2.2) == c.wide do throw "retry"
   unless stickyHistory flags == c.sticky do throw "sticky"
   match c.family with
   | "flag" =>

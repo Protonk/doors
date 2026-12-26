@@ -195,6 +195,33 @@
     "implementation_correspondence": "Compare julia/src/Diagnostics.jl"
   },
   {
+    "id": "ARI-016",
+    "title": "Executable eligibility equals exact real eligibility",
+    "informal_source": "docs/DIAGNOSTICS.md",
+    "status": "proved",
+    "declaration": "Doors.Rational.parameters_iff",
+    "source": "Doors/Observation/Certified.lean",
+    "scope": "Executable eligibility equals exact real eligibility",
+    "assumptions": "Any rational report and candidate integral parameters",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Diagnostics.jl"
+  },
+  {
+    "id": "ARI-017",
+    "title": "The executable checker implements the mathematical retry transcript",
+    "informal_source": "docs/DIAGNOSTICS.md",
+    "status": "proved",
+    "declaration": "Doors.Rational.checkedFlags_eq",
+    "source": "Doors/Observation/Certified.lean",
+    "scope": "The executable checker implements the mathematical retry transcript",
+    "assumptions": "Accepted rational certificates for all prefixes",
+    "dependencies": [
+      "GEO-014",
+      "ARI-016"
+    ],
+    "implementation_correspondence": "Compare julia/src/Diagnostics.jl"
+  },
+  {
     "id": "CAN-000",
     "title": "Cantor family with 2^n distinct walks and recovery by omission",
     "informal_source": "docs/CANTOR.md",
@@ -1073,6 +1100,21 @@
     "dependencies": [
       "ARI-005",
       "REC-006"
+    ],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl"
+  },
+  {
+    "id": "REC-028",
+    "title": "Recover from a checked rational witness trace",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Results.recovery_certified",
+    "source": "Doors/Results/Recovery.lean",
+    "scope": "The certificate producer may choose any witnesses the checker accepts. Only the flags reach the decoder.",
+    "assumptions": "Nonempty message and accepted certificates for each prefix",
+    "dependencies": [
+      "REC-003",
+      "ARI-017"
     ],
     "implementation_correspondence": "Compare julia/src/Recovery.jl"
   },

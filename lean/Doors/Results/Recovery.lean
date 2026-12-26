@@ -1,5 +1,5 @@
 import Doors.Observation.Sticky
-import Doors.Observation.Diagnostic
+import Doors.Observation.Certified
 
 theorem Doors.Flag.read_clear (bs : List Bool) (k : ℕ) :
     (retryFlags (flagPadded bs k)).map (decodeN bs.length) = some bs := by
@@ -66,6 +66,13 @@ theorem decode_of_geometric (h : bs ≠ []) {flags : List Bool}
 theorem recovery_read_clear (h : bs ≠ []) :
     (retryFlags (flagWalk bs)).map decodeFlags = some bs := by
   rw [recovery_success,Option.map_some,decode_of_geometric h rfl]
+
+/-- An executable check given arbitrary candidate rational reports with support.
+It suffices that the checker accepts. No trust in the report producer is needed. -/
+theorem recovery_certified (h : bs ≠ []) {ds : List Rational.Report}
+    (ok : Rational.certificates (flagWalk bs) ds = true) :
+    (Rational.checkedFlags (flagWalk bs) ds).map decodeFlags = some bs := by
+  rw [Rational.checkedFlags_eq ok, recovery_read_clear h]
 
 theorem recovery_first (bs : List Bool) :
     (retryFlags (flagWalk bs)).map (List.take 6) =
