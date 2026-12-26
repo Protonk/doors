@@ -143,3 +143,48 @@ end
         @test any(s->length(s.corners)==2,supports(rooms,d))
     end
 end
+
+@testset "decisions that change the walk" begin
+    t = 52//big(11833)
+    targets = [t+i//big(2)^80 for i in -1:1]
+    @test all(==(Float64(t)),Float64.(targets))
+    plans = [plan(7,g) for g in targets]
+    @test [p.audit.ties for p in plans]==[0,2,0]
+    @test [length(first(build(p))) for p in plans]==[1992,2024,2024]
+    @test plans[2].tall==plans[3].tall==Set([(0,-4),(0,0)])
+    for uniform in (false,true)
+        p = plan(7,1//2;n=1993,uniform)
+        @test p.audit.ties>0
+        @test length(door_word(first(build(p))))==1993
+    end
+    @test at_length(268,1)==build(solid_plan(268))
+    @test_throws ArgumentError plan(7,0.25)
+    @test_throws ArgumentError plan(7;n=1991)
+    @test_throws ArgumentError length_plan(50000;neighbors=true)
+    @test_throws ArgumentError plan(7,x->0.1)
+    @test isnothing(refine(()->plan(7;n=3000);bits=16,maxbits=16).value)
+    r = refine(()->plan(7;n=3000);bits=16,maxbits=128)
+    @test length(r.attempts)>=2
+    @test r.value.tall==plan(7;n=3000).tall
+end
+
+@testset "Mitchell construction and worst rays" begin
+    for t in cases.mitchell
+        neighbors = get(t,"neighbors",false)
+        p = length_plan(t.rooms;uniform=t.uniform,neighbors)
+        @test p.audit.method==:interval
+        rooms,d = build(p)
+        @test length(door_word(rooms))==t.rooms
+        @test 4d.r2==q(t.diameter_squared)
+        peak = estimate_worst(rooms,d)
+        @test peak.error≈t.worst atol=2e-6
+        @test peak.degrees≈t.degrees atol=.001
+        bounds = bound_worst(rooms,d)
+        @test IA.diam(bounds.error)<=1e-6
+        @test IA.inf(bounds.error)-2e-6<=t.worst<=IA.sup(bounds.error)+2e-6
+    end
+    a = place("LLRLRRLRLLRRLRLLRLRL")
+    d = enclosing_disk(a)
+    @test_throws Indeterminate bound_worst(a,d;maxboxes=1)
+    @test IA.in_interval(121//125,bound_worst(a,d).error)
+end
