@@ -6,7 +6,7 @@ from doors import place, sample, valid_runs
 from fit import experiment
 from search import catalog, mitchell, mitchell_svg, nearest, wins
 from strip import Strip
-from thickness import arcs, has_jump, moments, profile, value
+from thickness import arcs, boundary_profile, has_jump, moments, profile, value
 
 
 class ThicknessTests(unittest.TestCase):
@@ -14,6 +14,7 @@ class ThicknessTests(unittest.TestCase):
         for n in (1, 3, 4, 5, 8, 11):
             for word, rooms in valid_runs(n):
                 strip = Strip(rooms)
+                self.assertEqual(boundary_profile(rooms, strip.center, strip.r2), profile(strip))
                 area = 0
                 for lo, hi, ab in arcs(profile(strip)):
                     integral, first, square = moments(ab, lo, hi)

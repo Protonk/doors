@@ -1,7 +1,8 @@
 """Occupied fraction of a radial strip column, with angles in radians."""
 
+from collections import defaultdict
 from fractions import Fraction
-from math import atan2, cos, log, sin, tau
+from math import atan2, cos, gcd, log, sin, tau
 
 
 def coefficients(sector, r2):
@@ -70,3 +71,59 @@ def has_jump(profile):
         if (x == 0 and b != prev_b) or (y == 0 and a != prev_a):
             return True
     return False
+
+
+def boundary_profile(rooms, center, r2):
+    """Same as profile(Strip(rooms)), via exposed walls and a known circle.
+
+    An oriented, counterclockwise wall contributes +d² when the ray leaves
+    the square and -d² when it enters. Start and stop that contribution at
+    the two corner directions. Shared walls cancel before the sweep.
+    """
+    scale = 2 * center[0].denominator * center[1].denominator
+    cx, cy = (int(scale * c) for c in center)
+    changes = defaultdict(lambda: [0, 0])
+    changes[1, 0] = [0, 0]  # Keep the due-east cut even on a smooth arc.
+    total = [0, 0]
+
+    def direction(x, y):
+        g = gcd(x, y)
+        return x // g, y // g
+
+    def order(p):
+        x, y = p
+        t = Fraction(x, abs(x) + abs(y))
+        return 1-t if y >= 0 else 3+t
+
+    room_set = set(rooms)
+    for x, y in rooms:
+        for dx, dy in ((1, 0), (0, 1), (-1, 0), (0, -1)):
+            if (x+dx, y+dy) in room_set:
+                continue
+            u = x*scale - cx + dx*(scale//2)
+            v = y*scale - cy + dy*(scale//2)
+            distance = dx*u + dy*v
+            if not distance:
+                continue
+            a = direction(u + dy*(scale//2), v - dx*(scale//2))
+            b = direction(u - dy*(scale//2), v + dx*(scale//2))
+            if distance < 0:
+                a, b = b, a
+            axis = 0 if dx else 1
+            delta = distance * abs(distance)
+            changes[a][axis] += delta
+            changes[b][axis] -= delta
+            if order(a) > order(b):
+                total[axis] += delta
+
+    result = []
+    for x, y in sorted(changes, key=order):
+        da, db = changes[x, y]
+        if not da and not db and result:
+            continue
+        total[0] += da
+        total[1] += db
+        norm = abs(x) + abs(y)
+        ray = Fraction(x, norm), Fraction(y, norm)
+        result.append((ray, tuple(Fraction(t, scale**2) / r2 for t in total)))
+    return tuple(result)
