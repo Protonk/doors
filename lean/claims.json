@@ -595,6 +595,279 @@
     "implementation_correspondence": "tests/test_cantor.py"
   },
   {
+    "id": "CRT-001",
+    "title": "Three exact forms of containment",
+    "informal_source": "docs/CERTIFICATES.md",
+    "status": "proved",
+    "declaration": "Doors.Arithmetic.Rule.exact",
+    "source": "Doors/Arithmetic/Certificate.lean",
+    "scope": "All three tests coincide on the exact distance lattice.",
+    "assumptions": "Even m. Four times the squared distance is 2 modulo 8.",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl with examples/certificate_compare.py."
+  },
+  {
+    "id": "CRT-002",
+    "title": "Soundness of two-pass certificates",
+    "informal_source": "docs/CERTIFICATES.md",
+    "status": "proved",
+    "declaration": "Doors.Arithmetic.read_sound",
+    "source": "Doors/Arithmetic/Certificate.lean",
+    "scope": "A successful read entails containment.",
+    "assumptions": "Even m, odd doubled corner coordinates.",
+    "dependencies": [
+      "CRT-001",
+      "ARI-011"
+    ],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl with examples/certificate_compare.py."
+  },
+  {
+    "id": "CRT-003",
+    "title": "Classification on the first-pass grid",
+    "informal_source": "docs/CERTIFICATES.md",
+    "status": "proved",
+    "declaration": "Doors.Arithmetic.classify",
+    "source": "Doors/Arithmetic/Certificate.lean",
+    "scope": "Every such upper-bound predicate agrees with one of the three cuts on representable values.",
+    "assumptions": "m ≥ 2. Downward closed on quarter units, accepts the last inside and rejects the next outside lattice value.",
+    "dependencies": [
+      "CRT-001"
+    ],
+    "implementation_correspondence": "Classification of functions, independent of finite replays."
+  },
+  {
+    "id": "CRT-004",
+    "title": "Closed contact criterion",
+    "informal_source": "docs/CERTIFICATES.md",
+    "status": "proved",
+    "declaration": "Doors.Arithmetic.closed_contact",
+    "source": "Doors/Arithmetic/Contact.lean",
+    "scope": "Retry iff the corner touches the rim and a component square reaches the binade of m.",
+    "assumptions": "p ≥ 4. Even m, origin bound and odd doubled coordinates. Contained corner. Sufficient exponent range.",
+    "dependencies": [
+      "CRT-002",
+      "ARI-002"
+    ],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl with examples/certificate_compare.py."
+  },
+  {
+    "id": "CRT-005",
+    "title": "Wide first-pass success",
+    "informal_source": "docs/CERTIFICATES.md",
+    "status": "proved",
+    "declaration": "Doors.Arithmetic.wide_first",
+    "source": "Doors/Arithmetic/Contact.lean",
+    "scope": "No wide retry for a contained corner.",
+    "assumptions": "p ≥ 4. Even m, origin bound and odd doubled coordinates. Contained corner. Sufficient exponent range.",
+    "dependencies": [
+      "CRT-002"
+    ],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl with examples/certificate_compare.py."
+  },
+  {
+    "id": "CRT-006",
+    "title": "Round once under the strict rule",
+    "informal_source": "docs/CERTIFICATES.md",
+    "status": "proved",
+    "declaration": "Doors.Arithmetic.once_strict",
+    "source": "Doors/Arithmetic/Contact.lean",
+    "scope": "Rounding the exact squared distance upward once per precision gives the original strict diagnostic.",
+    "assumptions": "Even m, origin bound and odd doubled coordinates. Contained corner. Sufficient exponent range.",
+    "dependencies": [
+      "ARI-002"
+    ],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl with examples/certificate_compare.py."
+  },
+  {
+    "id": "CRT-007",
+    "title": "Round once under the closed rule",
+    "informal_source": "docs/CERTIFICATES.md",
+    "status": "proved",
+    "declaration": "Doors.Arithmetic.once_closed",
+    "source": "Doors/Arithmetic/Contact.lean",
+    "scope": "First-pass success with a single upward rounding and the inclusive m+1 cut.",
+    "assumptions": "Contained corner. Sufficient exponent range.",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl with examples/certificate_compare.py."
+  },
+  {
+    "id": "CRT-008",
+    "title": "All public policies succeed",
+    "informal_source": "docs/CERTIFICATES.md",
+    "status": "proved",
+    "declaration": "Doors.Certificate.guaranteed",
+    "source": "Doors/Observation/Certificate.lean",
+    "scope": "Every arrival has a bit. A retry implies an eligible geometric flag.",
+    "assumptions": "First room at the origin. In-range index.",
+    "dependencies": [
+      "ARI-005",
+      "CRT-002"
+    ],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl with examples/certificate_compare.py."
+  },
+  {
+    "id": "CRT-009",
+    "title": "Strict replay agrees with the live verifier",
+    "informal_source": "docs/CERTIFICATES.md",
+    "status": "proved",
+    "declaration": "Doors.Certificate.strict_history",
+    "source": "Doors/Observation/Certificate.lean",
+    "scope": "The complete strict transcript matches the original retry calculation.",
+    "assumptions": "First room at the origin.",
+    "dependencies": [
+      "CRT-008",
+      "ARI-005"
+    ],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl with examples/certificate_compare.py."
+  },
+  {
+    "id": "CRT-010",
+    "title": "Reading the write",
+    "informal_source": "docs/CERTIFICATES.md",
+    "status": "proved",
+    "declaration": "Doors.Certificate.sample",
+    "source": "Doors/Observation/Projection.lean",
+    "scope": "The sample at visit 42+28j equals the bit AND the policy visibility, including with padding.",
+    "assumptions": "In-range message index. Public policy.",
+    "dependencies": [
+      "CRT-004",
+      "CRT-005",
+      "REC-024",
+      "REC-025"
+    ],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl with examples/certificate_compare.py."
+  },
+  {
+    "id": "CRT-011",
+    "title": "Everything outside the writes",
+    "informal_source": "docs/CERTIFICATES.md",
+    "status": "proved",
+    "declaration": "Doors.Certificate.elsewhere",
+    "source": "Doors/Observation/Projection.lean",
+    "scope": "All other visits are independent of the message under any policy.",
+    "assumptions": "Equal message lengths and common padding.",
+    "dependencies": [
+      "CRT-008",
+      "REC-015",
+      "REC-021",
+      "REC-025"
+    ],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl with examples/certificate_compare.py."
+  },
+  {
+    "id": "CRT-012",
+    "title": "Exactly the retained coordinates",
+    "informal_source": "docs/CERTIFICATES.md",
+    "status": "proved",
+    "declaration": "Doors.Results.certificate_projection",
+    "source": "Doors/Results/Certificates.lean",
+    "scope": "Equality of whole certificate histories iff messages agree on every visible coordinate.",
+    "assumptions": "Equal message lengths and a rule depending only on m.",
+    "dependencies": [
+      "CRT-010",
+      "CRT-011"
+    ],
+    "implementation_correspondence": "Julia replays all masks and all inputs of length three in julia/test/recovery.jl."
+  },
+  {
+    "id": "CRT-013",
+    "title": "Any subset from the radius alone",
+    "informal_source": "docs/CERTIFICATES.md",
+    "status": "proved",
+    "declaration": "Doors.Results.certificate_select",
+    "source": "Doors/Results/Certificates.lean",
+    "scope": "One policy realizes the chosen projection at every length.",
+    "assumptions": "Equal message lengths. Fixed Boolean selector on natural indices.",
+    "dependencies": [
+      "CRT-012"
+    ],
+    "implementation_correspondence": "Julia replays all masks and all inputs of length three in julia/test/recovery.jl."
+  },
+  {
+    "id": "CRT-014",
+    "title": "How much the certificate reveals",
+    "informal_source": "docs/CERTIFICATES.md",
+    "status": "proved",
+    "declaration": "Doors.Results.certificate_counts",
+    "source": "Doors/Results/Certificates.lean",
+    "scope": "With k retained positions there are exactly 2^k histories and 2^(n-k) messages per history.",
+    "assumptions": "Fixed length n and public policy.",
+    "dependencies": [
+      "CRT-012"
+    ],
+    "implementation_correspondence": "Julia replays all masks and all inputs of length three in julia/test/recovery.jl."
+  },
+  {
+    "id": "CRT-015",
+    "title": "The wide rule loses the entire message",
+    "informal_source": "docs/CERTIFICATES.md",
+    "status": "proved",
+    "declaration": "Doors.Results.certificate_wide",
+    "source": "Doors/Results/Certificates.lean",
+    "scope": "All forward histories agree for the wide certificate.",
+    "assumptions": "Equal message lengths.",
+    "dependencies": [
+      "CRT-012"
+    ],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl with examples/certificate_compare.py."
+  },
+  {
+    "id": "CRT-016",
+    "title": "Only three offsets can hide a bit",
+    "informal_source": "docs/CERTIFICATES.md",
+    "status": "proved",
+    "declaration": "Doors.Certificate.obstruction",
+    "source": "Doors/Construction/Exceptions.lean",
+    "scope": "An invisible index forces (2u+1)²+d = 2^(p+1) with d in {15,31,47}.",
+    "assumptions": "Prescribed closed rule and write geometry.",
+    "dependencies": [
+      "CRT-010"
+    ],
+    "implementation_correspondence": "Finite equation check in tests/test_certificate_compare.py."
+  },
+  {
+    "id": "CRT-017",
+    "title": "Any further exception needs a large exponent",
+    "informal_source": "docs/CERTIFICATES.md",
+    "status": "proved",
+    "declaration": "Doors.Certificate.large_exponent",
+    "source": "Doors/Construction/Exceptions.lean",
+    "scope": "An invisible positive index forces p+1 ≥ 30.",
+    "assumptions": "Closed rule. Positive zero-based index.",
+    "dependencies": [
+      "CRT-016"
+    ],
+    "implementation_correspondence": "Lean checks the finite range in the kernel. Python checks it independently."
+  },
+  {
+    "id": "CRT-018",
+    "title": "Beukers exponent bound",
+    "informal_source": "docs/CERTIFICATES.md",
+    "status": "external",
+    "declaration": null,
+    "source": null,
+    "scope": "A solution x²+d = 2^n with 0 < d < 64 has n < 30.",
+    "assumptions": "Positive integers x, d, n. Consequence of Beukers (1981), Corollary 2.",
+    "dependencies": [],
+    "implementation_correspondence": "External mathematics. The exponent bound is independent of the finite search."
+  },
+  {
+    "id": "CRT-019",
+    "title": "Closed replay erases exactly position zero, conditional on the exponent bound",
+    "informal_source": "docs/CERTIFICATES.md",
+    "status": "proved",
+    "declaration": "Doors.Results.certificate_closed",
+    "source": "Doors/Results/Certificates.lean",
+    "scope": "Complete closed histories agree iff all positive-index bits agree.",
+    "assumptions": "Equal message lengths. Explicit BeukersBound hypothesis.",
+    "dependencies": [
+      "CRT-012",
+      "CRT-017",
+      "CRT-018"
+    ],
+    "implementation_correspondence": "Python checks 4096 write indices, separately from the exponent bound."
+  },
+  {
     "id": "GEO-001",
     "title": "Uniqueness of the minimum disk",
     "informal_source": "docs/REVERSAL.md",
