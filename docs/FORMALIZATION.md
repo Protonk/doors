@@ -19,6 +19,55 @@ A second route starts with [Which certificate did you ask for?](CERTIFICATES.md)
 exactly which messages a fixed certificate policy can distinguish, then
 construct every coordinate projection and count the compatible messages.
 
+## Reading the evidence results
+
+These statements distinguish two questions about an observation. Can the
+reader recover which walk was taken? Can the reader check a *submitted*
+disk history whose correctness is in doubt?
+
+* [OBS-001 through OBS-004](../lean/Doors/Observation/Labels.lean)
+  compare two records. `full` associates the proposed disk with the
+  four squared distances of the current room in SW, NW, SE, NE order
+  and its strict diagnostic. `forget` takes the multiset within each
+  arrival. `audit_iff` gives a mathematical test on the first record.
+  `no_audit` rules out every such predicate on the second, even on five
+  legal rooms, even when each proposed disk contains the whole prefix.
+  [The fork](../lean/Doors/Observation/Fork.lean) checks the two
+  words and their actual reports with ordinary kernel reduction.
+  [OBS-005 and OBS-006](../lean/Doors/Results/Readings.lean) remove
+  even the flags. On accurate reports the remaining distances still
+  recover the message.
+* [GEO-019–021](../lean/Doors/Geometry/Basis.lean) define the lower
+  bound directly against every real candidate center. A site is a visit
+  index and a doubled corner. A basis is an inclusion-minimal finite
+  forcing set of supplied sites. A set of such sets carries no ordering
+  or witness-selection information. There is always at least one basis
+  on a nonempty prefix. [REC-035 and REC-036](../lean/Doors/Results/Evidence.lean)
+  give common bases and a uniform covering and lower-bound certificate for
+  every nonempty prefix in both directions. The coordinates stay fixed.
+  In each direction index zero denotes its own first room.
+* [REC-032](../lean/Doors/Construction/Active.lean) excludes the optional
+  contact from every basis at the write. [GEO-018](../lean/Doors/Geometry/Slack.lean)
+  strengthens the interpolation estimate at interior columns. It makes
+  [REC-033 and REC-034](../lean/Doors/Construction/Hidden.lean) strict.
+* [SUB-001–006](../lean/Doors/Observation/Submission.lean) concern the
+  identity of a sufficient pass submitted on each write. An admissible
+  sender can promote a coarse success to a fine submission. With at most
+  t promotions per input the optimal guaranteed number of compatible
+  messages is 2^t for 0 ≤ t ≤ n. A constant admissible submission is all
+  fine. Its total excess on the n-cube is n·2^(n−1).
+* [LAT-001](../lean/Doors/Walk/Lattice.lean) counts the two directions
+  of the first vertical edge of a rooted alternating self-avoiding walk.
+  [A322419](https://oeis.org/A322419) uses the edge count including both
+  gates. [A001787](https://oeis.org/A001787) counts the same quantity
+  as SUB-004. The OEIS identifications are bibliographic. Neither table
+  is an input to Lean.
+
+[Python](../tests/test_evidence.py) checks the observations, supplier
+sets and both sequence conventions on finite samples.
+[Julia](../julia/test/recovery.jl) tests the same proposed disk series
+on the five-room pair.
+
 ## Follow a claim
 
 From the repository root, with [Elan](https://github.com/leanprover/elan)

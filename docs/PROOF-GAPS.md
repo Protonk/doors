@@ -27,7 +27,34 @@ least one row in from each extreme, so the vertical saving suffices.
 The exact travel identities survive. See
 [HallwayDisk](../lean/Doors/Construction/HallwayDisk.lean) and CAN-004.
 
+**GEO-018 · Equality in the slack budget.** The non-strict argument at
+the first write allowed 14 units of vertical cost for 14 units saved.
+That proved coverage. To exclude membership in *every* minimal support,
+we need strict interior after the join. At a strictly intermediate column,
+the same horizontal endpoint of a unit square cannot simultaneously
+maximize distance at both ends and have equal costs there. The new
+[interpolation lemma](../lean/Doors/Geometry/Slack.lean) proves strict
+slack even if the cost uses the entire budget. It uses the positive
+width of the squares.
+
 ## Hypotheses worth challenging
+
+**OBS-003 · Which record is being checked?** All genuine minimum disks
+already cover the rooms. To locate the loss of evidence for minimality
+we must allow a proposed disk to be wrong. The five-room record gives
+the reader actual distances to the proposed center, with multiplicity.
+It hides the correspondence of distances to corners. The example
+changes only the last proposed disk relative to the second true history.
+The separate rational certificate checker also checks a supporting
+witness against the actual rooms and rejects the inaccurate submission.
+The reconstruction in OBS-001 is a mathematical inverse.
+
+**REC-035 · What the observer can see.** A minimal forcing set supplies
+a lower bound. Coverage still has to be established. REC-036 checks
+coverage for every member of the public family, without authenticating
+that a particular walk belongs to it. Revealing a chosen basis could
+communicate through the selection procedure. The theorem concerns the
+whole unordered family of all bases.
 
 **CRT-006, CRT-007 · Which calculation removed the signal?** A control
 with one rounding at p+1 changes two conditions at once. At p, rounding

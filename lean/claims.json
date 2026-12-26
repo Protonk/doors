@@ -1087,6 +1087,64 @@
     "implementation_correspondence": "Compare julia/src/Disk.jl"
   },
   {
+    "id": "GEO-018",
+    "title": "Strict slack between columns",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Covers.interpolate_strict",
+    "source": "Doors/Geometry/Slack.lean",
+    "scope": "At any interior column, paying up to the interpolation budget keeps the whole square strictly inside.",
+    "assumptions": "A covering disk and two rooms at equal height. Strict column order and the stated vertical cost bound.",
+    "dependencies": [
+      "GEO-002",
+      "GEO-011"
+    ],
+    "implementation_correspondence": "Compare enumerated corner supports in doors_core/reversal.py."
+  },
+  {
+    "id": "GEO-019",
+    "title": "An indexed lower bound certifies a covered disk",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Basis.minimum_of_forces",
+    "source": "Doors/Geometry/Basis.lean",
+    "scope": "Every competing center has a supplied corner at least as far as the candidate radius. Together with coverage this proves minimality.",
+    "assumptions": "Finite set of indexed corners satisfying forces.",
+    "dependencies": [
+      "GEO-007"
+    ],
+    "implementation_correspondence": "Compare enumerated corner supports in doors_core/reversal.py."
+  },
+  {
+    "id": "GEO-020",
+    "title": "Nonempty family of minimal supports",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Basis.inhabited",
+    "source": "Doors/Geometry/Basis.lean",
+    "scope": "There exists an inclusion-minimal finite set of indexed corners forcing the minimum radius.",
+    "assumptions": "Nonempty finite room list.",
+    "dependencies": [
+      "GEO-003",
+      "GEO-008"
+    ],
+    "implementation_correspondence": "Compare enumerated corner supports in doors_core/reversal.py."
+  },
+  {
+    "id": "GEO-021",
+    "title": "Every irredundant corner is tight",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Basis.tight",
+    "source": "Doors/Geometry/Basis.lean",
+    "scope": "Each member of an inclusion-minimal forcing set lies on the boundary of the minimum disk.",
+    "assumptions": "Indexed support of this list.",
+    "dependencies": [
+      "GEO-019"
+    ],
+    "implementation_correspondence": "Compare enumerated corner supports in doors_core/reversal.py."
+  },
+  {
     "id": "JUL-001",
     "title": "A threshold separated by 2⁻⁸⁰ changes a slab by 32 rooms",
     "informal_source": "docs/JULIA.md",
@@ -1111,6 +1169,102 @@
       "ARI-001"
     ],
     "implementation_correspondence": "julia/src/Arithmetic.jl, comparison and enclosure tests. Lean covers the corner procedure only."
+  },
+  {
+    "id": "LAT-001",
+    "title": "L-lattice path count",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Lattice.count",
+    "source": "Doors/Walk/Lattice.lean",
+    "scope": "The number of rooted alternating self-avoiding paths of n+1 edges with a vertical first edge is twice the number of valid n-letter words.",
+    "assumptions": "Positive n. The root is the entrance. Both initial signs are allowed.",
+    "dependencies": [
+      "REV-009"
+    ],
+    "implementation_correspondence": "Compare doors_core.walk.valid_runs and the L-lattice counts in tests/test_evidence.py."
+  },
+  {
+    "id": "OBS-001",
+    "title": "A labelled record recovers the rooms and permits review",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Review.audit_iff",
+    "source": "Doors/Observation/Labels.lean",
+    "scope": "Recover every center of a room from exact labelled squared distances. The mathematical test recognizes exactly the true histories.",
+    "assumptions": "One proposed rational disk per arrival. Exact SW, NW, SE, NE order.",
+    "dependencies": [],
+    "implementation_correspondence": "Five-room fork in tests/test_evidence.py and julia/test/recovery.jl."
+  },
+  {
+    "id": "OBS-002",
+    "title": "The five-room fork",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Observation.Fork.fork",
+    "source": "Doors/Observation/Fork.lean",
+    "scope": "Legality, positive certificates for the two actual histories, unequal final radii, equal strict readings on a common submission and permuted corner distances.",
+    "assumptions": "Concrete words LLRLR and LLRRL in the entrance frame.",
+    "dependencies": [
+      "GEO-014"
+    ],
+    "implementation_correspondence": "Five-room fork in tests/test_evidence.py and julia/test/recovery.jl."
+  },
+  {
+    "id": "OBS-003",
+    "title": "No universal review after removing corner labels",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Review.no_audit",
+    "source": "Doors/Observation/Labels.lean",
+    "scope": "No predicate of the submitted disks, distance multisets and strict outcomes recognizes all true histories, even under a promise of coverage.",
+    "assumptions": "Valid five-turn words. All submitted disks cover their respective prefixes.",
+    "dependencies": [
+      "OBS-002",
+      "GEO-014"
+    ],
+    "implementation_correspondence": "Five-room fork in tests/test_evidence.py and julia/test/recovery.jl."
+  },
+  {
+    "id": "OBS-004",
+    "title": "The loss map erases only corner order",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Review.forget_eq",
+    "source": "Doors/Observation/Labels.lean",
+    "scope": "Forgetting labels on the ordered record gives the exact observation in OBS-003.",
+    "assumptions": "Arbitrary lists, zipped to the shorter length.",
+    "dependencies": [],
+    "implementation_correspondence": "Five-room fork in tests/test_evidence.py and julia/test/recovery.jl."
+  },
+  {
+    "id": "OBS-005",
+    "title": "Unlabelled distances recover the message",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Results.recovery_unlabelled",
+    "source": "Doors/Results/Readings.lean",
+    "scope": "On the encoding family, the actual disk and multiset of exact squared distances per arrival decode all bits, without retry flags.",
+    "assumptions": "Nonempty Boolean message, true forward history.",
+    "dependencies": [
+      "REC-014",
+      "OBS-006"
+    ],
+    "implementation_correspondence": "Compare enumerated corner supports in doors_core/reversal.py."
+  },
+  {
+    "id": "OBS-006",
+    "title": "Project an accurate record to the geometric reading",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Review.strip_flags",
+    "source": "Doors/Results/Readings.lean",
+    "scope": "Removing the flags from the unordered record gives the reading used for geometric recovery.",
+    "assumptions": "The supplied disks equal the entire true history.",
+    "dependencies": [
+      "OBS-004"
+    ],
+    "implementation_correspondence": "Five-room fork in tests/test_evidence.py and julia/test/recovery.jl."
   },
   {
     "id": "REC-000",
@@ -1557,6 +1711,82 @@
     "implementation_correspondence": "Compare julia/src/Recovery.jl"
   },
   {
+    "id": "REC-032",
+    "title": "Only the fixed diameter can support a write",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Flag.diameter_only",
+    "source": "Doors/Construction/Active.lean",
+    "scope": "Every member of every minimal support is one of the fixed opposite corners.",
+    "assumptions": "Writing box, h ≥ 14 and the focus disk.",
+    "dependencies": [
+      "GEO-021",
+      "REC-024"
+    ],
+    "implementation_correspondence": "Compare enumerated corner supports in doors_core/reversal.py."
+  },
+  {
+    "id": "REC-033",
+    "title": "Strict interior after the join",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Flag.after_join_strict",
+    "source": "Doors/Construction/Hidden.lean",
+    "scope": "Both alternative squares miss the rim strictly after rejoining.",
+    "assumptions": "The stated band and endpoint hypotheses.",
+    "dependencies": [
+      "GEO-018"
+    ],
+    "implementation_correspondence": "Compare enumerated corner supports in doors_core/reversal.py."
+  },
+  {
+    "id": "REC-034",
+    "title": "Strict interior on the return",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Flag.reverse_hidden_strict",
+    "source": "Doors/Construction/Hidden.lean",
+    "scope": "Every variable square is strictly interior when reached from the other end.",
+    "assumptions": "Eligible padding, stated band, bit index and return endpoints.",
+    "dependencies": [
+      "GEO-018"
+    ],
+    "implementation_correspondence": "Compare enumerated corner supports in doors_core/reversal.py."
+  },
+  {
+    "id": "REC-035",
+    "title": "All indexed minimal supports agree",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Results.common_evidence",
+    "source": "Doors/Results/Evidence.lean",
+    "scope": "For each visit and direction, the same minimum disk and nonempty family of all irredundant indexed supports serve every message.",
+    "assumptions": "Positive n, prefix length from 1 to 44n+30. The observer numbers rooms from zero at its own end.",
+    "dependencies": [
+      "GEO-020",
+      "REC-032",
+      "REC-033",
+      "REC-034",
+      "REC-021"
+    ],
+    "implementation_correspondence": "Compare enumerated corner supports in doors_core/reversal.py."
+  },
+  {
+    "id": "REC-036",
+    "title": "Common proof by coverage and support",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Results.uniform_certificate",
+    "source": "Doors/Results/Evidence.lean",
+    "scope": "At every visit in either direction one disk covers every variant and a single minimal forcing set is supplied by every variant.",
+    "assumptions": "Positive n and visit within 44n+30. The encoded family is public.",
+    "dependencies": [
+      "GEO-019",
+      "REC-035"
+    ],
+    "implementation_correspondence": "Compare enumerated corner supports in doors_core/reversal.py."
+  },
+  {
     "id": "REV-001",
     "title": "Reversal involution",
     "informal_source": "docs/REVERSAL.md",
@@ -1835,5 +2065,91 @@
       "CAN-002"
     ],
     "implementation_correspondence": "Compare julia/src/Cantor.jl"
+  },
+  {
+    "id": "SUB-001",
+    "title": "Sufficient pass indices at the writes",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Submission.allowed_iff",
+    "source": "Doors/Observation/Submission.lean",
+    "scope": "A submission can use coarse precisely at writes with bit zero. Fine is always allowed.",
+    "assumptions": "Write visits only. The protocol permits a finer submission when coarse succeeds.",
+    "dependencies": [
+      "REC-010",
+      "REC-013"
+    ],
+    "implementation_correspondence": "Finite Boolean accounting. The Julia frozen replay computes both passes."
+  },
+  {
+    "id": "SUB-002",
+    "title": "Constant pass submission",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Submission.constant_iff",
+    "source": "Doors/Observation/Submission.lean",
+    "scope": "The only pass string valid for every message is all fine.",
+    "assumptions": "Fixed message length.",
+    "dependencies": [
+      "SUB-001"
+    ],
+    "implementation_correspondence": "Finite Boolean accounting. The Julia frozen replay computes both passes."
+  },
+  {
+    "id": "SUB-003",
+    "title": "Worst cost of a constant submission",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Submission.worst",
+    "source": "Doors/Observation/Submission.lean",
+    "scope": "At most n additional fine submissions, with equality on the zero message.",
+    "assumptions": "One admissible output used on every input.",
+    "dependencies": [
+      "SUB-002"
+    ],
+    "implementation_correspondence": "Finite Boolean accounting. The Julia frozen replay computes both passes."
+  },
+  {
+    "id": "SUB-004",
+    "title": "Total extra cost and cube edges",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Submission.total",
+    "source": "Doors/Observation/Submission.lean",
+    "scope": "Across the whole n-cube all fine costs n times 2^(n−1) extra submissions.",
+    "assumptions": "Unit cost per fine submission where coarse would have sufficed.",
+    "dependencies": [
+      "SUB-002"
+    ],
+    "implementation_correspondence": "Finite Boolean accounting. The Julia frozen replay computes both passes."
+  },
+  {
+    "id": "SUB-005",
+    "title": "Limit on guaranteed ambiguity",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Submission.upper",
+    "source": "Doors/Observation/Submission.lean",
+    "scope": "Some submission is compatible with at most 2^t messages.",
+    "assumptions": "Admissible deterministic policy, worst-case excess at most t.",
+    "dependencies": [
+      "SUB-001"
+    ],
+    "implementation_correspondence": "Finite Boolean accounting. The Julia frozen replay computes both passes."
+  },
+  {
+    "id": "SUB-006",
+    "title": "Attaining guaranteed ambiguity",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Submission.attain",
+    "source": "Doors/Observation/Submission.lean",
+    "scope": "A deterministic policy within budget t leaves exactly 2^t messages compatible with every realized submission.",
+    "assumptions": "0 ≤ t ≤ n, n-bit messages.",
+    "dependencies": [
+      "SUB-001",
+      "SUB-005"
+    ],
+    "implementation_correspondence": "Finite Boolean accounting. The Julia frozen replay computes both passes."
   }
 ]

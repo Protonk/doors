@@ -148,3 +148,17 @@ end
     bad = certificate_trace([(3,0)],[Disk((0,0),1//2)])
     @test_throws Indeterminate certificate_flags(_ -> :wide,bad)
 end
+
+@testset "reviewing the five-room fork" begin
+    a,b = place("LLRLR"),place("LLRRL")
+    ds = history(a)
+    @test ds[1:4] == history(b)[1:4]
+    @test ds[5] == Disk((-1,-1),9//2)
+    @test history(b)[5] == Disk((-1,-1//2),13//4)
+    @test retry_flags(a,ds) == retry_flags(b,ds) == [false,false,false,false,true]
+    @test certificate_trace(a,ds) == certificate_trace(b,ds)
+    @test certificate_trace(a,ds)[5].upper == (5,9//2)
+    ordered(rs) = [length(c.attempts) for c in corner_checks(last(rs),last(ds))]
+    @test ordered(a) == [2,1,1,1]
+    @test ordered(b) == [1,2,1,1]
+end
