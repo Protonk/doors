@@ -26,6 +26,59 @@ shows squared radius on a common scale from zero to the final value.
 Its dots mark revisions. The bottom row lights up whenever the center
 is exactly right, even if the radius is still wrong.
 
+## The Doors Dozen
+
+Open [the player](figures/dozen.html) locally. Read the left pane from the
+entrance and the right pane from the exit. The white dots meet at room
+31. The gold trails join successive centers of the smallest enclosing
+disks. Diamonds mark compulsory turns. Ticks above the scrubber mark
+forward revisions and ticks below it mark reverse revisions.
+
+Every walk enters from (0, −1), visits (0, 0) first and (0, 2) last, and
+leaves through (−1, 2). Each covers 61 squares. The final disk has center
+(0, 0) and squared radius 125/2. In both directions there are exactly 12
+compulsions and 24 disk revisions. None of the twelve occupied shapes
+can be made into another by translating, rotating or reflecting the grid.
+
+**What the counts miss.** In *Kite*, the reverse disk settles at visit
+37. The forward disk takes another 16 arrivals to catch up. In *Eclipse*
+both settle at visit 45. Even there, the two schedules differ. Across the
+twelve walks, all 24 sets of revision times are distinct.
+
+Try **Centers only** on the first walk. The forward center is exactly
+right on arrival 1, leaves on arrival 2 and returns at 53. The same
+pattern holds throughout the dozen, with different return times. The
+label “Set” is retrospective. It marks the last revision and makes no
+claim about what a walker could know then.
+
+**Selection.** I searched alternating grid paths with those fixed
+endpoints, keeping the corners inside the target disk and looking for
+opposite corners on the rim. I grouped candidates by compulsion and
+revision counts in both directions, then picked varied silhouettes,
+center trails and settling times. These are twelve witnesses. The
+selection makes no claim about frequency or optimality.
+
+**Playback.** Each walk lasts 12 seconds. Press Space to pause, use the
+arrow keys to step by room, or press M to stop at the meeting. While
+paused, choose another silhouette to keep the arrival number fixed.
+Shift with an arrow changes walks. The repeat button loops one walk.
+The information button shows the current door word. Only the white
+walker interpolates between rooms. Disk reports change on arrival.
+Rendering rounds the coordinates and the displayed squared radii.
+
+**Rebuild and check.** The [Julia generator](../julia/dozen.jl) holds the
+twelve words. It writes the data inside the standalone player, encoding
+each report as four integers (a, b, c, d) for center (a/d, b/d) and
+squared radius c/d. The [Python check](../tests/test_dozen.py) recomputes
+all 1,464 reports and both kinds of event from the words alone. After
+[setting up Julia](JULIA.md), run these commands from the repository root.
+
+```sh
+julia +1.13.5 --project=julia --startup-file=no julia/dozen.jl
+julia +1.13.5 --project=julia --startup-file=no julia/dozen.jl --check
+python3 -m unittest tests.test_dozen
+```
+
 ## Reproduce the experiments
 
 Use Python 3.8 or later from the repository root. No packages are needed.

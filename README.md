@@ -41,6 +41,18 @@ Use `python3 solid.py --rooms 50000` to check a particular length.
 
 ## Walk it backwards
 
+**[The Doors Dozen](docs/figures/dozen.html)** plays twelve walks in a
+loop. Each has the same two gates and the same final disk. In either
+direction the walker visits 61 rooms, makes 12 compulsory turns and
+sees 24 disk revisions. All 24 revision schedules differ.
+
+![Twelve walks side by side with their reversals. The gold trails follow the disk centers.](docs/figures/dozen.gif)
+
+Open the HTML file locally in a browser. It works offline. Press **M** to
+meet at room 31, then switch silhouettes to compare the same arrival.
+The [notes on the dozen](docs/REVERSAL.md#the-doors-dozen) explain the
+selection and the gold trails.
+
 Run `python3 reversal.py --doors LLRLLRLLRLR --history` to see the same
 eleven rooms from both ends. The walker faces four compulsory turns
 going out and two coming back. The enclosing radius follows exactly
@@ -128,7 +140,8 @@ julia +1.13.5 --project=julia --startup-file=no --threads=1 julia/doors.jl thres
   [fit.py](doors_core/fit.py) for fitting, or [weave.py](doors_core/weave.py)
   and [solid.py](doors_core/solid.py) for constructing walks.
 - [julia/](julia/) contains the Julia project, manifest, command-line
-  experiments and tests. The [numerical notes](docs/JULIA.md) explain
+  experiments and tests. [dozen.jl](julia/dozen.jl) precomputes the animation.
+  The [numerical notes](docs/JULIA.md) explain
   the distinction between estimates and certified comparisons.
 - [docs/](docs/) explains the [fitting experiments](docs/APPROXIMATION.md)
   and the bounds on [RMS error](docs/LIMIT.md) and [worst error](docs/UNIFORM.md).

@@ -248,3 +248,9 @@ end
         end
     end
 end
+
+include(joinpath(@__DIR__, "..", "dozen.jl"))
+@testset "standalone reversal player" begin
+    page = read(PLAYER,String)
+    @test render_dozen(page)==page
+end
