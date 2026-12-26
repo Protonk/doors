@@ -44,6 +44,26 @@ relative radius. Closing the gaps preserves their order and slab colors.
 Lift a finger after drawing to see one slice settle into that stack.
 With reduced motion the slice appears in place and fades.
 
+Gold can ask for a thickness the walk cannot produce. A short block's
+rooms are a subset of its tall version's rooms, including the two rooms
+that used to form its cap. The passages between blocks stay fixed. Hence
+at every angle the all-short and all-tall walks bound turquoise from below
+and above. These bounds do not imply that every intermediate value is
+attainable.
+
+The angular means at the two extremes are the occupied areas divided by
+the disk area, or 1,992 and 5,672 divided by `π × 11833/4`. That gives
+about 0.214 and 0.610. The [opening check](../tests/instruments.js)
+also compares each target to its own local limits. Of 2,048 angular
+midpoints, gold is below the floor at 294 and above the ceiling at 630.
+At column 558 the opening target is about 0.976 and the walk already
+reaches its local ceiling of 0.513. These are numerical observations
+for this opening.
+
+The silent installation links to [Three breaths, one echo](https://protonk.github.io/doors/figures/breath.html)
+under **?**. Its [listening notes](BREATH.md) describe how to hear
+the same slice before and after closing the gaps.
+
 Regenerate the standalone page with
 `julia +1.13.5 --project=julia --startup-file=no --threads=1 julia/lab/build.jl unrolled`.
 GitHub Pages serves the static `docs` directory on `main`.

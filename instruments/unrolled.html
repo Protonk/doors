@@ -16,8 +16,12 @@ button{display:grid;place-items:center;width:44px;height:44px;border:0;padding:0
 button svg{box-sizing:border-box;width:30px;height:30px;padding:5px;background:#080e23db;border:1px solid #ffffff59;border-radius:50%;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
 button:focus-visible svg,button:active svg,button[aria-expanded=true] svg{color:#72fcec;border-color:currentColor}
 @media(hover:hover){button:hover svg{color:#72fcec;border-color:currentColor}}
-#about{position:absolute;bottom:50px;right:7px;width:min(248px,66vw);padding:15px 18px;background:#080e23f7;border:1px solid #ffffff40;border-radius:14px;box-shadow:0 6px 24px #05091b55}
-#about a{display:inline-block;margin-top:8px;color:#74fff0;text-decoration:none}
+#about{position:absolute;bottom:50px;right:7px;width:min(296px,78vw);padding:17px 19px;background:#080e23f7;border:1px solid #ffffff40;border-radius:14px;box-shadow:0 6px 24px #05091b55;max-height:calc(100dvh - 110px);overflow:auto}
+#about strong{font:22px/1.15 Georgia,serif}
+#about p{margin:12px 0;color:#dce0ef}
+#about nav{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid #ffffff26;margin-bottom:6px}
+#about a{display:inline-block;padding:10px 0;color:#74fff0;text-decoration:none}
+#about>a{color:#c4cce1;font-size:14px;padding-bottom:2px}
 #about a:hover{text-decoration:underline}
 </style>
 </head>
@@ -30,7 +34,14 @@ button:focus-visible svg,button:active svg,button[aria-expanded=true] svg{color:
   <button id="info" aria-label="What's this?" title="What's this?" aria-controls="about" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8a3.5 3.5 0 1 1 5.2 3.1Q12 12 12 14M12 18h.01" stroke-width="2.4"/></svg>
   </button>
-  <div id="about" hidden>Doors uses walks through square rooms to ask how much of a computation can disappear from a correct answer.<br>
+  <div id="about" hidden>
+    <strong>How much of a computation can disappear from a correct answer?</strong>
+    <p>Draw the <span style="color:#ffda83">gold curve</span> to shape the bands. Flick to spin.</p>
+    <p><span style="color:#74fff0">Turquoise</span> measures their total thickness. It can only follow so far. Even the fullest walk leaves gaps, and the thinnest still needs rooms.</p>
+    <nav aria-label="Explore Doors">
+      <a href="figures/memory.html">Memory</a><a href="figures/breath.html">Listen to a slice</a>
+      <a href="figures/microscope.html">Microscope</a><a href="figures/dozen.html">Doors Dozen</a>
+    </nav>
     <a href="https://github.com/Protonk/doors" target="_blank" rel="noopener">Doors on GitHub ↗</a>
   </div>
 </aside>

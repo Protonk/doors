@@ -33,7 +33,7 @@
 #setup .spacer{display:none}#phase{width:80px}
 }
 </style>
-<nav><b class="brand">DOORS</b><span class="edition">01 / Memory</span><a href="microscope.html">Microscope ↗</a><span class="spacer"></span><button id="about">Notes</button><button id="copy">Copy link</button></nav>
+<nav><b class="brand">DOORS</b><span class="edition">01 / Memory</span><div class="more"><a href="microscope.html">Microscope</a><a href="../index.html">Unrolled</a><a href="dozen.html">Dozen</a><a href="breath.html">Breath</a></div><span class="spacer"></span><button id="about">Notes</button><button id="copy">Copy link</button></nav>
 <header><div><h1>The Persistence of Memory</h1><p>Both walks report the same disks. Drag the comb to change what the reader can recover.</p></div>
 <blockquote>I Forgot to Remember to Forget<cite>— Elvis Presley, 1955</cite></blockquote></header>
 <main>
@@ -60,7 +60,7 @@
 <div class="row small" id="keys"><span><i style="border:2px solid #b97910;border-radius:100%"></i>Corner retry</span><span><i style="background:#00786f"></i>Room retried</span><span><i style="background:#b6dcd4"></i>Flag held</span><span>▼ Read, then clear</span><span>○ 0 &nbsp; ● 1</span><span>◆ Support</span></div>
 <div id="summary" class="small"></div>
 </main>
-<footer><span>Drag the drawing to travel. Tap the timeline to place a manual read.</span><a href="../RECOVERY.md">Construction &amp; proof ↗</a></footer>
+<footer><span>Drag the drawing to travel. Tap the timeline to place a manual read.</span><a href="https://github.com/Protonk/doors/blob/main/docs/RECOVERY.md">Construction &amp; proof ↗</a></footer>
 <dialog id="notes"><button id="close">Close</button><h2>What the reader sees</h2>
 <p>Edit the binary word, up to 16 bits. B is its complement. Only A’s scheduled readings inform the count. Both drawings and the verifier traces are for you. The reader knows the family, length and schedule.</p>
 <h3>One lamp, four checks</h3><p>The verifier checks southwest, northwest, southeast and northeast in that order. The four rows of dots on the tape follow this order. A filled room tick means some corner retried. A pale bar carries that light into later rooms. At each tooth the reader sees the flag, then it clears. Open and filled dots on the lamp show the delivered zeros and ones at spaced readings. Dense room and corner schedules use a solid rail. Skipped checks contribute zero. There is a free final reading at the last room. Scrubbing replays the same calculation from the start.</p>
@@ -68,7 +68,7 @@
 <p>At period 14, try phase 2, then 1. Phase is the remainder of the visit number modulo the period. Drag the comb sideways or its gold handle to change the spacing. “Isolate one” reads just before a message visit. Add the tooth there with “Toggle here” to see the result.</p>
 <p>Each unknown position doubles the remaining possibilities. Marks share a prefix within each nested subdivision. Over 10 bits each mark groups suffixes with the same first ten bits. Information is N − log₂ M under a uniform prior.</p>
 <h3>Keys and sources</h3><p>Space plays or pauses. Arrows step, R reverses and Enter on the tape toggles a tooth. Shift and arrows move the phase. Zoom follows the arriving room. A click on the drawing moves the playhead. Copy link saves this setup.</p>
-<p>Julia computes exact prefix disks and witnesses and retries directed bounds from exact coordinates. The browser swaps the two detour rooms and the southeast retry specified by the proof. <a href="../INSTRUMENTS.md">Methods and checks</a></p></dialog>
+<p>Julia computes exact prefix disks and witnesses and retries directed bounds from exact coordinates. The browser swaps the two detour rooms and the southeast retry specified by the proof. <a href="https://github.com/Protonk/doors/blob/main/docs/INSTRUMENTS.md">Methods and checks</a></p></dialog>
 <script type="application/json" id="data">{{data}}</script>
 <script>
 {{shared}}

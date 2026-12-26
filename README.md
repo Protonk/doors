@@ -19,6 +19,10 @@ corner check needed a second try.
 
 ## Explore
 
+- [Three breaths, one echo](https://protonk.github.io/doors/figures/breath.html)
+  lets you hear what disappears when the gaps close.
+- [The Doors Dozen](https://protonk.github.io/doors/figures/dozen.html)
+  follows twelve walks from both ends.
 - [The Persistence of Memory](https://protonk.github.io/doors/figures/memory.html)
   lets you choose when to clear that bit.
 - [The Arithmetic Microscope](https://protonk.github.io/doors/figures/microscope.html)

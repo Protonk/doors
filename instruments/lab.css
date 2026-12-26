@@ -12,6 +12,9 @@ a{color:var(--teal);text-underline-offset:3px}
 nav,header,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 nav{min-height:56px;border-bottom:1px solid var(--line);font-size:14px}
 nav a,nav b{color:var(--ink);text-decoration:none}nav a:hover{text-decoration:underline}
+nav .more{display:flex;gap:14px}
+nav .more a{display:flex;align-items:center;min-height:36px}
+@media(max-width:640px){nav{padding-top:9px}nav .more{order:1;width:100%;justify-content:space-between;gap:5px;font-size:13px}}
 .brand{letter-spacing:.21em;display:flex;align-items:center;gap:10px;margin-right:10px}
 .brand:before{content:"";width:8px;height:8px;background:var(--teal);box-shadow:0 10px var(--ink),10px 10px var(--coral);margin:-10px 11px 0 0}
 .spacer{flex:1}

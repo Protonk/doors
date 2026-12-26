@@ -40,7 +40,7 @@ select{max-width:100%}
 #place{font-size:12px}#caption button{font-size:12px;padding:4px 8px}
 }
 </style>
-<nav><b class="brand">DOORS</b><span class="edition">02 / Arithmetic</span><a href="memory.html">Memory ↗</a><span class="spacer"></span><button id="about">Notes</button><button id="copy">Copy link</button></nav>
+<nav><b class="brand">DOORS</b><span class="edition">02 / Arithmetic</span><div class="more"><a href="memory.html">Memory</a><a href="../index.html">Unrolled</a><a href="dozen.html">Dozen</a><a href="breath.html">Breath</a></div><span class="spacer"></span><button id="about">Notes</button><button id="copy">Copy link</button></nav>
 <header><div><h1>The Arithmetic Microscope</h1><p>Drag across the field. Each cell compares a walk with its reference at the same height.</p></div>
 <blockquote>I Forgot to Remember to Forget<cite>— Elvis Presley, 1955</cite></blockquote></header>
 <main>
@@ -78,7 +78,7 @@ select{max-width:100%}
 <details id="audit"><summary>Inside the comparison</summary><div id="facts"></div><p id="decision"></p><p id="first"></p>
 <button id="twins">Compare two walks reporting 0.3294</button></details>
 </main>
-<footer><span>Arrows move one cell. Tap the disk to magnify a block.</span><a href="../INSTRUMENTS.md">Experiments &amp; proofs ↗</a></footer>
+<footer><span>Arrows move one cell. Tap the disk to magnify a block.</span><a href="https://github.com/Protonk/doors/blob/main/docs/INSTRUMENTS.md">Experiments &amp; proofs ↗</a></footer>
 <dialog id="notes"><button id="close">Close</button><h2>Two resolutions</h2>
 <p>Each column is an odd slab height b. Rooms are unit squares along a left–right walk. Each block can stay short or grow by 4(b − 3) rooms. The rule grows a block if the target at its angle reaches its squared relative depth. Prescribed count takes the top half of blocks by margin, rounding the quota down and breaking ties in construction order. Labels abbreviate the exact counts.</p>
 <h3>Read the field</h3><p>Rows are sampled significant bit counts, increasing upwards. “All bits” shows the full sample with unequal numerical steps. Color gets stronger with the number of rooms changed. Gold means exhausted budget. A cross on gold means no certified reference. The reference setting shows Julia’s exact rational decisions or certified Mitchell decisions at every row.</p>
@@ -86,7 +86,7 @@ select{max-width:100%}
 <h3>Compare</h3><p>Pin the selected walk, then move to another cell or change the experiment. Both disks share the same origin and room size. Added and missing rooms use the pin as baseline. The field and comparison notes always use the local reference. A ring calls attention to a changed room. Tap the disk to zoom and drag to pan. Dark passages connect successive rooms in close-up. Diamonds mark opposite rim contacts.</p>
 <p>The strip cuts at the right and runs counterclockwise. Each upper column runs from center to rim in squared radius. Below, the total occupied fraction follows those same rays. Curves and root mean square errors use 512 midpoint rays for display. Pinning retains the other walk’s own angular normalization. Both displayed errors use the live target and round to four decimal places.</p>
 <h3>Draw and travel</h3><p>A drawing has 32 periodic knots of height 0 to 256, joined linearly in distance around the unit diamond. This makes every block sample rational. The browser compares these exact samples or their directed roundings at 6–24 bits on the free slabs. A drawing stays fixed while you change precision.</p>
-<p>Trace path lets you draw on the field, then retrace the sampled cells with the slider. Bar heights show log-scaled room differences against the reference. A finite path makes no claim about a limit. Copy link preserves both selections and the path. <a href="../INSTRUMENTS.md">Data and methods</a></p></dialog>
+<p>Trace path lets you draw on the field, then retrace the sampled cells with the slider. Bar heights show log-scaled room differences against the reference. A finite path makes no claim about a limit. Copy link preserves both selections and the path. <a href="https://github.com/Protonk/doors/blob/main/docs/INSTRUMENTS.md">Data and methods</a></p></dialog>
 <script type="application/json" id="data">{{data}}</script>
 <script>
 {{shared}}

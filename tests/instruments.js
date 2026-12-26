@@ -60,6 +60,16 @@ loadModel('unrolled',function(data){
   assert(walkAt(raised,empty)===empty&&targetAt(quantized(raised),.25)===1/256,
     'target can move under the first block threshold');
   const profile=quantized(knots);
+  const full=walkAt(flat(1));
+  assert(empty.route.every(id=>original.grid[id])&&original.route.every(id=>full.grid[id]),
+    'opening rooms lie between the two extreme walks');
+  let below=0,above=0;
+  for(let j=0;j<2048;j++){
+    const t=(j+.5)/2048,g=targetAt(profile,t);
+    below+=g<rayBands(empty,t);
+    above+=g>rayBands(full,t);
+  }
+  assert(below===294&&above===630,'opening targets outside the thickness bounds');
   turns.forEach((t,i)=>assert(Math.abs(targetAt(profile,t)-profile[i]/256)<1e-12,'target knot'));
   for(const size of [390,768,1200]){
     const box=layout(size);
