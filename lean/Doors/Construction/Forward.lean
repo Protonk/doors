@@ -10,7 +10,7 @@ def focus (h : ℤ) : Disk :=
 private theorem inside_le {h : ℤ} (hh : 14 ≤ h) {p : Grid} (hp : inside h p) :
     far (focus h).x (focus h).y p ≤ (focus h).r2 := by
   have h14 : (14:ℝ) ≤ h := by exact_mod_cast hh
-  obtain ⟨hx,hx',hy,hy',hz⟩ := hp
+  obtain ⟨hx,hx',hy,hy',hz,_⟩ := hp
   simp only [far,focus]
   by_cases hs : p.2 = 7
   · obtain ⟨u,v⟩ := hz hs

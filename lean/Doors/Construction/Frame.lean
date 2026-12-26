@@ -15,7 +15,7 @@ def patch (h : ℤ) (b : Bool) : List Grid := [(h-2,height b),(h-1,height b)]
 
 def inside (h : ℤ) (p : Grid) : Prop :=
   -1 ≤ p.1 ∧ p.1 ≤ h-1 ∧ 0 ≤ p.2 ∧ p.2 ≤ 7 ∧
-  (p.2 = 7 → 0 ≤ p.1 ∧ p.1 ≤ h-2)
+  (p.2 = 7 → 0 ≤ p.1 ∧ p.1 ≤ h-2) ∧ (p.1 = -1 → p.2 ≤ 1)
 
 structure Frame (j n k : ℕ) (l r : List Grid) : Prop where
   index : j < n
@@ -107,6 +107,8 @@ theorem isolate (a c : List Bool) (k : ℕ) :
     rcases List.mem_append.mp hp with hx|hx
     · rcases List.mem_append.mp hx with he|he
       · have := flagApproach_mem_bounds he
+        have base : ∀ q ∈ flagApproach, q.1 = -1 → q.2 ≤ 1 := by decide
+        have := base p he
         change inside h p
         unfold inside
         omega

@@ -6,14 +6,11 @@ noncomputable section
 
 variable {l r : List Grid} {j n k : ℕ}
 
-/-- Either variant has the diameter disk from just before the first
-variable room until (and including) the rejoin at height one. -/
-theorem Frame.during (f : Frame j n k l r) (b : Bool) (i : ℕ)
+theorem Frame.envelope (f : Frame j n k l r) (b : Bool) (i : ℕ)
     (hi : l.length ≤ i) (hi' : i ≤ l.length+3) :
-    minimumDisk ((l ++ patch (column j) b ++ r).take i) = focus (column j) := by
+    ∀ p ∈ (l ++ patch (column j) b ++ r).take i, inside (column j) p := by
   have h : 14 ≤ column j := by unfold column; omega
   rw [List.append_assoc,List.take_append,List.take_of_length_le hi]
-  apply focus_eq h (List.mem_append_left _ f.left) (List.mem_append_left _ f.top)
   intro p hp
   rcases List.mem_append.mp hp with hl|hr
   · exact f.box p hl
@@ -28,6 +25,17 @@ theorem Frame.during (f : Frame j n k l r) (b : Bool) (i : ℕ)
     exact List.mem_of_mem_take mem
   simp only [patch,List.cons_append,List.nil_append,List.mem_cons,List.not_mem_nil,or_false] at hm
   rcases hm with rfl|rfl|rfl <;> simp only [inside] <;> omega
+
+/-- Either variant has the diameter disk from just before the first
+variable room until (and including) the rejoin at height one. -/
+theorem Frame.during (f : Frame j n k l r) (b : Bool) (i : ℕ)
+    (hi : l.length ≤ i) (hi' : i ≤ l.length+3) :
+    minimumDisk ((l ++ patch (column j) b ++ r).take i) = focus (column j) := by
+  have h : 14 ≤ column j := by unfold column; omega
+  rw [List.append_assoc,List.take_append,List.take_of_length_le hi]
+  apply focus_eq h (List.mem_append_left _ f.left) (List.mem_append_left _ f.top)
+  have box := f.envelope b i hi hi'
+  rwa [List.append_assoc,List.take_append,List.take_of_length_le hi] at box
 
 theorem Frame.later (f : Frame j n k l r) (b : Bool) (i : ℕ)
     (hi : l.length+4 ≤ i) :

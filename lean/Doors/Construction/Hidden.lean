@@ -46,16 +46,16 @@ theorem insert_hidden {d : Disk} {l m r : List Grid} (hd : IsMinimumDisk d (l ++
     · exact he p (List.mem_append_left _ (List.mem_append_left _ h))
     · exact he p (List.mem_append_right _ h)
 
-theorem after_join {h : ℤ} (hh : 14 ≤ h) (band : Band k s)
+theorem after_join_strict {h : ℤ} (hh : 14 ≤ h) (band : Band k s)
     (left : (-1,1) ∈ s) (right : (h,1) ∈ s) (b : Bool) :
-    Covers (minimumDisk s) (patch h b) := by
+    ∀ p ∈ patch h b, far (minimumDisk s).x (minimumDisk s).y p < (minimumDisk s).r2 := by
   have ne := List.ne_nil_of_mem left
   have hv := band.y ne
   have low' : (-4:ℝ) ≤ low k := by unfold low; split <;> norm_num
   have hv' := forward_cost _ (low'.trans hv.1) hv.2 b
   have bound (x : ℤ) (hx : x = h-2 ∨ x = h-1) :
-      far (minimumDisk s).x (minimumDisk s).y (x,height b) ≤ (minimumDisk s).r2 := by
-    apply (minimumDisk_spec s ne).1.interpolate left right (by omega) (by omega) (by omega)
+      far (minimumDisk s).x (minimumDisk s).y (x,height b) < (minimumDisk s).r2 := by
+    apply (minimumDisk_spec s ne).1.interpolate_strict left right (by omega) (by omega) (by omega)
     push_cast
     apply hv'.trans
     have h14 : (14:ℝ) ≤ h := by exact_mod_cast hh
@@ -67,19 +67,19 @@ theorem after_join {h : ℤ} (hh : 14 ≤ h) (band : Band k s)
   · exact bound _ (.inr rfl)
 
 
-theorem reverse_hidden (ok : k = 0 ∨ 2 ≤ n) (idx : j < n) (band : Band k s)
+theorem reverse_hidden_strict (ok : k = 0 ∨ 2 ≤ n) (idx : j < n) (band : Band k s)
     (left : (2,-1) ∈ s) (right : (endColumn n,-1) ∈ s) (b : Bool) :
-    Covers (minimumDisk s) (patch (column j) b) := by
+    ∀ p ∈ patch (column j) b, far (minimumDisk s).x (minimumDisk s).y p < (minimumDisk s).r2 := by
   have ne := List.ne_nil_of_mem left
   have hv := band.y ne
   have ha : (low k:ℝ) ≤ -2 := by unfold low; split <;> norm_num
   have cost := reverse_cost _ _ hv.1 hv.2 ha b
   have bound (x : ℤ) (hx : x = column j-2 ∨ x = column j-1) :
-      far (minimumDisk s).x (minimumDisk s).y (x,height b) ≤ (minimumDisk s).r2 := by
+      far (minimumDisk s).x (minimumDisk s).y (x,height b) < (minimumDisk s).r2 := by
     unfold column at hx
     have u : 4 ≤ x := by omega
     have v : x ≤ endColumn n - 2 := by unfold endColumn; omega
-    apply (minimumDisk_spec s ne).1.interpolate left right (by omega) (by omega) (by omega)
+    apply (minimumDisk_spec s ne).1.interpolate_strict left right (by omega) (by omega) (by omega)
     push_cast
     apply cost.trans
     have h : 6-6*low k ≤ 2*(endColumn n-4) := by
@@ -95,5 +95,15 @@ theorem reverse_hidden (ok : k = 0 ∨ 2 ≤ n) (idx : j < n) (band : Band k s)
   rcases hp with rfl | rfl
   · exact bound _ (.inl rfl)
   · exact bound _ (.inr rfl)
+
+theorem after_join {h : ℤ} (hh : 14 ≤ h) (band : Band k s)
+    (left : (-1,1) ∈ s) (right : (h,1) ∈ s) (b : Bool) :
+    Covers (minimumDisk s) (patch h b) := by
+  exact fun p hp => (after_join_strict hh band left right b p hp).le
+
+theorem reverse_hidden (ok : k = 0 ∨ 2 ≤ n) (idx : j < n) (band : Band k s)
+    (left : (2,-1) ∈ s) (right : (endColumn n,-1) ∈ s) (b : Bool) :
+    Covers (minimumDisk s) (patch (column j) b) := by
+  exact fun p hp => (reverse_hidden_strict ok idx band left right b p hp).le
 
 end Doors.Flag

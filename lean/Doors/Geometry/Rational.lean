@@ -52,7 +52,7 @@ def certificates (rs : List Grid) (ds : List Report) : Bool :=
 noncomputable def Report.disk (d : Report) : Disk :=
   ⟨q d.x, q d.y, q d.r2⟩
 
-private noncomputable def point (p : Grid) : ℝ × ℝ := ((p.1:ℝ) / 2, (p.2:ℝ) / 2)
+noncomputable def point (p : Grid) : ℝ × ℝ := ((p.1:ℝ) / 2, (p.2:ℝ) / 2)
 
 private theorem axis (u : ℤ) (x : ℝ) : |x - u| = 1/2 ↔
     ((2*u-1:ℤ):ℝ)/2=x ∨ ((2*u+1:ℤ):ℝ)/2=x := by
@@ -64,7 +64,7 @@ private theorem axis (u : ℤ) (x : ℝ) : |x - u| = 1/2 ↔
   · right; linarith
   · left; linarith
 
-private theorem corner_iff (p : Grid) (z : ℝ × ℝ) :
+theorem corner_iff (p : Grid) (z : ℝ × ℝ) :
     Corner p z ↔ ∃ a ∈ corners2 p, point a = z := by
   rw [Corner, axis, axis]
   simp [corners2, or_and_right, exists_or, point, Prod.ext_iff]
