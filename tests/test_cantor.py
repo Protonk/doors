@@ -1,6 +1,9 @@
 from fractions import Fraction as F
 from itertools import combinations, product
 import unittest
+from xml.etree import ElementTree
+
+from cantor import DEFAULT, FIGURES, data_script, message_svg
 
 from doors_core.cantor import (
     appraise, candidates, check_instrument, counters, decode, distinguishing_omissions,
@@ -64,6 +67,23 @@ class AppraisalTests(unittest.TestCase):
                                           if bit for k in range(3)])
                 self.assertEqual(p[-2:0:-1],
                                  [(2*n+7-x, y) for x, y in place(message(bits[::-1]))])
+
+    def test_other_observer(self):
+        for bits in product((0, 1), repeat=3):
+            rooms = place(message(bits))
+            h = appraise(rooms, [5])
+            self.assertEqual(samples(h, 1),
+                             tuple(1 if bit else max(F(1, 2), F(7-2*j, 8))
+                                   for j, bit in enumerate(bits)))
+            self.assertEqual(decode(samples(appraise(rooms, [1]))), bits)
+        self.assertEqual(distinguishing_omissions(place(UP), place(DOWN)), {1, 5})
+
+    def test_figures(self):
+        script = data_script(tuple(map(int, DEFAULT)))
+        self.assertEqual(script, (FIGURES/"cantor-data.js").read_text(encoding="utf-8"))
+        svg = message_svg()
+        ElementTree.fromstring(svg)
+        self.assertEqual(svg, (FIGURES/"cantor.svg").read_text(encoding="utf-8"))
 
     def test_minimal_fork(self):
         self.assertEqual([forks(k) for k in range(3, 14)],

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cantor the appraiser · Doors</title>
+<style>
+:root {--ink:#211d38;--muted:#58566a;--purple:#70449b;--teal:#00766d;--red:#c82449;--line:#dedde8}
+* {box-sizing:border-box}
+body {margin:0 auto;max-width:1120px;padding:0 32px 68px;color:var(--ink);background:#fcfbf8;
+      font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+nav, .bar, .legend {display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+nav {padding:21px 0;border-bottom:1px solid var(--line);font-size:14px}
+nav b {margin-right:auto;letter-spacing:.15em}
+a {color:var(--teal);text-underline-offset:4px}
+section {margin-top:40px;scroll-margin:24px}
+h1,h2 {font:normal clamp(32px,5vw,54px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:4px 0 14px}
+h2 {font-size:clamp(30px,4vw,41px)}
+h3,p {margin:0 0 14px}
+p {max-width:78ch}
+h3 {font-size:18px}
+.kicker {font-weight:700;font-size:12px;letter-spacing:.13em;color:var(--purple);text-transform:uppercase}
+.box {border:1px solid var(--line);border-radius:16px;background:white;margin-top:20px;overflow:hidden}
+.bar {background:#f1eff7;border-bottom:1px solid var(--line);padding:16px 22px}
+label, button {cursor:pointer;font:inherit;font-weight:600;font-size:15px}
+input {accent-color:var(--teal);vertical-align:middle}
+input[type=checkbox] {width:18px;height:18px;margin:0 6px 2px 0}
+input[type=range] {flex:1;min-width:80px}
+button {color:var(--ink);border-radius:7px;border:1px solid #ccc8d9;background:#fff;padding:6px 12px}
+button:hover,button:focus-visible {border-color:var(--purple);background:#f2eafa}
+button:disabled {opacity:.55;cursor:default}
+label.switch {background:var(--ink);color:white;border-radius:8px;padding:9px 14px}
+.switch:has(:checked) {background:var(--teal)}
+#position {font-variant-numeric:tabular-nums}
+.columns {display:grid;grid-template-columns:1fr 1fr}
+article {padding:20px;min-width:0;text-align:center}
+article+article {border-left:1px solid var(--line)}
+svg {display:block;width:100%;font:600 14px -apple-system,BlinkMacSystemFont,sans-serif}
+output, .numbers {font-variant-numeric:tabular-nums;font-weight:600;color:var(--teal)}
+.legend, .note {padding:14px 22px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.legend {justify-content:center}
+.legend i {font-style:normal;font-weight:700;font-size:19px;vertical-align:middle}
+.note {background:#f5f9f8;color:var(--teal);font-weight:600}
+.pad {padding:20px 22px}
+.small {color:var(--muted);font-size:14px}
+.scroll {overflow-x:auto}
+#message svg {min-width:520px}
+#hall svg {max-height:445px}
+#grid {display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:auto;max-width:380px}
+#grid button {aspect-ratio:1;padding:0;font-size:14px;font-variant-numeric:tabular-nums}
+#grid [aria-pressed=true] {background:var(--purple);color:white}
+#grid button:disabled {opacity:1;background:#f6f5f9}
+#readout {text-align:left}
+#readout div {display:grid;grid-template-columns:80px repeat(8,1fr);align-items:center;gap:4px;margin:6px 0}
+#readout b {text-align:center;background:#f1f2f6;color:#757384;border-radius:5px;padding:6px 0}
+#readout .on {background:var(--teal);color:white}
+#readout h3:not(:first-child) {margin-top:26px}
+@media(max-width:740px) {
+ body {padding:0 14px 40px} nav {gap:12px} nav b {width:100%}
+ .columns {grid-template-columns:1fr}
+ article+article {border-left:none;border-top:1px solid var(--line)}
+ article,.pad,.bar {padding:14px}
+ .bar {gap:10px} .legend {gap:5px 14px}
+ #position {width:100%} #readout div {grid-template-columns:66px repeat(8,1fr);font-size:14px}
+}
+</style>
+<nav><b>DOORS &nbsp; / &nbsp; CANTOR</b><a href="#pair">Detours</a><a href="#long">Message</a>
+<a href="#hall">Hallway</a><a href="#instrument">Counters</a></nav>
+
+<section id="pair">
+<div class="kicker">01 &nbsp; / &nbsp; The same answer</div>
+<h1>What did Cantor see?</h1>
+<p>Two walkers disagree at rooms 13 and 14. Their smallest enclosing disks agree at every visit,
+even going backwards. Leave the first room out of Cantor’s calculation and compare again.</p>
+<div class="box">
+<div class="bar">
+<label class="switch"><input type="checkbox" id="forget">Forget the first room</label>
+<label><input type="checkbox" id="reverse">Walk backwards</label>
+<label for="visit" id="position">Visit 13 of 26</label>
+<input id="visit" type="range" min="1" max="26" value="13">
+<button id="reset">Visit 13</button>
+</div>
+<div class="columns">
+<article><h3>Upper detour</h3><div id="up"></div><output id="upper"></output></article>
+<article><h3>Lower detour</h3><div id="down"></div><output id="lower"></output></article>
+</div>
+<div class="legend"><span><i style="color:var(--purple)">■</i> Visited</span>
+<span><i style="color:#e49d25">■</i> Current</span><span>× &nbsp;Omitted</span>
+<span><i style="color:var(--teal)">⊕</i> Disk center</span>
+<span><i style="color:var(--red)">●</i> One forcing set</span></div>
+<div class="note" id="compare" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="long">
+<div class="kicker">02 &nbsp; / &nbsp; A longer message</div>
+<h2>One sample per detour</h2>
+<p>The map shows the walker’s route. The reader gets only Cantor’s center height at visits 13, 17, 21 and so on.
+The samples below line up with their physical detours.</p>
+<div class="box">
+<div class="bar"><label class="switch"><input type="checkbox" id="forgetLong">Forget the first room</label>
+<label><input type="checkbox" id="reverseLong">Walk backwards</label></div>
+<div class="pad scroll" id="message"></div>
+<div class="note" id="decoded" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="hall">
+<div class="kicker">03 &nbsp; / &nbsp; Excess travel</div>
+<h2>The cost of taking something back</h2>
+<p>Both walkers cover the same hallway. Follow the teal center path, then read the chart of
+taxicab travel minus displacement, accumulated from each entrance. Segment lengths count both coordinate changes.</p>
+<div class="box"><div class="columns">
+<article><h3>Forward</h3><div id="outward"></div></article>
+<article><h3>Reverse</h3><div id="inward"></div></article>
+</div><div class="legend">Rooms use local visit numbers. The charts share a scale from 0 to 3 room widths.</div></div>
+</section>
+
+<section id="instrument">
+<div class="kicker">04 &nbsp; / &nbsp; The reader’s instrument</div>
+<h2>When the counters lose the message</h2>
+<p>Here Cantor always omits the first room. Each upstairs detour contributes one to a row,
+a column and a wraparound diagonal. This grid belongs to the instrument. Its layout is independent of the walk.</p>
+<div class="box">
+<div class="bar">
+<button data-set="1,10">Two cells</button><button data-set="1,10,16">Triple A</button>
+<button data-set="2,8,17">Triple B</button><button data-set="">Clear</button>
+</div>
+<div class="columns">
+<article><h3>Input · upstairs detours</h3><p class="small">Select up to three cells, numbered from zero.</p>
+<div id="grid"></div></article>
+<article id="readout" aria-live="polite"></article>
+</div>
+<div class="note">Switch between triples A and B. The active cells move while all 24 totals stay fixed.</div>
+</div>
+</section>
+<script src="cantor-data.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const purple="#70449b", teal="#00766d", red="#c82449", ink="#211d38", pale="#e9e7f1";
+const num = s => s.split("/").map(Number).reduce((a,b)=>a/b);
+const svg = (w,h,label,content) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${content}</svg>`;
+const dot = (x,y,r,fill,stroke="white",width=2) =>
+  `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"/>`;
+const line = (points,color,width,dash="none") =>
+  `<polyline points="${points.map(p=>p.join(",")).join(" ")}" stroke="${color}" stroke-width="${width}" fill="none" stroke-dasharray="${dash}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const label = (x,y,value,fill=ink,size=14) =>
+  `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" fill="${fill}">${value}</text>`;
+const square = (x,y,side,fill) =>
+  `<rect x="${x-side/2}" y="${y-side/2}" width="${side}" height="${side}" rx="${side*.08}" fill="${fill}"/>`;
+function pair() {
+  const k=Number($("visit").value), skip=$("forget").checked, rev=$("reverse").checked;
+  const mode=2*rev+Number(skip), pair=experiment.pair;
+  $("position").textContent=`Visit ${k} of 26`;
+  // Share both the coordinate frame and the crop across the omission switch.
+  let high=3.8, low=-.8;
+  for (const p of pair) for(const series of p.frames) {
+    const d=series[k-1];
+    if (!d) continue;
+    high=Math.max(high,num(d[1])+Math.sqrt(num(d[2])));
+    low=Math.min(low,num(d[1])-Math.sqrt(num(d[2])));
+  }
+  const scale=41, xy=([x,y])=>[85.5+scale*x,14+scale*(high-y)];
+  const reports=pair.map((p,i)=>{
+    const d=p.frames[mode][k-1], rooms=rev?p.rooms.slice().reverse():p.rooms;
+    let g="";
+    if(d) {
+      const [x,y]=xy([num(d[0]),num(d[1])]);
+      g+=dot(x,y,scale*Math.sqrt(num(d[2])),"#e5f6f1",teal,2);
+    }
+    g+=line(rooms.slice(0,k).map(xy),purple,8);
+    const evidence=d?d[3].map(xy):[];
+    rooms.forEach((room,j)=>{
+      const [x,y]=xy(room), omitted=skip && j===0;
+      const fill=j>=k?pale:omitted?"#d7d3df":j===k-1?"#ffca62":purple;
+      g+=square(x,y,scale-2,fill);
+      if(j<k) {
+        // Place the number on the clearer side of the supporting diameter.
+        const [[a,b],[c,e]]=evidence.length?evidence:[[0,0],[0,0]];
+        const side=(x-a)*(e-b)-(y-b)*(c-a);
+        const u=side*(e-b)>0?9:-9, v=side*(a-c)>0?9:-9;
+        g+=label(x+u,y+v+4,omitted?"×":j+1,fill===purple?"white":ink,12);
+      }
+    });
+    let report="No retained room";
+    if(d) {
+      const [x,y]=xy([num(d[0]),num(d[1])]);
+      if(evidence.length===2) g+=line(evidence,"white",3)+line(evidence,red,1.5,"4 4");
+      g+=dot(x,y,scale*Math.sqrt(num(d[2])),"none",teal,1.6);
+      for(const [u,v] of evidence) g+=dot(u,v,5.5,red);
+      g+=dot(x,y,7,"white",teal,3)+dot(x,y,3,teal,"none");
+      report=`Center (${d[0]}, ${d[1]})   ·   R² = ${d[2]}`;
+    }
+    $(i?"down":"up").innerHTML=svg(540,28+scale*(high-low),"Room map, visit "+k,g);
+    $(i?"lower":"upper").textContent=report;
+    return report;
+  });
+  const equal=reports[0]===reports[1];
+  $("compare").textContent=(equal?"Same report. ":"Different reports. ")+
+    (!skip?"Every visit agrees in this direction.":k<13?"The routes have yet to split.":
+     k<=15?"The reader can distinguish the detours at visits 13, 14 and 15.":"The disks agree again. The earlier reports still distinguish the walks.");
+}
+function longer() {
+  const skip=$("forgetLong").checked, rev=$("reverseLong").checked;
+  const values=experiment.channels[2*rev+Number(skip)], n=values.length;
+  const rooms=experiment.rooms, w=22*(2*n+8)+16, xy=([x,y])=>[19+22*x,88-22*y];
+  let g=line(rooms.map(xy),purple,7);
+  for (const [i,room] of rooms.entries()) {
+    const [x,y]=xy(room);
+    const omitted=skip && i===(rev?rooms.length-1:0);
+    g+=square(x,y,20,omitted?pale:purple);
+    if(omitted) g+=label(x,y+5,"×");
+  }
+  for(const y of [1,1.5]) {
+    const h=202-84*(y-1);
+    g+=line([[84,h],[w-84,h]],"#c5c0d3",1,"3 4")+label(50,h+5,"Y = "+y);
+  }
+  values.forEach((y,j)=>{
+    const x=xy([4.5+2*(rev?n-1-j:j),0])[0];
+    g+=label(x,130,13+4*j,ink,13)+line([[x,202],[x,202-84*(y-1)]],teal,3);
+    g+=dot(x,202-84*(y-1),6,teal)+label(x,240,skip?2*(y-1):"?",teal,18);
+  });
+  g+=label(50,130,"Visit")+label(50,240,"Bit");
+  $("message").innerHTML=svg(w,255,"Physical route and sampled center heights",g);
+  $("message").firstChild.style.minWidth=Math.max(480,w)+"px";
+  $("decoded").textContent=(rev?"Right to left. ":"Left to right. ")+(skip?
+    "Read 2(Y − 1) in visit order to get "+values.map(y=>2*(y-1)).join("")+".":`All ${n} samples are 1 for every possible message.`);
+}
+function hall() {
+  experiment.traces.forEach(({centers,travel},i)=>{
+    const xy=([x,y])=>[145+35*x,275-35*y];
+    const rooms=i?experiment.hall.slice().reverse():experiment.hall;
+    let g=line(rooms.map(xy),purple,9);
+    rooms.forEach((p,j)=>{
+      const [x,y]=xy(p);
+      g+=square(x,y,33,purple)+label(x-7,y-4,j+1,"white",10);
+    });
+    g+=line(centers.map(xy),"white",6)+line(centers.map(xy),teal,3);
+    centers.forEach((p,j)=>{g+=dot(...xy(p),j===15?6:3.5,j===15?"white":teal,j===15?teal:"white",1.5)});
+    const [d,a,b]=travel[15];
+    g+=label(180,328,`Travel ${a}   −   displacement ${d}   =   ${b}`,teal,16);
+    for (let t=0;t<=3;t++) g+=line([[40,424-24*t],[330,424-24*t]],pale,1)+label(22,429-24*t,t);
+    const pts=travel.map((s,k)=>[40+k*290/15,424-24*s[2]]);
+    g+=line(pts,teal,2);
+    pts.forEach(([x,y],k)=>{g+=dot(x,y,3.5,teal,"white",1)+label(x,445,k+1,ink,11)});
+    $(i?"inward":"outward").innerHTML=svg(360,456,"Center trajectory and running excess",g);
+  });
+}
+const cells=Array.from({length:64},(_,i)=>i);
+const bins=j=>[j>>3,8+j%8,16+((j>>3)+j)%8];
+function totals(active) {
+  const counts=Array(24).fill(0);
+  for(const j of active) for(const i of bins(j)) counts[i]++;
+  return counts;
+}
+function reader(counts) {
+  const possible=cells.filter(j=>bins(j).every(i=>counts[i]>0));
+  const size=counts.slice(0,8).reduce((a,b)=>a+b);
+  const fits=[];
+  function search(start,list) {
+    if(list.length===size) {
+      if(totals(list).every((v,i)=>v===counts[i])) fits.push(list);
+      return;
+    }
+    for(let k=start;k<possible.length;k++) search(k+1,list.concat(possible[k]));
+  }
+  search(0,[]);
+  let html="<h3>Reader · 24 totals</h3>";
+  ["Row","Column","Diagonal"].forEach((name,k)=>{
+    html+="<div>"+name+counts.slice(8*k,8*k+8).map(v=>`<b class="${v?"on":""}">${v}</b>`).join("")+"</div>";
+  });
+  const show=list=>list.join(", ")||"none";
+  $("readout").innerHTML=html+`<h3>Positive screen</h3><p>${show(possible)}</p>
+    <h3>Consistent supports</h3><p class="numbers">${fits.map(show).join(" &nbsp; or &nbsp; ")}</p>`;
+}
+let active=[1,10];
+function update() {
+  cells.forEach(j=>{
+    const button=$("grid").children[j];
+    button.setAttribute("aria-pressed",active.includes(j));
+    button.disabled=active.length===3 && !active.includes(j);
+  });
+  reader(totals(active));
+}
+cells.forEach(j=>{
+  const b=document.createElement("button");
+  b.textContent=j;
+  b.onclick=()=>{active=active.includes(j)?active.filter(i=>i!==j):active.concat(j);update()};
+  $("grid").append(b);
+});
+document.querySelectorAll("[data-set]").forEach(b=>{
+  b.onclick=()=>{active=b.dataset.set?b.dataset.set.split(",").map(Number):[];update()};
+});
+$("visit").oninput=pair;
+$("reset").onclick=()=>{$("visit").value=13;pair()};
+for(const id of ["forget","reverse"]) {
+  $(id).onchange=()=>{$(id+"Long").checked=$(id).checked;pair();longer()};
+  $(id+"Long").onchange=()=>{$(id).checked=$(id+"Long").checked;pair();longer()};
+}
+pair(); longer(); hall(); update();
+</script>
+</html>
