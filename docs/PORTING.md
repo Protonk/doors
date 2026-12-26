@@ -33,6 +33,8 @@ to check only the portable examples.
   visited centers in order, excluding the entrance and exit.
 - Strings for center coordinates, squared diameter and gap areas are exact
   rational numbers in lowest terms. Areas use square room units.
+- `east_limits` lists clockwise and counterclockwise limits at the cut.
+  `closed_east` measures the union on the ray itself.
 - `rms_8` gives the constant, eight-knot line, line with eight offsets
   fitted afterward, and sixteen-knot line, in that order. The first knot
   is due east. Allow an absolute difference of 10⁻⁹.

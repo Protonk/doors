@@ -9,7 +9,9 @@ E(n) = min over valid n-room runs of ( ∫₀¹ |f(x) − g(x)|² dx )^(1/2).
 ```
 
 Here f is occupied thickness about the walk's own smallest enclosing
-circle. There is no rotation, vertical shift or fitted gain. For all
+circle. For RMS the open-sector profile suffices because individual
+[wall rays](STRIP.md#when-a-ray-follows-a-wall) have measure zero.
+There is no rotation, vertical shift or fitted gain. For all
 sufficiently large n,
 
 ```text
@@ -17,12 +19,14 @@ sufficiently large n,
 ```
 
 The exponents are bounds. The optimal rate remains open. The upper bound
-comes from one explicit family of walks. In fact, **every continuous
-periodic target with values in [0,1] can be approached in RMS** at every
-sufficiently large length, although the rate may depend on the target.
+comes from one explicit family of walks. More generally, for each continuous
+periodic g with values in [0,1] and each ε > 0, there is an N(g, ε) such
+that every n ≥ N(g, ε) admits an n-room walk fₙ with RMS error below ε.
 
 The [second construction](UNIFORM.md) also controls the worst angular
-error and improves the Mitchell RMS upper bound to O(n^(−1/4)).
+error and improves the proved Mitchell RMS upper bound to O(n^(−1/4)).
+At a given length the first walk can still have lower RMS. At 50,000 rooms
+the respective errors against 1,024 target chords are 0.1762 and 0.1805.
 
 ## See the construction
 

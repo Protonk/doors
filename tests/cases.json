@@ -23,6 +23,11 @@
       "center": ["-12/7","5/7"], "diameter_squared": "1250/49", "before": "0", "between": "6/31"
     },
     {
+      "doors": "LLRLRRLRLLRRLRLLRLRL",
+      "center": ["-5","-1/2"], "diameter_squared": "125", "before": "0", "between": "101/28",
+      "east_limits": ["81/125","81/125"], "closed_east": "121/125"
+    },
+    {
       "doors": "LRRLLRRLLRRLLR",
       "center": ["-1/2","3"], "diameter_squared": "53", "before": "0", "between": "0",
       "rms_8": [0.3333198862, 0.0774082779, 0.0766166375, 0.0768007537]

@@ -48,7 +48,10 @@ The default search counts all 3,080 valid strings, including distinct
 exits. The table wins 238 times. In 236 of these runs the thickness itself
 has a jump. A jump can occur when the ray from the disk center lies along
 a room wall. At other angles the ray can change walls at a corner, but
-the distances on either side converge to the same value.
+the distances on either side converge to the same value. Here a jump
+means unequal one-sided limits. The catalog and RMS fit use the
+open-sector profile. [Isolated wall-ray spikes](STRIP.md#when-a-ray-follows-a-wall)
+do not affect either one.
 
 The other two strings trace the same **2 × 7 rectangle**. Its continuous
 thickness is `min(4 sec² θ, 49 csc² θ) / 53`, using the limiting values at
@@ -103,7 +106,7 @@ f(θ / 2π) = A sec² θ + B csc² θ.
 The two coefficients are rational because all offsets and R² are rational.
 [thickness.py](../doors_core/thickness.py) keeps the starting ray and coefficients at
 each rule change. This gives a finite catalog at each length. For example,
-the 68 eight-room strings give 25 distinct thickness functions with the
+the 68 eight-room strings give 25 distinct open-sector profiles with the
 cut fixed. The form above is necessary. Which coefficient sequences a
 valid walk can realize exactly at arbitrary lengths remains open.
 For approximation, [the large-walk construction](LIMIT.md) shows that

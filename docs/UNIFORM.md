@@ -1,9 +1,19 @@
 # Can one walk control every ray?
 
-**Yes.** Fix any continuous periodic g with values in [0,1]. For every
-sufficiently large room count n there is a valid run whose angular
-thickness f approaches g uniformly as n grows. This includes individual
-rays along walls, taking rooms as closed squares. The cut stays due east.
+**Yes.** For every continuous periodic g with values in [0,1] and every
+ε > 0, there is an N(g, ε) such that for each n ≥ N(g, ε) some valid
+n-room run has thickness fₙ satisfying
+
+    sup over all turns x of |fₙ(x) − g(x)| < ε.
+
+Here fₙ measures the union of closed rooms on each ray, including
+[rays along walls](STRIP.md#when-a-ray-follows-a-wall). The cut stays due east.
+
+The dependence on g matters. Fix a length limit first. There are only
+finitely many walks up to that limit. Give each a different angle and set
+the target there to whichever of 0 and 1 differs more from that walk.
+Join the values linearly around the circle. Every walk on the list now
+misses this continuous target by at least ½ somewhere.
 
 For the unit-peak Mitchell arch, write E∞(n) for the smallest worst-case
 absolute error. The argument below gives
@@ -54,8 +64,11 @@ this construction.
 ## Construction
 
 Use [weave.py](../doors_core/weave.py) with `uniform=True`. Supply the target as a
-function of turns and give its mean over one turn. For example, this
-walk aims for two peaks, one due east and the other due west.
+function of turns and give its mean over one turn. The code trusts that
+mean. It clips sampled values that stray outside [0,1] by at most 16
+machine epsilons. Larger excursions and nonfinite values raise an error.
+
+This example aims for two peaks, one due east and the other due west.
 
     >>> from math import cos, tau
     >>> from doors_core.weave import at_length, word

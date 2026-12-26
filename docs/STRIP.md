@@ -62,6 +62,29 @@ The center, squared radius and these areas use fractions. The SVG samples the
 curved boundaries. The approximation experiment integrates them using
 floating-point arithmetic.
 
+## When a ray follows a wall
+
+The open-sector profile describes the thickness between consecutive
+corner rays. The two limits at a wall suffice for integration. To measure
+the actual ray, take the union of the closed rooms touching it. Overlapping
+intervals count once. This can give a larger value than either limit.
+
+For example, `LLRLRRLRLLRRLRLLRLRL` has center (−5, −½) and R² = 125/4.
+On the east ray the two rows cover positions {0,1,4,5} and {0,1,2,3,4},
+measured from the center. Each side contributes 81/125 in the limit, but
+the union covers positions 0 through 5 and has thickness 121/125. This
+is an isolated spike. A jump requires unequal one-sided limits.
+
+    >>> from doors_core.walk import place
+    >>> from doors_core.strip import Strip
+    >>> from doors_core.thickness import closed_axis, has_jump, profile
+    >>> rooms = place("LLRLRRLRLLRRLRLLRLRL")
+    >>> s = Strip(rooms)
+    >>> has_jump(profile(s))
+    False
+    >>> print(*closed_axis(rooms, s.center, s.r2, axis=0))  # east and west
+    121/125 121/125
+
 ## What counts as a run?
 
 Enter the unit square at (0, 0) facing north from (0, −1). Each L or R turns

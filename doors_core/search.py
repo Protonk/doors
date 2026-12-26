@@ -20,7 +20,7 @@ def groups(n):
 
 
 def catalog(n):
-    """One key per distinct angular thickness, keeping all door strings."""
+    """Group by thickness on open sectors, keeping all door strings."""
     runs = defaultdict(list)
     for word, rooms in valid_runs(n):
         runs[profile(Strip(rooms))].append(word)

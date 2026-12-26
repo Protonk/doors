@@ -7,7 +7,7 @@ import unittest
 
 from doors_core.fit import experiment
 from doors_core.strip import Strip
-from doors_core.thickness import profile
+from doors_core.thickness import closed_axis, has_jump, profile
 from doors_core.walk import place
 from doors_core.weave import at_length
 from doors_core.worst import measure
@@ -29,6 +29,14 @@ class ReferenceTests(unittest.TestCase):
                 self.assertEqual(str(4*strip.r2), case["diameter_squared"])
                 self.assertEqual(str(strip.before), case["before"])
                 self.assertEqual(str(strip.between), case["between"])
+                if "east_limits" in case:
+                    rules = profile(strip)
+                    self.assertFalse(has_jump(rules))
+                    limits = [str(rules[i][1][0]) for i in (-1, 0)]
+                    self.assertEqual(limits, case["east_limits"])
+                    east, west = closed_axis(rooms, strip.center, strip.r2, axis=0)
+                    self.assertEqual(str(east), case["closed_east"])
+                    self.assertEqual(west, east)
                 if "rms_8" in case:
                     fits = experiment(profile(strip), 8)
                     self.assertEqual(len(fits), len(case["rms_8"]))

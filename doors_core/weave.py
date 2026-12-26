@@ -2,9 +2,19 @@
 
 from fractions import Fraction
 from math import atan2, isqrt, log, log2, pi, sqrt, tau
+from sys import float_info
 
 from .targets import mitchell
 from .walk import place
+
+
+def target_value(target, angle):
+    """Allow roundoff at the endpoints of a unit-scale target."""
+    g = target(angle)
+    tolerance = 16 * float_info.epsilon
+    if not -tolerance <= g <= 1 + tolerance:
+        raise ValueError(f"target at {angle} turns must be in [0, 1], got {g}")
+    return min(1, max(0, g))
 
 
 def layout(b):
@@ -92,7 +102,7 @@ def weave(b, target=mitchell, n=None, *, uniform=False):
             v = bottom + (height-1)//2
             angle = (atan2(v, u) % tau) / tau
             depth = (u*u + v*v) / float(r2)
-            g = target(angle)
+            g = target_value(target, angle)
             # A threshold on radial distance moves the inner boundary
             # without increasing its modulus of continuity.
             margins[j, x] = sqrt(depth) - sqrt(1-g) if uniform else g - depth

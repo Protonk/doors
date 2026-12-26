@@ -4,10 +4,11 @@ from fractions import Fraction
 from math import atan, degrees, log, pi, tau
 
 from .targets import mitchell
-from .thickness import arcs, boundary_profile, value
+from .thickness import arcs, boundary_profile, closed_axis, value
 from .weave import check
 
 PEAK = tau * (1/log(2) - 1)
+WEAVE_CENTER = (Fraction(-1, 2), 0)
 
 
 def monotone(ab, lo, hi):
@@ -51,18 +52,15 @@ def peak_error(pieces, tolerance=1e-6):
 def axis_error(rooms, r2):
     """Closed squares can contribute from either side of the vertical diameter."""
     # Centers are (x+1/2, y). No horizontal wall goes through the origin.
-    seen = {y for x, y in rooms if x in (-1, 0)}
-    for sign, t in [(1, pi/2), (-1, 3*pi/2)]:
-        # The row at zero extends half a unit along either ray.
-        mass = .25 if 0 in seen else 0.
-        mass += sum(2*abs(y) for y in seen if sign*y > 0)
-        yield abs(mass/float(r2) - mitchell(t/tau)), t
+    vertical = closed_axis(rooms, WEAVE_CENTER, r2, axis=1)
+    for thickness, t in zip(vertical, (pi/2, 3*pi/2)):
+        yield abs(float(thickness) - mitchell(t/tau)), t
 
 
 def measure(rooms, r2):
-    """Return due-east thickness and the largest error in each degree."""
+    """Measure a weave in its stored coordinates, with its known center."""
     check(rooms)
-    p = boundary_profile(rooms, (Fraction(-1, 2), 0), r2)
+    p = boundary_profile(rooms, WEAVE_CENTER, r2)
     bins = [[] for _ in range(360)]
     for lo, hi, ab in arcs(p):
         for i in range(max(0, int(degrees(lo))-1), min(360, int(degrees(hi))+2)):

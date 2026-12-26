@@ -1,12 +1,13 @@
 from fractions import Fraction
-from math import pi
+from math import atan2, cos, pi, sin, tau
+from sys import float_info
 import unittest
 
 from doors_core.fit import cells, score
 from doors_core.targets import chords, mitchell
 from doors_core.thickness import boundary_profile
 from doors_core.walk import place
-from doors_core.weave import at_length, counts, layout, weave, word
+from doors_core.weave import at_length, counts, layout, target_value, weave, word
 
 
 class WeaveTests(unittest.TestCase):
@@ -66,6 +67,26 @@ class WeaveTests(unittest.TestCase):
             rooms, r2 = at_length(20003, target, mean, uniform=True)
             self.assertEqual(len(rooms), 20003)
             self.check_walk(rooms, r2)
+
+    def test_target_roundoff(self):
+        # The b=139 block that triggered sqrt of a tiny negative number.
+        x = atan2(4934, -13106) / tau
+        self.assertTrue(.99999999999999 < target_value(mitchell, x) <= 1)
+        eps = float_info.epsilon
+        for g in (-eps, 1 + 3*eps):
+            endpoint = round(g)
+            self.assertEqual(weave(7, lambda _: g, uniform=True),
+                             weave(7, lambda _: endpoint, uniform=True))
+        identity = lambda t: cos(tau*t)**2 + sin(tau*t)**2
+        rooms, r2 = at_length(20003, identity, 1, uniform=True)
+        self.assertEqual(len(rooms), 20003)
+        self.check_walk(rooms, r2)
+
+    def test_out_of_range_targets(self):
+        for g in (-1e-10, 1+1e-10, float("nan"), float("inf")):
+            for uniform in (True, False):
+                with self.assertRaisesRegex(ValueError, "target at"):
+                    weave(7, lambda _: g, uniform=uniform)
 
     def test_invalid_sizes(self):
         for b in (5, 8):
