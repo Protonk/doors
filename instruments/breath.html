@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080e23">
+<title>The breath and its echo · Doors</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#fff9ed;--mist:#b4bed1;--line:#ffffff26;--sea:#73f5e0;--gold:#ffcf73;background:#080e23;color:var(--paper);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0;background:radial-gradient(ellipse at 75% 40%,#12243d55,transparent 54%),radial-gradient(ellipse at 26% 50%,#44204355,transparent 55%);min-height:100vh}
+main{width:min(90%,1120px);margin:auto;padding-bottom:36px}
+button,a{background:none;border:none;color:inherit;font:inherit;touch-action:manipulation;cursor:pointer;padding:0;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button,a,canvas{outline-offset:4px}
+:focus-visible{outline:2px solid var(--gold)}
+button:disabled{cursor:default}
+button:hover:not(:disabled),a:hover{color:var(--sea)}
+[hidden]{display:none!important}
+nav,header,.bar,.tools,.heading,.label{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav{min-height:70px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mist)}
+.brand{font-size:13px;font-weight:600;letter-spacing:.24em;margin-right:auto;color:var(--paper);gap:9px}
+.brand svg{width:28px}
+#notes{min-width:44px;margin-right:-10px;font:italic 21px Georgia,serif}
+#notes span{border:1px solid #ffffff55;border-radius:50%;width:25px;height:25px}
+header{padding:clamp(24px,5vh,58px) 0 clamp(24px,4vh,50px);flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1,h2{font:normal clamp(42px,5.4vw,76px)/1.05 Georgia,serif;letter-spacing:-.045em}
+em{color:var(--sea);font-weight:400}
+p{color:var(--mist)}
+header p{margin-top:12px;font-size:clamp(15px,1.55vw,18px)}
+.tools{gap:10px}
+.pill{border-radius:40px;border:1px solid #ffffff42;padding:0 18px;font-size:14px;gap:10px;min-height:46px}
+.primary{background:var(--paper);color:#080e23;min-width:122px;border:0;font-weight:600}
+.primary:hover:not(:disabled),[aria-pressed=true].pill{background:var(--sea);color:#080e23}
+.play:before,.orb:before{content:"";display:block;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent currentColor;margin-left:3px}
+.play.stop:before,.playing .orb:before{border:0;border-radius:1px;background:currentColor;width:12px;height:12px;margin:0}
+#score{--row:clamp(74px,10vh,110px);display:grid;grid-template-columns:calc(58.34% - 8px) 12% 1fr;align-items:center;padding-bottom:24px}
+.label{font-size:13px;color:var(--mist);margin-bottom:6px}
+.label b,.eyebrow{font-weight:550;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.track{display:flex;width:100%;height:var(--row);gap:12px;color:var(--voice);position:relative;justify-content:flex-start}
+.orb{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;border:1px solid currentColor}
+.track:hover:not(:disabled){color:var(--voice)}
+.playing .orb,.track:hover .orb{background:var(--voice);color:#080e23;border-color:var(--voice)}
+.track .number{width:16px;font:italic 23px Georgia,serif}
+.sound{position:relative;flex:1;display:block;height:100%;min-width:0}
+.sound canvas{width:100%;height:100%;display:block}
+.playing .sound{filter:drop-shadow(0 0 8px var(--voice))}
+.cursor{display:none;position:absolute;top:10%;height:80%;width:2px;background:white;box-shadow:0 0 8px #fff}
+.playing .cursor{display:block}
+#joins{width:100%;height:calc(100% - 26px);margin-top:26px;overflow:visible}
+#joins path{fill:none;stroke-width:1.25;vector-effect:non-scaling-stroke;opacity:.55}
+#joins .lit{stroke-width:2;opacity:1}
+#echo{--voice:var(--sea)}
+#echo .sound{flex:none}
+#score.solo{display:block}
+.solo #joins{display:none}
+#bridge{width:calc(100% - 52px);margin-left:52px;display:block;height:calc(var(--row) - 26px)}
+.solo #echo{padding:0}
+#answer{align-self:stretch;display:flex;flex-direction:column}
+#echo{margin:auto}
+#field{border-top:1px solid var(--line);padding-top:12px}
+.heading{margin-bottom:11px;font-size:15px;color:var(--mist);min-height:44px}
+#restore,#another,dialog a{color:var(--sea)}
+#ribbon{position:relative;isolation:isolate}
+#strip{display:block;width:100%;height:clamp(114px,18vh,235px);cursor:crosshair;touch-action:pan-y;border-radius:5px;background:#050919}
+#pins{pointer-events:none;position:absolute;inset:0}
+.pin{position:absolute;top:0;height:100%;border-left:2px solid currentColor;box-shadow:0 0 6px #080e23}
+.pin b{display:grid;place-items:center;position:absolute;bottom:5px;left:-14px;color:#080e23;font:italic bold 16px Georgia,serif;background:var(--voice);width:26px;height:26px;border-radius:100%;box-shadow:0 0 0 2px #080e23}
+.pin.active{box-shadow:0 0 12px currentColor,0 0 5px white;color:white!important}
+.pin.active:after{content:"";position:absolute;top:var(--y);left:-6px;width:10px;height:10px;border-radius:100%;background:white;box-shadow:0 0 10px 3px white}
+#caption{margin-top:16px;font-size:14px}
+dialog{color:var(--paper);background:#101933;border:1px solid var(--line);border-radius:16px;padding:22px 28px;max-width:min(92%,480px)}
+dialog::backdrop{background:#030818b8}
+dialog h2{font-size:32px}
+dialog p{margin-top:12px}
+dialog a{text-decoration:underline;text-underline-offset:4px}
+#close{width:44px;font-size:28px}
+#trials{max-width:780px;margin:0 auto}
+#trials .bar{flex-wrap:wrap;padding:20px 0}
+#listen{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-block:1px solid var(--line);padding:26px 0}
+#listen button{flex-direction:column;gap:16px;font:normal 27px Georgia,serif}
+#listen .orb{width:66px;height:66px}
+#listen .playing .orb{background:var(--sea)}
+#result{font-size:17px;color:var(--sea);min-height:3em}
+#failure{color:var(--gold)}
+@media(max-width:740px){
+  nav{min-height:56px;gap:7px}
+  header{padding:22px 0 24px;gap:17px}
+  h1{font-size:clamp(32px,8vw,52px)}
+  header p{margin-top:7px}
+  #score{--row:clamp(55px,8.2vh,83px);display:block;padding-bottom:12px}
+  #joins{display:none}
+  #bridge{width:calc(100% - 50px);margin-left:50px;height:calc(2 * var(--row))}
+  #answer{margin-top:13px}
+  #echo{width:100%;padding-left:30px}
+  .label{margin:0}
+  .track{gap:10px}
+  .track .number{width:20px}
+  .heading{font-size:14px;gap:6px;margin-bottom:3px}
+  #field{padding-top:5px}
+  #trials .bar{gap:8px}
+  #strip{height:128px}
+}
+@media(prefers-reduced-motion:reduce){.playing .cursor,.pin.active:after{display:none}}
+</style>
+</head>
+<body>
+<main>
+<nav><a class="brand" href="../index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="7" fill="#080e23"/>
+  <path fill="none" stroke="#52efdd" stroke-width="4" d="M5 26V16a11 11 0 0 1 22 0v10"/>
+  <path fill="none" stroke="#ffcf65" stroke-width="4" d="M11 26V16a5 5 0 0 1 10 0v10"/>
+  <path fill="#ff7384" d="M14 21h4v5h-4z"/>
+</svg>DOORS</a>
+<button id="mode">Blind comparison</button><button id="notes" aria-label="How it works"><span>i</span></button></nav>
+<header>
+<div><h1 id="title">Three breaths, <em>one echo</em></h1>
+<p id="hint">Tap a breath to hear its echo.</p></div>
+<div class="tools"><button class="pill primary play" id="play">Play all</button><button class="pill" id="slow" aria-pressed="false">Half speed</button></div>
+</header>
+<p role="alert" id="failure" hidden>Audio interrupted. Try again or <a href="three-breaths.wav"><u>play the recording</u></a>.</p>
+<section id="stage" aria-label="Listen to the unrolled disk">
+<div id="score">
+<div><div class="label"><b id="callLabel">Breaths</b><span id="duration"></span></div><div id="calls"></div></div>
+<svg id="joins" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+<canvas id="bridge" aria-hidden="true" hidden></canvas>
+<div id="answer"><div class="label"><b id="echoLabel">Shared echo</b><span id="length"></span></div>
+<button id="echo" class="track" aria-label="Play the echo alone"></button></div>
+</div>
+<div id="field">
+<div class="heading"><span>Touch the strip to hear a slice.</span><button hidden id="restore">Back to trio</button></div>
+<div id="ribbon"><canvas tabindex="0" role="slider" aria-label="Angle through the strip" aria-valuemin="0" aria-valuemax="2047" id="strip"></canvas><div aria-hidden="true" id="pins"></div></div>
+<p id="caption"></p>
+</div>
+</section>
+<section id="trials" hidden aria-label="Blind comparison">
+<div id="listen">
+<button id="original"><span class="orb"></span>Breath</button>
+<button id="a"><span class="orb"></span>A</button>
+<button id="b"><span class="orb"></span>B</button>
+</div>
+<div class="bar"><div class="tools"><button class="pill" id="chooseA">Pick A</button><button class="pill" id="chooseB">Pick B</button></div><button id="another">Another slice →</button></div>
+<p id="result" role="status"></p>
+<div class="bar"><button class="pill" id="carrier" aria-pressed="true">Keep timbre</button><button class="pill" id="stars" aria-pressed="false">Use the trio</button></div>
+<p id="explain"></p>
+</section>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+<div class="bar"><h2 id="guideTitle">The breath and its echo</h2><button id="close" aria-label="Close">×</button></div>
+<p>Imagine sweeping from the center of the disk to its rim. Each room lets a little more air through. In a gap, the breath waits.</p>
+<p>The echo plays the same air in one go. We soften the edges of each burst, so the shortest ones may be inaudible. The three slices agree to the sample on this clock. Their exact thicknesses differ slightly.</p>
+<p>Drag across the strip and lift to listen. With the strip focused, move with the arrow keys and press Enter to play. Escape stops playback.</p>
+<p>Blind comparison draws from the other slices unless you choose the trio. It pairs an echo with a shortened breath that keeps its gaps. Try both with the same timbre, then turn it off for a true speedup.</p>
+<div class="bar"><a href="three-breaths.wav">Recording</a><a href="https://github.com/Protonk/doors/blob/main/docs/BREATH.md">Timing and checks ↗</a></div></dialog>
+<script type="application/json" id="data">{{data}}</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('data').textContent);
+/* model */
+{{model}}
+/* controls */
+{{controls}}
+</script>
+</body>
+</html>
