@@ -1,0 +1,363 @@
+[
+  {
+    "id": "ARI-001",
+    "title": "Soundness of outward comparison",
+    "informal_source": "docs/JULIA.md",
+    "status": "informal",
+    "declaration": null,
+    "source": null,
+    "scope": "Successful results compare the underlying exact values.",
+    "assumptions": "Valid enclosing bounds.",
+    "dependencies": [],
+    "implementation_correspondence": "julia/src/Arithmetic.jl"
+  },
+  {
+    "id": "ARI-002",
+    "title": "Rim criterion for a corner",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "informal",
+    "declaration": null,
+    "source": null,
+    "scope": "A retry occurs precisely on the rim away from initialization.",
+    "assumptions": "Origin bound, eligible even m and half-integral coordinates.",
+    "dependencies": [
+      "ARI-001"
+    ],
+    "implementation_correspondence": "corner_checks in julia/src/Diagnostics.jl"
+  },
+  {
+    "id": "ARI-003",
+    "title": "Inexact addition schedules",
+    "informal_source": "docs/DIAGNOSTICS.md",
+    "status": "informal",
+    "declaration": null,
+    "source": null,
+    "scope": "Distinct inexact masks with the same rounded partial results.",
+    "assumptions": "Fixed ordered input, nearest rounding, even left count.",
+    "dependencies": [],
+    "implementation_correspondence": "julia/test/diagnostics.jl"
+  },
+  {
+    "id": "ARI-004",
+    "title": "Last precision exception at detour 89",
+    "informal_source": "docs/DIAGNOSTICS.md",
+    "status": "external",
+    "declaration": null,
+    "source": null,
+    "scope": "For one extra bit the erased one-based positions are 1, 4 and 89.",
+    "assumptions": "Ramanujan–Nagell classification and arithmetic table.",
+    "dependencies": [],
+    "implementation_correspondence": "julia/test/diagnostics.jl"
+  },
+  {
+    "id": "CAN-001",
+    "title": "Bidirectional Cantor indistinguishability",
+    "informal_source": "docs/CANTOR.md",
+    "status": "informal",
+    "declaration": null,
+    "source": null,
+    "scope": "Complete forward and reverse reports agree across messages.",
+    "assumptions": "Equal positive lengths.",
+    "dependencies": [
+      "GEO-001",
+      "GEO-004"
+    ],
+    "implementation_correspondence": "julia/src/Cantor.jl and tests/test_cantor.py"
+  },
+  {
+    "id": "CAN-002",
+    "title": "Recovery by omission",
+    "informal_source": "docs/CANTOR.md",
+    "status": "informal",
+    "declaration": null,
+    "source": null,
+    "scope": "Read twice the center height minus two at visits 13+4j.",
+    "assumptions": "Exclude room 1 from every appraisal.",
+    "dependencies": [
+      "GEO-001"
+    ],
+    "implementation_correspondence": "samples in julia/src/Cantor.jl"
+  },
+  {
+    "id": "CAN-003",
+    "title": "Minimum bidirectional collision length",
+    "informal_source": "docs/CANTOR.md",
+    "status": "finite",
+    "declaration": null,
+    "source": null,
+    "scope": "26 rooms via exhaustive fork lemma through 13.",
+    "assumptions": "Ignore exit-only distinctions.",
+    "dependencies": [
+      "CAN-001"
+    ],
+    "implementation_correspondence": "forks and tests/test_cantor.py"
+  },
+  {
+    "id": "CAN-004",
+    "title": "Hallway excess travel",
+    "informal_source": "docs/CANTOR.md",
+    "status": "informal",
+    "declaration": null,
+    "source": null,
+    "scope": "Forward and reverse excess add to the number of blocks.",
+    "assumptions": "Taxicab travel of Euclidean disk centers.",
+    "dependencies": [
+      "GEO-001"
+    ],
+    "implementation_correspondence": "tests/test_cantor.py"
+  },
+  {
+    "id": "CAN-005",
+    "title": "Infinite Cantor family",
+    "informal_source": "docs/CANTOR.md",
+    "status": "informal",
+    "declaration": null,
+    "source": null,
+    "scope": "Finite prefixes give a constant infinite report and omission gives continuous decoding.",
+    "assumptions": "Binary streams, prefix topology.",
+    "dependencies": [
+      "CAN-001",
+      "CAN-002"
+    ],
+    "implementation_correspondence": "Only finite prefixes executed."
+  },
+  {
+    "id": "CAN-006",
+    "title": "Fixed omissions and adaptive repair",
+    "informal_source": "docs/CANTOR.md",
+    "status": "finite",
+    "declaration": null,
+    "source": null,
+    "scope": "Five paths admit no fixed injective omission. Adaptive intervention separates them.",
+    "assumptions": "Publicly specified omission policy.",
+    "dependencies": [],
+    "implementation_correspondence": "obstruction in julia/src/Cantor.jl"
+  },
+  {
+    "id": "GEO-001",
+    "title": "Uniqueness of the minimum disk",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.IsMinimumDisk.unique",
+    "source": "Doors/Geometry/Disk.lean",
+    "scope": "Same center and squared radius against arbitrary real competitors.",
+    "assumptions": "Two minima for the same list.",
+    "dependencies": [],
+    "implementation_correspondence": "julia/src/Disk.jl"
+  },
+  {
+    "id": "GEO-002",
+    "title": "Horizontal interpolation slack",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "informal",
+    "declaration": null,
+    "source": null,
+    "scope": "Saving z(W−z) in squared distance.",
+    "assumptions": "Fixed height, 0 ≤ z ≤ W.",
+    "dependencies": [],
+    "implementation_correspondence": "No floating arithmetic."
+  },
+  {
+    "id": "GEO-003",
+    "title": "Existence of the minimum disk",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.exists_minimumDisk",
+    "source": "Doors/Geometry/Disk.lean",
+    "scope": "A real disk minimizing the maximum corner distance exists.",
+    "assumptions": "Finite nonempty room list.",
+    "dependencies": [],
+    "implementation_correspondence": "Specification for enclosing_disk."
+  },
+  {
+    "id": "GEO-004",
+    "title": "Redundant obligations",
+    "informal_source": "docs/CANTOR.md",
+    "status": "proved",
+    "declaration": "Doors.IsMinimumDisk.redundant",
+    "source": "Doors/Geometry/Disk.lean",
+    "scope": "Appending covered rooms preserves minimality.",
+    "assumptions": "Original disk minimum and added rooms covered.",
+    "dependencies": [],
+    "implementation_correspondence": "extremes shortcut in julia/src/Disk.jl"
+  },
+  {
+    "id": "GEO-005",
+    "title": "Vertical center bound",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.IsMinimumDisk.bounds_y",
+    "source": "Doors/Geometry/Disk.lean",
+    "scope": "A minimum center stays between the extreme room heights.",
+    "assumptions": "Nonempty list in the stated band.",
+    "dependencies": [],
+    "implementation_correspondence": "Used for later prefixes."
+  },
+  {
+    "id": "REC-001",
+    "title": "Flag family legality and length",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "informal",
+    "declaration": null,
+    "source": null,
+    "scope": "44N+30 rooms with gates and axis alternation.",
+    "assumptions": "Nonempty Boolean list.",
+    "dependencies": [],
+    "implementation_correspondence": "julia/src/Recovery.jl"
+  },
+  {
+    "id": "REC-002",
+    "title": "Equality of complete disk histories",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "informal",
+    "declaration": null,
+    "source": null,
+    "scope": "Equality across messages separately in each direction.",
+    "assumptions": "Equal positive bit lengths.",
+    "dependencies": [
+      "GEO-001",
+      "GEO-002",
+      "GEO-004",
+      "GEO-005"
+    ],
+    "implementation_correspondence": "julia/test/recovery.jl"
+  },
+  {
+    "id": "REC-003",
+    "title": "Recovery by read and clear",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "informal",
+    "declaration": null,
+    "source": null,
+    "scope": "Decode from the Boolean vector alone.",
+    "assumptions": "Public clock and prescribed precision.",
+    "dependencies": [
+      "REC-006",
+      "ARI-002"
+    ],
+    "implementation_correspondence": "tests/test_recovery.py and julia/test/recovery.jl"
+  },
+  {
+    "id": "REC-004",
+    "title": "Loss under sticky accumulation",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "informal",
+    "declaration": null,
+    "source": null,
+    "scope": "Identical sticky histories with first firing at 6.",
+    "assumptions": "Equal positive lengths.",
+    "dependencies": [
+      "REC-003"
+    ],
+    "implementation_correspondence": "julia/test/recovery.jl"
+  },
+  {
+    "id": "REC-005",
+    "title": "Padded linear lower bound",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "informal",
+    "declaration": null,
+    "source": null,
+    "scope": "At length n recover floor((n−30)/44) bits.",
+    "assumptions": "n ≥ 118.",
+    "dependencies": [
+      "REC-002",
+      "REC-003"
+    ],
+    "implementation_correspondence": "Julia checks the longest padding."
+  },
+  {
+    "id": "REC-006",
+    "title": "Geometric contact observation",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "informal",
+    "declaration": null,
+    "source": null,
+    "scope": "Optional contacts at 42+28j reveal bit j.",
+    "assumptions": "Original frame and eligibility rule.",
+    "dependencies": [
+      "GEO-001"
+    ],
+    "implementation_correspondence": "Python predicts flags using the criterion."
+  },
+  {
+    "id": "REC-007",
+    "title": "Optimal recovery rate",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "open",
+    "declaration": null,
+    "source": null,
+    "scope": "Best asymptotic fraction of bits per room.",
+    "assumptions": "Same observation contract.",
+    "dependencies": [
+      "REC-005"
+    ],
+    "implementation_correspondence": "No assertion of optimality."
+  },
+  {
+    "id": "REV-001",
+    "title": "Reversal involution",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "informal",
+    "declaration": null,
+    "source": null,
+    "scope": "Reverse order and exchange turns, including the exit turn.",
+    "assumptions": "Legal word.",
+    "dependencies": [],
+    "implementation_correspondence": "tests/test_reversal.py"
+  },
+  {
+    "id": "REV-002",
+    "title": "Compulsion conservation",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "informal",
+    "declaration": null,
+    "source": null,
+    "scope": "Only gate contacts contribute to directional discrepancy.",
+    "assumptions": "Distinct gates and rooms.",
+    "dependencies": [
+      "REV-001"
+    ],
+    "implementation_correspondence": "julia/src/Reversal.jl"
+  },
+  {
+    "id": "REV-003",
+    "title": "Disk revisions and center changes",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "informal",
+    "declaration": null,
+    "source": null,
+    "scope": "Single room changes radius iff it moves the center.",
+    "assumptions": "Consecutive nonempty prefixes.",
+    "dependencies": [
+      "GEO-001"
+    ],
+    "implementation_correspondence": "summarize in julia/src/Reversal.jl"
+  },
+  {
+    "id": "REV-004",
+    "title": "Finality and prediction",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "informal",
+    "declaration": null,
+    "source": null,
+    "scope": "Interior-tail family gives a linear separation.",
+    "assumptions": "Specify horizon and gate rule.",
+    "dependencies": [
+      "REV-001"
+    ],
+    "implementation_correspondence": "tests/test_reversal.py"
+  },
+  {
+    "id": "SEN-001",
+    "title": "Pooling two active cells",
+    "informal_source": "docs/SENSING.md",
+    "status": "finite",
+    "declaration": null,
+    "source": null,
+    "scope": "Recover 0–2 cells via rows, columns and cyclic diagonals. Two triples collide.",
+    "assumptions": "Binary 8 by 8 table.",
+    "dependencies": [],
+    "implementation_correspondence": "check_instrument in julia/src/Cantor.jl"
+  }
+]
