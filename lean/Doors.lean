@@ -1,6 +1,9 @@
-import Doors.Observation.History
-import Doors.Geometry.Slack
-import Doors.Construction.CantorHistory
-import Doors.Walk.Pad
-import Doors.Observation.Diagnostic
 import Doors.Results.Capacity
+import Doors.Construction.CantorStream
+import Doors.Construction.CantorPooling
+import Doors.Arithmetic.Addition
+import Doors.Arithmetic.Exceptions
+import Doors.Walk.Knowledge
+import Doors.Walk.Rigid
+import Doors.Walk.Sharp
+import Doors.Construction.Hallway

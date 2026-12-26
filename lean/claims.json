@@ -19,7 +19,7 @@
     "declaration": "Doors.Arithmetic.verify_eq",
     "source": "Doors/Arithmetic/Retry.lean",
     "scope": "A retry occurs precisely on the rim away from initialization.",
-    "assumptions": "Origin bound, eligible even m and half-integral coordinates.",
+    "assumptions": "Contained corner with odd doubled coordinates, origin bound and even m, sufficient exponent range.",
     "dependencies": [
       "ARI-001"
     ],
@@ -29,11 +29,11 @@
     "id": "ARI-003",
     "title": "Inexact addition schedules",
     "informal_source": "docs/DIAGNOSTICS.md",
-    "status": "informal",
-    "declaration": null,
-    "source": null,
+    "status": "proved",
+    "declaration": "Doors.Arithmetic.Addition.counting",
+    "source": "Doors/Arithmetic/Addition.lean",
     "scope": "Distinct inexact masks with the same rounded partial results.",
-    "assumptions": "Fixed ordered input, nearest rounding, even left count.",
+    "assumptions": "Outward-growing trees, even left count ≤ n ≤ 2^(p-1), p ≥ 3, nearest rounding.",
     "dependencies": [],
     "implementation_correspondence": "julia/test/diagnostics.jl"
   },
@@ -90,13 +90,90 @@
     "implementation_correspondence": "julia/test/recovery.jl"
   },
   {
+    "id": "ARI-008",
+    "title": "One extra bit erases a detour at a binade boundary",
+    "informal_source": "docs/DIAGNOSTICS.md",
+    "status": "proved",
+    "declaration": "Doors.Arithmetic.Exceptions.silent_iff_erased",
+    "source": "Doors/Arithmetic/Exceptions.lean",
+    "scope": "One extra bit erases a detour at a binade boundary",
+    "assumptions": "Coordinates at the one-based index, unbounded exponents.",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Diagnostics.jl"
+  },
+  {
+    "id": "ARI-009",
+    "title": "Conditional classification of 1, 4 and 89",
+    "informal_source": "docs/DIAGNOSTICS.md",
+    "status": "proved",
+    "declaration": "Doors.Arithmetic.Exceptions.silent_classification",
+    "source": "Doors/Arithmetic/Exceptions.lean",
+    "scope": "Conditional classification of 1, 4 and 89",
+    "assumptions": "Explicit RamanujanNagell hypothesis.",
+    "dependencies": [
+      "ARI-008",
+      "ARI-004"
+    ],
+    "implementation_correspondence": "Compare julia/src/Diagnostics.jl"
+  },
+  {
+    "id": "ARI-010",
+    "title": "Conditional six lengths of shared erasure",
+    "informal_source": "docs/DIAGNOSTICS.md",
+    "status": "proved",
+    "declaration": "Doors.Arithmetic.Exceptions.shared_erasure",
+    "source": "Doors/Arithmetic/Exceptions.lean",
+    "scope": "Conditional six lengths of shared erasure",
+    "assumptions": "Exact reflection before conversion. Explicit RamanujanNagell hypothesis.",
+    "dependencies": [
+      "ARI-009"
+    ],
+    "implementation_correspondence": "Compare julia/src/Diagnostics.jl"
+  },
+  {
+    "id": "ARI-011",
+    "title": "Per-operation enclosure",
+    "informal_source": "docs/DIAGNOSTICS.md",
+    "status": "proved",
+    "declaration": "Doors.Arithmetic.distanceBounds_holds",
+    "source": "Doors/Arithmetic/Corner.lean",
+    "scope": "Per-operation enclosure",
+    "assumptions": "Scaled integer inputs.",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Diagnostics.jl"
+  },
+  {
+    "id": "ARI-012",
+    "title": "Tight downward rounding",
+    "informal_source": "docs/DIAGNOSTICS.md",
+    "status": "proved",
+    "declaration": "Doors.Arithmetic.down_maximal_dyadic",
+    "source": "Doors/Arithmetic/Binary.lean",
+    "scope": "Tight downward rounding",
+    "assumptions": "Positive precision, dyadic competitor.",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Diagnostics.jl"
+  },
+  {
+    "id": "ARI-013",
+    "title": "Tight upward rounding",
+    "informal_source": "docs/DIAGNOSTICS.md",
+    "status": "proved",
+    "declaration": "Doors.Arithmetic.up_minimal_dyadic",
+    "source": "Doors/Arithmetic/Binary.lean",
+    "scope": "Tight upward rounding",
+    "assumptions": "Positive precision, dyadic competitor.",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Diagnostics.jl"
+  },
+  {
     "id": "CAN-001",
-    "title": "Bidirectional Cantor indistinguishability",
+    "title": "Complete forward Cantor history",
     "informal_source": "docs/CANTOR.md",
     "status": "proved",
     "declaration": "Doors.Cantor.forward",
     "source": "Doors/Construction/CantorHistory.lean",
-    "scope": "Complete forward and reverse reports agree across messages.",
+    "scope": "All forward reports agree across messages.",
     "assumptions": "Equal positive lengths.",
     "dependencies": [
       "GEO-001",
@@ -136,9 +213,9 @@
     "id": "CAN-004",
     "title": "Hallway excess travel",
     "informal_source": "docs/CANTOR.md",
-    "status": "informal",
-    "declaration": null,
-    "source": null,
+    "status": "proved",
+    "declaration": "Doors.Hallway.hallway",
+    "source": "Doors/Construction/Hallway.lean",
     "scope": "Forward and reverse excess add to the number of blocks.",
     "assumptions": "Taxicab travel of Euclidean disk centers.",
     "dependencies": [
@@ -148,12 +225,12 @@
   },
   {
     "id": "CAN-005",
-    "title": "Infinite Cantor family",
+    "title": "The constant infinite history",
     "informal_source": "docs/CANTOR.md",
-    "status": "informal",
-    "declaration": null,
-    "source": null,
-    "scope": "Finite prefixes give a constant infinite report and omission gives continuous decoding.",
+    "status": "proved",
+    "declaration": "Doors.Cantor.stream_constant",
+    "source": "Doors/Construction/CantorStream.lean",
+    "scope": "Every full finite-prefix report agrees across streams.",
     "assumptions": "Binary streams, prefix topology.",
     "dependencies": [
       "CAN-001",
@@ -198,6 +275,98 @@
     "assumptions": "Boolean message.",
     "dependencies": [],
     "implementation_correspondence": "message in julia/src/Cantor.jl"
+  },
+  {
+    "id": "CAN-009",
+    "title": "The detour walk has 4N+22 rooms",
+    "informal_source": "docs/CANTOR.md",
+    "status": "proved",
+    "declaration": "Doors.Cantor.length",
+    "source": "Doors/Construction/CantorBlocks.lean",
+    "scope": "The detour walk has 4N+22 rooms",
+    "assumptions": "Boolean message.",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Cantor.jl"
+  },
+  {
+    "id": "CAN-010",
+    "title": "Different messages give distinct paths",
+    "informal_source": "docs/CANTOR.md",
+    "status": "proved",
+    "declaration": "Doors.Cantor.walk_injective",
+    "source": "Doors/Construction/CantorHistory.lean",
+    "scope": "Different messages give distinct paths",
+    "assumptions": "Finite bit lists.",
+    "dependencies": [
+      "CAN-002"
+    ],
+    "implementation_correspondence": "Compare julia/src/Cantor.jl"
+  },
+  {
+    "id": "CAN-011",
+    "title": "Decode the complete omitted transcript",
+    "informal_source": "docs/CANTOR.md",
+    "status": "proved",
+    "declaration": "Doors.Cantor.decode_omit",
+    "source": "Doors/Construction/CantorHistory.lean",
+    "scope": "Decode the complete omitted transcript",
+    "assumptions": "Preserve the empty first slot.",
+    "dependencies": [
+      "CAN-002"
+    ],
+    "implementation_correspondence": "Compare julia/src/Cantor.jl"
+  },
+  {
+    "id": "CAN-012",
+    "title": "Stream omission has a left inverse",
+    "informal_source": "docs/CANTOR.md",
+    "status": "proved",
+    "declaration": "Doors.Cantor.stream_leftInverse",
+    "source": "Doors/Construction/CantorStream.lean",
+    "scope": "Stream omission has a left inverse",
+    "assumptions": "Only finite prefix reports.",
+    "dependencies": [
+      "CAN-002"
+    ],
+    "implementation_correspondence": "Compare julia/src/Cantor.jl"
+  },
+  {
+    "id": "CAN-013",
+    "title": "Explicit prefix modulus for decoding",
+    "informal_source": "docs/CANTOR.md",
+    "status": "proved",
+    "declaration": "Doors.Cantor.stream_inverse_local",
+    "source": "Doors/Construction/CantorStream.lean",
+    "scope": "Explicit prefix modulus for decoding",
+    "assumptions": "Agreement on a finite observation prefix.",
+    "dependencies": [
+      "CAN-012"
+    ],
+    "implementation_correspondence": "Compare julia/src/Cantor.jl"
+  },
+  {
+    "id": "CAN-014",
+    "title": "Every nonempty stream prefix is legal",
+    "informal_source": "docs/CANTOR.md",
+    "status": "proved",
+    "declaration": "Doors.Cantor.stream_legal",
+    "source": "Doors/Construction/CantorStream.lean",
+    "scope": "Every nonempty stream prefix is legal",
+    "assumptions": "Next position is a permitted exit.",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Cantor.jl"
+  },
+  {
+    "id": "CAN-015",
+    "title": "Third column costs three squared units",
+    "informal_source": "docs/CANTOR.md",
+    "status": "proved",
+    "declaration": "Doors.Hallway.third_column_cost",
+    "source": "Doors/Construction/HallwayDisk.lean",
+    "scope": "Third column costs three squared units",
+    "assumptions": "Narrow top.",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Cantor.jl"
   },
   {
     "id": "GEO-001",
@@ -273,15 +442,84 @@
   },
   {
     "id": "GEO-007",
-    "title": "Closed squares and corners",
+    "title": "Coverage of closed rooms",
     "informal_source": "docs/REVERSAL.md",
     "status": "proved",
     "declaration": "Doors.covers_iff_closed",
     "source": "Doors/Geometry/Support.lean",
-    "scope": "Testing corners suffices for the whole square.",
+    "scope": "The farthest-distance formula covers all points of every closed room.",
     "assumptions": "Real centers and grid rooms.",
     "dependencies": [],
     "implementation_correspondence": "julia/src/Disk.jl"
+  },
+  {
+    "id": "GEO-008",
+    "title": "Four corners suffice per square",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.covers_iff_corners",
+    "source": "Doors/Geometry/Support.lean",
+    "scope": "Four corners suffice per square",
+    "assumptions": "Real competitors.",
+    "dependencies": [
+      "GEO-007"
+    ],
+    "implementation_correspondence": "Compare julia/src/Disk.jl"
+  },
+  {
+    "id": "GEO-009",
+    "title": "Two opposite points certify an enclosing disk",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.diameter_minimum",
+    "source": "Doors/Geometry/Support.lean",
+    "scope": "Two opposite points certify an enclosing disk",
+    "assumptions": "Coverage, occupied points, midpoint and rim equation.",
+    "dependencies": [
+      "GEO-007"
+    ],
+    "implementation_correspondence": "Compare julia/src/Disk.jl"
+  },
+  {
+    "id": "GEO-010",
+    "title": "Convex combinations of room points remain inside",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.Covers.hull",
+    "source": "Doors/Geometry/Support.lean",
+    "scope": "Convex combinations of room points remain inside",
+    "assumptions": "Disk covers the rooms.",
+    "dependencies": [
+      "GEO-007"
+    ],
+    "implementation_correspondence": "Compare julia/src/Disk.jl"
+  },
+  {
+    "id": "GEO-011",
+    "title": "Exact cost of moving vertically",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.vertical_cost",
+    "source": "Doors/Geometry/Slack.lean",
+    "scope": "Change in farthest squared distance.",
+    "assumptions": "Fixed column.",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Disk.jl"
+  },
+  {
+    "id": "GEO-012",
+    "title": "Slack pays for vertical motion",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Covers.interpolate",
+    "source": "Doors/Geometry/Slack.lean",
+    "scope": "Containment of a shifted room.",
+    "assumptions": "Ordered horizontal endpoints and cost bound.",
+    "dependencies": [
+      "GEO-002",
+      "GEO-011"
+    ],
+    "implementation_correspondence": "Compare julia/src/Disk.jl"
   },
   {
     "id": "REC-000",
@@ -302,12 +540,12 @@
   },
   {
     "id": "REC-001",
-    "title": "Flag family legality and length",
+    "title": "Legality of the flag family",
     "informal_source": "docs/RECOVERY.md",
     "status": "proved",
     "declaration": "Doors.Results.recovery_legal",
     "source": "Doors/Results/Recovery.lean",
-    "scope": "44N+30 rooms with gates and axis alternation.",
+    "scope": "All turns including the two gates are legal.",
     "assumptions": "Nonempty Boolean list.",
     "dependencies": [],
     "implementation_correspondence": "julia/src/Recovery.jl"
@@ -320,7 +558,7 @@
     "declaration": "Doors.Flag.histories",
     "source": "Doors/Construction/Histories.lean",
     "scope": "Equality across messages separately in each direction.",
-    "assumptions": "Equal positive bit lengths.",
+    "assumptions": "Equal message lengths and either zero padding or at least two bits.",
     "dependencies": [
       "GEO-001",
       "GEO-002",
@@ -351,7 +589,7 @@
     "status": "proved",
     "declaration": "Doors.Results.recovery_sticky",
     "source": "Doors/Results/Recovery.lean",
-    "scope": "Identical sticky histories with first firing at 6.",
+    "scope": "The entire sticky transcript agrees across messages.",
     "assumptions": "Equal positive lengths.",
     "dependencies": [
       "REC-003"
@@ -529,19 +767,61 @@
     "declaration": "Doors.Results.padded",
     "source": "Doors/Results/Capacity.lean",
     "scope": "The two extra rows work for any finite padding length.",
-    "assumptions": "At least two bits, public length.",
+    "assumptions": "At least two bits and public bit count N.",
     "dependencies": [
       "REC-002"
     ],
     "implementation_correspondence": "Julia tests 43 extra rooms."
   },
   {
+    "id": "REC-018",
+    "title": "The entire forward report agrees",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Results.recovery_forward",
+    "source": "Doors/Results/Recovery.lean",
+    "scope": "The entire forward report agrees",
+    "assumptions": "Equal lengths.",
+    "dependencies": [
+      "REC-002"
+    ],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl"
+  },
+  {
+    "id": "REC-019",
+    "title": "The entire reverse report agrees",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Results.recovery_reverse",
+    "source": "Doors/Results/Recovery.lean",
+    "scope": "The entire reverse report agrees",
+    "assumptions": "Equal lengths, fixed physical coordinates.",
+    "dependencies": [
+      "REC-002"
+    ],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl"
+  },
+  {
+    "id": "REC-020",
+    "title": "The encoding is injective",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Results.recovery_injective",
+    "source": "Doors/Results/Recovery.lean",
+    "scope": "The encoding is injective",
+    "assumptions": "Finite bit lists.",
+    "dependencies": [
+      "REC-006"
+    ],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl"
+  },
+  {
     "id": "REV-001",
     "title": "Reversal involution",
     "informal_source": "docs/REVERSAL.md",
-    "status": "informal",
-    "declaration": null,
-    "source": null,
+    "status": "proved",
+    "declaration": "Doors.reversed_reversed",
+    "source": "Doors/Walk/Reversal.lean",
     "scope": "Reverse order and exchange turns, including the exit turn.",
     "assumptions": "Legal word.",
     "dependencies": [],
@@ -551,9 +831,9 @@
     "id": "REV-002",
     "title": "Compulsion conservation",
     "informal_source": "docs/REVERSAL.md",
-    "status": "informal",
-    "declaration": null,
-    "source": null,
+    "status": "proved",
+    "declaration": "Doors.compulsion_conservation",
+    "source": "Doors/Walk/Contacts.lean",
     "scope": "Only gate contacts contribute to directional discrepancy.",
     "assumptions": "Distinct gates and rooms.",
     "dependencies": [
@@ -565,9 +845,9 @@
     "id": "REV-003",
     "title": "Disk revisions and center changes",
     "informal_source": "docs/REVERSAL.md",
-    "status": "informal",
-    "declaration": null,
-    "source": null,
+    "status": "proved",
+    "declaration": "Doors.IsMinimumDisk.revision_iff",
+    "source": "Doors/Walk/Revisions.lean",
     "scope": "Single room changes radius iff it moves the center.",
     "assumptions": "Consecutive nonempty prefixes.",
     "dependencies": [
@@ -590,15 +870,149 @@
     "implementation_correspondence": "tests/test_reversal.py"
   },
   {
+    "id": "REV-005",
+    "title": "Absolute directional discrepancy is at most two",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.compulsion_bound",
+    "source": "Doors/Walk/Contacts.lean",
+    "scope": "Absolute directional discrepancy is at most two",
+    "assumptions": "Legal route with both gates.",
+    "dependencies": [
+      "REV-002"
+    ],
+    "implementation_correspondence": "Compare julia/src/Reversal.jl"
+  },
+  {
+    "id": "REV-006",
+    "title": "Sharpness at every length from 11",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.compulsion_sharp_all",
+    "source": "Doors/Walk/Sharp.lean",
+    "scope": "Sharpness at every length from 11",
+    "assumptions": "Count rooms including the final turn.",
+    "dependencies": [
+      "REV-005"
+    ],
+    "implementation_correspondence": "Compare julia/src/Reversal.jl"
+  },
+  {
+    "id": "REV-007",
+    "title": "Validity under reversal",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.valid_reversed_iff",
+    "source": "Doors/Walk/Reversal.lean",
+    "scope": "Validity under reversal",
+    "assumptions": "Count both gates in collision checks.",
+    "dependencies": [
+      "REV-001"
+    ],
+    "implementation_correspondence": "Compare julia/src/Reversal.jl"
+  },
+  {
+    "id": "REV-008",
+    "title": "Registered reverse disk histories",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.registered_reversal",
+    "source": "Doors/Walk/Rigid.lean",
+    "scope": "Registered reverse disk histories",
+    "assumptions": "Normalized entrance.",
+    "dependencies": [
+      "REV-001"
+    ],
+    "implementation_correspondence": "Compare julia/src/Reversal.jl"
+  },
+  {
+    "id": "REV-009",
+    "title": "Alternating unit edges and no repetitions characterize legality",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.legal_iff",
+    "source": "Doors/Walk/Alternation.lean",
+    "scope": "Alternating unit edges and no repetitions characterize legality",
+    "assumptions": "Fixed entrance and heading.",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Reversal.jl"
+  },
+  {
+    "id": "REV-010",
+    "title": "Certification combines settling and prediction",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.certified_iff",
+    "source": "Doors/Walk/Knowledge.lean",
+    "scope": "Certification combines settling and prediction",
+    "assumptions": "Legal word and known length.",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Reversal.jl"
+  },
+  {
+    "id": "REV-011",
+    "title": "Final before predictable",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.settled_without_prediction",
+    "source": "Doors/Walk/Knowledge.lean",
+    "scope": "Final before predictable",
+    "assumptions": "Known length of four.",
+    "dependencies": [
+      "REV-010"
+    ],
+    "implementation_correspondence": "Compare julia/src/Reversal.jl"
+  },
+  {
+    "id": "REV-012",
+    "title": "Predictable before final",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.prediction_before_settling",
+    "source": "Doors/Walk/Knowledge.lean",
+    "scope": "Predictable before final",
+    "assumptions": "Known length of four.",
+    "dependencies": [
+      "REV-010"
+    ],
+    "implementation_correspondence": "Compare julia/src/Reversal.jl"
+  },
+  {
+    "id": "REV-013",
+    "title": "The final center can leave and return",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.center_lost",
+    "source": "Doors/Walk/Knowledge.lean",
+    "scope": "The final center can leave and return",
+    "assumptions": "Compare centers only.",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Reversal.jl"
+  },
+  {
     "id": "SEN-001",
     "title": "Pooling two active cells",
     "informal_source": "docs/SENSING.md",
-    "status": "finite",
-    "declaration": null,
-    "source": null,
-    "scope": "Recover 0–2 cells via rows, columns and cyclic diagonals. Two triples collide.",
+    "status": "proved",
+    "declaration": "Doors.Cantor.Pooling.pooled_recovery",
+    "source": "Doors/Construction/CantorPooling.lean",
+    "scope": "Recover 0–2 cells via rows, columns and cyclic diagonals from the omission readout.",
     "assumptions": "Binary 8 by 8 table.",
     "dependencies": [],
     "implementation_correspondence": "check_instrument in julia/src/Cantor.jl"
+  },
+  {
+    "id": "SEN-002",
+    "title": "The two triples have distinct histories but identical totals",
+    "informal_source": "docs/SENSING.md",
+    "status": "proved",
+    "declaration": "Doors.Cantor.Pooling.pooled_collision",
+    "source": "Doors/Construction/CantorPooling.lean",
+    "scope": "The two triples have distinct histories but identical totals",
+    "assumptions": "64 positions on the instrument.",
+    "dependencies": [
+      "CAN-002"
+    ],
+    "implementation_correspondence": "Compare julia/src/Cantor.jl"
   }
 ]
