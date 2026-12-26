@@ -199,7 +199,8 @@ function instrument(rooms,mode,period,phase,custom){
     for(let j=0;j<4;j++){
       if(r[2]>0&&(r[2]>>j&1))flag=true;
       if(mode==='corner'||j===3&&(clear||k===rooms.length)){
-        reads.push([4*i+j,Number(flag)]);flag=false;
+        reads.push([4*i+j,Number(flag)]);
+        if(mode==='corner'||clear)flag=false; // A lone terminal read leaves the lamp alone.
       }
     }
     rows.push({hot,inherited,lit:mode==='corner'?hot:inherited||hot,clear:clear||mode==='corner',after:flag});
@@ -325,7 +326,7 @@ function reader(){
     else disc(c,u,v,Math.min(1.2,dx*.1),'#d8d6cc');
   }
   $('remaining').textContent=r.count.toLocaleString('en-US')+' of '+(2**word.length).toLocaleString('en-US');
-  $('bits').textContent=r.info+' bits learned'+(word.length>10?' · marks group prefixes':'');
+  $('bits').textContent=r.info+(r.info===1?' bit learned':' bits learned')+(word.length>10?' · marks group prefixes':'');
   $('pattern').textContent=r.known;
 }
 const edge=68;
@@ -383,7 +384,7 @@ function tape(){
   $('tape').setAttribute('aria-valuenow',t);$('tape').setAttribute('aria-valuemax',n);
   const reads=logs[0].reads.filter(([j])=>j<4*t);
   const m=pair[0][t-1][2],detail=m<0?'check skipped':m?['SW','NW','SE','NE'].filter((s,i)=>m>>i&1).join(' + ')+' retried':'no retry';
-  $('summary').textContent='A at '+t+' · '+detail+' · '+(logs[0].rows[t-1].after?'lamp on':'lamp off')+' · '+reads.length+' readings'+(reads.length?' · last read '+reads[reads.length-1][1]:'')+(P?'   /   Drag the rail to shift it, the gold handle to change spacing.':mode==='manual'?'   /   Tap the tape to add or remove a read.':'');
+  $('summary').textContent='A at '+t+' · '+detail+' · '+(logs[0].rows[t-1].after?'lamp on':'lamp off')+' · '+reads.length+(reads.length===1?' reading':' readings')+(reads.length?' · last read '+reads[reads.length-1][1]:'')+(P?'   /   Drag the rail to shift it, the gold handle to change spacing.':mode==='manual'?'   /   Tap the tape to add or remove a read.':'');
 }
 function paint(){
   $('seek').value=pos;$('when').textContent='Visit '+current()+' / '+frames.length;

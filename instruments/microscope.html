@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Arithmetic Microscope · Doors</title>
+<style>
+{{style}}
+#optics{display:grid;grid-template-columns:46% 54%;border-bottom:1px solid var(--line)}
+#map,#lens{min-width:0;padding:10px 0}
+#map{padding-right:23px}#lens{border-left:1px solid var(--line);padding-left:23px}
+#field,#disk{height:clamp(310px,42vh,465px);cursor:crosshair}
+#disk{cursor:zoom-in}
+#strip{height:152px;cursor:crosshair}
+#key{font-size:12px;gap:5px 12px;justify-content:center;margin-top:3px}
+#key i{display:inline-block;vertical-align:middle;width:11px;height:11px;margin-right:4px}
+#key span{white-space:nowrap}
+#axis,#result{font-size:14px;min-height:39px;gap:7px}
+#result{justify-content:center}
+#axis button,#result button,#trace button,#compare{font-size:13px}
+#plane,#caption{justify-content:space-between;min-height:35px}
+#result span,#place{font-weight:600}
+#result small{overflow-wrap:anywhere}
+#curves{padding-top:9px}
+#curves .row{gap:6px 14px}
+#curves span{white-space:nowrap}
+#trace{padding:8px 0;border-top:1px solid var(--line)}
+#trace input{flex:1}
+#pathline{height:60px}
+#decision{line-height:1.55;margin-top:8px;overflow-wrap:anywhere}
+#drawing input{width:100px}
+#drawing{justify-content:space-between;padding:9px 0}
+select{max-width:100%}
+#facts{font:13px/1.45 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;margin:8px 0}
+@media(max-width:900px){#axis{gap:4px}#map{padding-right:10px}#lens{padding-left:10px}}
+@media(max-width:760px){
+#optics{grid-template-columns:1fr}#map,#lens{padding:5px 0;border:0}
+#field{height:290px}#disk{height:300px}
+#key{gap:3px 8px;font-size:11px}#strip{height:168px}
+#plane,#caption{gap:6px}
+#options{gap:6px;font-size:13px}#options select{padding-inline:5px}
+#axis button,#result button{min-height:32px;padding-inline:6px}
+#place{font-size:12px}#caption button{font-size:12px;padding:4px 8px}
+}
+</style>
+<nav><b class="brand">DOORS</b><span class="edition">02 / Arithmetic</span><a href="memory.html">Memory ↗</a><span class="spacer"></span><button id="about">Notes</button><button id="copy">Copy link</button></nav>
+<header><div><h1>The Arithmetic Microscope</h1><p>Drag across the field. Each cell compares a walk with its reference at the same height.</p></div>
+<blockquote>I Forgot to Remember to Forget<cite>— Elvis Presley, 1955</cite></blockquote></header>
+<main>
+<div class="controls" id="options">
+<select id="target" aria-label="Target"><option value="mitchell">Mitchell residual</option><option value="threshold">Rational threshold</option><option value="peaks">Two peaks</option><option value="draw">Draw a target</option></select>
+<select id="method" aria-label="Arithmetic"><option value="round">Rounded</option><option value="interval">Interval budget</option><option value="adaptive">Adaptive</option><option value="reference">Reference</option></select>
+<select id="direction" aria-label="Rounding direction"><option value="nearest">Nearest, ties even</option><option value="down">Toward −∞</option><option value="up">Toward +∞</option></select>
+<select id="quota" aria-label="Construction"><option value="free">Slab height</option><option value="fixed">Prescribed count</option></select>
+<span class="spacer"></span><button id="ghost">+32 rooms</button><button id="return">11 → 12 bits</button>
+</div>
+<div id="optics">
+<section id="map">
+<div class="row" id="plane"><b class="kicker">Precision ↑ &nbsp; · &nbsp; <span id="horizontal">Height →</span></b><button id="range">All bits</button></div>
+<canvas class="drag" id="field" tabindex="0" role="group" aria-label="Arithmetic field. Arrow keys move across heights and precisions."></canvas>
+<div id="key" class="row small"><span><i style="background:#f5efd9;border:1px solid #d8d3bf"></i>Agree</span><span><i style="background:#3675b7"></i>Omitted</span><span><i style="background:#d24b2d"></i>Added</span><span><i style="background:#8255a2"></i>Both</span><span><i style="background:#daa532"></i>Unresolved</span></div>
+<div id="axis" class="row"><div class="seg"><button id="free">Free</button><button id="height">Hold height</button><button id="precision">Hold bits</button></div><span class="spacer"></span><button id="path">Trace path</button></div>
+</section>
+<section id="lens">
+<div class="row" id="caption"><span id="place" aria-live="polite"></span><span class="seg"><button id="decrease" aria-label="Lower precision">−</button><button id="increase" aria-label="Raise precision">+</button></span><button id="compare">Pin walk</button></div>
+<canvas id="disk" class="drag" aria-label="Registered rooms, additions in vermilion, losses in blue. Tap to magnify."></canvas>
+<div id="result" class="row"><span id="changes"></span><small id="against"></small><button id="zoom">Magnify</button></div>
+</section>
+</div>
+<div id="trace" hidden>
+<div class="row small"><select id="route" aria-label="Path"><option value="hand">Draw on field</option><option value="up">More bits</option><option value="across">Taller slabs</option><option value="together">Climb together</option><option value="stair">Staircase</option></select>
+<button id="prev" aria-label="Previous path cell">‹</button><input id="travel" type="range" min="0" value="0" aria-label="Travel path"><button id="next" aria-label="Next path cell">›</button>
+<output id="distance"></output></div>
+<canvas id="pathline" aria-label="Room differences along finite path"></canvas>
+</div>
+<section id="curves">
+<div class="row small"><b class="kicker">Unrolled disk</b><span class="teal">━ Occupied thickness</span><span style="color:#63547b" id="baseline">┅ Reference</span><span class="red">━ Target</span><span class="spacer"></span><span id="rms"></span></div>
+<div id="drawing" class="row small" hidden><span>Draw along the lower strip, or adjust a knot.</span><label>Knot <input id="knot" type="number" min="0" max="31" value="0"></label><label>Height <input id="value" type="range" min="0" max="256"></label><button id="reset">Flat</button></div>
+<canvas id="strip" class="drag" aria-label="Radial bands above. Occupied thickness and target below."></canvas>
+</section>
+<details id="audit"><summary>Inside the comparison</summary><div id="facts"></div><p id="decision"></p><p id="first"></p>
+<button id="twins">Compare two walks reporting 0.3294</button></details>
+</main>
+<footer><span>Arrows move one cell. Tap the disk to magnify a block.</span><a href="../INSTRUMENTS.md">Experiments &amp; proofs ↗</a></footer>
+<dialog id="notes"><button id="close">Close</button><h2>Two resolutions</h2>
+<p>Each column is an odd slab height b. Rooms are unit squares along a left–right walk. Each block can stay short or grow by 4(b − 3) rooms. The rule grows a block if the target at its angle reaches its squared relative depth. Prescribed count takes the top half of blocks by margin, rounding the quota down and breaking ties in construction order. Labels abbreviate the exact counts.</p>
+<h3>Read the field</h3><p>Rows are sampled significant bit counts, increasing upwards. “All bits” shows the full sample with unequal numerical steps. Color gets stronger with the number of rooms changed. Gold means exhausted budget. A cross on gold means no certified reference. The reference setting shows Julia’s exact rational decisions or certified Mitchell decisions at every row.</p>
+<p>The rounded run rebuilds each score from the ray and target at p bits. At 53 bits this matches binary64 precision, with MPFR exponent range and operations. Interval budget asks for a certificate at p. Adaptive doubles p from the row label, stopping at success or 96. Each attempt starts over. A failed trial has no walk. The faint disk then shows only the reference.</p>
+<h3>Compare</h3><p>Pin the selected walk, then move to another cell or change the experiment. Both disks share the same origin and room size. Added and missing rooms use the pin as baseline. The field and comparison notes always use the local reference. A ring calls attention to a changed room. Tap the disk to zoom and drag to pan. Dark passages connect successive rooms in close-up. Diamonds mark opposite rim contacts.</p>
+<p>The strip cuts at the right and runs counterclockwise. Each upper column runs from center to rim in squared radius. Below, the total occupied fraction follows those same rays. Curves and root mean square errors use 512 midpoint rays for display. Pinning retains the other walk’s own angular normalization. Both displayed errors use the live target and round to four decimal places.</p>
+<h3>Draw and travel</h3><p>A drawing has 32 periodic knots of height 0 to 256, joined linearly in distance around the unit diamond. This makes every block sample rational. The browser compares these exact samples or their directed roundings at 6–24 bits on the free slabs. A drawing stays fixed while you change precision.</p>
+<p>Trace path lets you draw on the field, then retrace the sampled cells with the slider. Bar heights show log-scaled room differences against the reference. A finite path makes no claim about a limit. Copy link preserves both selections and the path. <a href="../INSTRUMENTS.md">Data and methods</a></p></dialog>
+<script type="application/json" id="data">{{data}}</script>
+<script>
+{{shared}}
+/* model */
+{{model}}
+/* controls */
+{{controls}}
+</script></html>

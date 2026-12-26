@@ -10,6 +10,10 @@ The [diagnostics experiments](DIAGNOSTICS.md) also cover inexact addition
 and ordered retries. [Which corner tried twice?](figures/diagnostics.html)
 lets you vary precision in a browser.
 
+The [two interactive instruments](INSTRUMENTS.md) let you vary the
+[clearing schedule](figures/memory.html) or the
+[arithmetic of the slab construction](figures/microscope.html).
+
 ## Draw a walk
 
 Run these commands from the repository root with Python 3.8 or later.

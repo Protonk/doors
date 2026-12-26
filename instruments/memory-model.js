@@ -25,7 +25,8 @@ function instrument(rooms,mode,period,phase,custom){
     for(let j=0;j<4;j++){
       if(r[2]>0&&(r[2]>>j&1))flag=true;
       if(mode==='corner'||j===3&&(clear||k===rooms.length)){
-        reads.push([4*i+j,Number(flag)]);flag=false;
+        reads.push([4*i+j,Number(flag)]);
+        if(mode==='corner'||clear)flag=false; // A lone terminal read leaves the lamp alone.
       }
     }
     rows.push({hot,inherited,lit:mode==='corner'?hot:inherited||hot,clear:clear||mode==='corner',after:flag});

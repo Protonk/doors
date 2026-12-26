@@ -21,6 +21,19 @@ flags alone, at visits 42, 70, 98 and every 28 rooms thereafter until
 all N bits are read. Leave the flag set across rooms and every message
 looks alike again. [Construction and proof](docs/RECOVERY.md)
 
+## Two instruments
+
+Open either HTML file locally. Each contains its own data and works offline.
+
+- [The Persistence of Memory](docs/figures/memory.html) lets you slide the
+  read-and-clear schedule over two complementary walks. Move the phase
+  from 2 to 1 to see which messages return.
+- [The Arithmetic Microscope](docs/figures/microscope.html) holds a target
+  fixed while you vary precision and slab height. Try **+32 rooms**, then
+  compare 71, 72 and 73 bits.
+
+[Experiments, proofs and reproduction](docs/INSTRUMENTS.md)
+
 ## Try it
 
 From the repository root, with [Julia 1.13.5](docs/JULIA.md) installed,

@@ -19,7 +19,7 @@ loadModel('memory',function(data){
         tapes.push([bits,log.reads]);
         const {known,info}=infer(f,log.reads,f.length);
         assert([...known].every((c,i)=>c==='?'||c===bits[i]),'truth excluded');
-        if(args[0]==='never')assert(info===0,'sticky flag');
+        if(args[0]==='never')assert(info===0&&log.rows.at(-1).after&&log.reads.length===1,'sticky flag');
         if(['room','corner'].includes(args[0]))assert(info===n,'lossless');
         if(args[0]==='manual')assert(info===1,'isolate');
         if(args[1]===14&&args[2]===2)assert(info===n,'phase 2');
@@ -33,4 +33,62 @@ loadModel('memory',function(data){
       }
     }
   }
+});
+loadModel('microscope',function(data){
+  const {bits,cols}=data;
+  for(const col of cols)for(let target=0;target<3;target++)for(let quota=0;quota<=1;quota++){
+    const series=col.targets[target][quota],ref=construct(col,new Set(series.tall)),{S,route}=ref;
+    let x=0,y=0;
+    for(let k=0;k<route.length;k++){
+      x+=((k+1)%251)*(route[k]%S-S/2);y+=((k+1)%251)*(Math.floor(route[k]/S)-S/2);
+    }
+    assert(x===series.check[0]&&y===series.check[1],'Julia route');
+    for(const sign of [-1,1]){
+      const b=col.b;
+      assert(ref.visit(sign*(b*b+5)-(sign>0?1:0),sign*(b-1)),'rim contact');
+    }
+    if(quota)assert(route.length===col.n,'prescribed size');
+    for(let dir=0;dir<3;dir++)for(let i=0;i<bits.length;i++){
+      const a=sample(col,i,target,quota,'round',dir);
+      assert(!quota||a.plus===a.minus,'same count');
+      if((i===0&&dir===0)||col.b===7&&a.plus+a.minus){
+        const walk=construct(col,a.active),[plus,minus]=difference(walk,ref);
+        assert(plus===a.plus&&minus===a.minus,'actual set difference');
+      }
+      if(!dir){
+        const fixed=sample(col,i,target,quota,'interval',dir),adaptive=sample(col,i,target,quota,'adaptive',dir);
+        assert((fixed.status==='ok')===(series.status[i]===0),'interval');
+        assert((adaptive.status==='ok')===Boolean(series.lastbits[i]),'refinement');
+        if(fixed.active)assert(adaptive.last===bits[i],'immediate certificate');
+      }
+    }
+  }
+  const col=cols[0],current=p=>sample(col,bits.indexOf(p),1,0,'round',0).plus;
+  assert([53,71,72,73].map(current).join()==='32,0,32,0','threshold return');
+  const twins=[1,2].map(dir=>construct(col,sample(col,1,0,1,'round',dir).active));
+  assert(difference(...twins).join()==='128,128','prescribed exchange');
+  for(const walk of twins){
+    let error=0;
+    for(let i=0;i<512;i++){
+      const x=(i+.5)/512,m=1/Math.LN2-1;
+      const g=(Math.log2(1+x)-x)/(Math.log2(1+m)-m);
+      error+=(rayBands(walk,x)-g)**2;
+    }
+    assert(Math.sqrt(error/512).toFixed(4)==='0.3294','same reported RMS');
+  }
+  assert(quantize(9,16,3,0)===.5&&quantize(11,16,3,0)===.75,'ties even');
+  assert(quantize(9,16,3,1)===.5&&quantize(9,16,3,2)===.625,'directed');
+  const knots=Array.from({length:32},(_,i)=>i*8);
+  for(const c of cols){
+    c.custom=drawn(c,knots,bits.slice(0,19),0);
+    for(const z of blocks(c).slice(1)){
+      const [a,b]=spline(knots,z.u,z.v);
+      assert(a>=0&&a<=b&&Number.isSafeInteger(b*z.d),'rational sample bounds');
+    }
+    for(let i=0;i<19;i++)assert(sample(c,i,3,0,'round',0).minus===0,'monotone rounding');
+  }
+  const ref=construct(col,new Set());
+  let area=0;
+  for(let k=0;k<8192;k++)area+=rayBands(ref,(k+.5)/8192);
+  assert(Math.abs(area/8192-ref.route.length/(Math.PI*ref.R**2))<.0002,'strip area');
 });
