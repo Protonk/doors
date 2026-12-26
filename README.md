@@ -1,8 +1,10 @@
 # Doors
 
-Doors explores walks through square rooms on a grid. Enter facing north,
-turn left or right in each room, and leave without revisiting a square.
-The last letter in a door string is the turn that takes you out.
+Doors explores walks through square rooms on a grid. Enter the unit square
+at (0, 0) facing north from (0, −1). Each L or R turns you 90° and moves
+you one square. The last move takes you outside. Every square in
+**entrance → n rooms → exit** must be distinct. For example, `LLL` fails
+because the last turn takes you back to the entrance at (0, −1).
 
 What changes when you [walk backwards](#walk-it-backwards)? How much of
 the route can you [reconstruct from the smallest enclosing disk](#what-can-a-disk-history-hide)
