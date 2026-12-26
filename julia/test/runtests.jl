@@ -25,6 +25,8 @@ disk(x) = isnothing(x) ? nothing : Disk((q(x[1]),q(x[2])),q(x[3]))
     @test getproperty.(r.attempts,:bits)==[32,64,96]
     @test certify(()->(I(x),I(1));bits=32,maxbits=64).decision==Unresolved
     @test precision(BigFloat)==bits
+    tasks = [Threads.@spawn(refine(()->(yield(); precision(BigFloat));bits=k)) for k in (56,88,112)]
+    @test [fetch(t).value for t in tasks]==[56,88,112]
 end
 
 @testset "shared exact reports" begin
@@ -133,6 +135,9 @@ end
     @test sum(length,values(groups(8)))==68
     @test nearest(catalog(9);T=Enclosure).word=="LRLRRLRRL"
     @test IA.in_interval(sqrt(4/(3big(π))),target_fit(square,x->0,8).rms)
+    # Against zero, the congruent three-room profiles tie. No unique
+    # minimum is certified by their overlapping enclosures.
+    @test_throws Indeterminate nearest(catalog(3),x->0,8;T=Enclosure)
     best = nearest(catalog(9))
     @test best.word=="LRLRRLRRL"
     @test best.rms≈.2064695 atol=1e-7
@@ -163,13 +168,14 @@ end
         @test p.audit.ties>0
         @test length(door_word(first(build(p))))==1993
     end
+    @test plan(7,1//2;n=1993).tall==Set([(0,-4)])
     @test at_length(268,1)==build(solid_plan(268))
     @test_throws ArgumentError plan(7,0.25)
     @test_throws ArgumentError plan(7;n=1991)
     @test_throws ArgumentError length_plan(50000;neighbors=true)
     @test_throws ArgumentError plan(7,x->0.1)
-    @test isnothing(refine(()->plan(7;n=3000);bits=16,maxbits=16).value)
-    r = refine(()->plan(7;n=3000);bits=16,maxbits=128)
+    @test isnothing(refine(()->plan(7;n=3000);bits=8,maxbits=8).value)
+    r = refine(()->plan(7;n=3000);bits=8,maxbits=128)
     @test length(r.attempts)>=2
     @test r.value.tall==plan(7;n=3000).tall
 end
@@ -189,8 +195,56 @@ end
         @test IA.diam(bounds.error)<=1e-6
         @test IA.inf(bounds.error)-2e-6<=t.worst<=IA.sup(bounds.error)+2e-6
     end
+    @test 1/8 in Doors.monotone_cuts((1//2,1//2),0.,.25)
+    # This interior maximum is missed by a sweep of endpoints alone.
+    a = place("LLRLRRLLR")
+    d = enclosing_disk(a)
+    coarse = bound_worst(a,d;tolerance=1//100)
+    fine = bound_worst(a,d;tolerance=1//10^6)
+    @test IA.inf(fine.error)>0.92
+    @test IA.sup(coarse.error)>=IA.inf(fine.error)
+    @test 132.65<estimate_worst(a,d).degrees<132.68
     a = place("LLRLRRLRLLRRLRLLRLRL")
     d = enclosing_disk(a)
     @test_throws Indeterminate bound_worst(a,d;maxboxes=1)
     @test IA.in_interval(121//125,bound_worst(a,d).error)
+end
+
+@testset "certify the shortest sufficient prefix" begin
+    verify = Doors.verify_prefix
+    I(a,b) = IA.interval(BigFloat,a,b)
+    scores = [I(4,6),I(3,5),I(0,1)]
+    # The third block is certainly out. The first two can swap. If the
+    # cheaper block finishes last, removing it might still suffice.
+    @test_throws Indeterminate verify(scores,[1,2,3],2,4,i->(4,8,8)[i])
+    threshold,_ = verify(scores,[1,2,3],2,3,i->(4,8,8)[i])
+    @test IA.bounds(threshold)==(0,1)
+    @test_throws Indeterminate verify(scores,[1,2,3],1,0,i->8)
+    # Stronger evidence that the cheap block comes earlier resolves it.
+    scores[1] = I(6,7)
+    @test !isnothing(verify(scores,[1,2,3],2,4,i->(4,8,8)[i]))
+    @test IA.bounds(first(verify(scores,[1,2,3],0,0,i->8)))==(6,7)
+    @test IA.bounds(first(verify(-scores,[3,2,1],3,0,i->8)))==(-7,-6)
+end
+
+@testset "two peaks and exact mirror ties" begin
+    S = Doors.RadicalScore
+    @test decide(S(8,2),S(2,0))==Equal
+    @test decide(S(8,2),S(3,0))==Less
+    @test decide(S(2,8),S(0,3))==Greater
+    # Squaring the two radicands separately would reverse this comparison.
+    @test decide(S(1,1//4),S(9//25,0))==Less
+    for n in (2500,5000,50000)
+        p = length_plan(n,two_peak;uniform=true)
+        @test p.audit.method==:exact && p.audit.ties>0
+        @test length(door_word(first(build(p))))==n
+        generic = refine(()->length_plan(n,x->two_peak(x);mean=1//2,uniform=true);
+                         bits=96,maxbits=96)
+        if n==50000
+            @test generic.value.tall==p.tall
+            @test IA.in_interval(IA.mid(p.threshold),generic.value.threshold)
+        else
+            @test isnothing(generic.value)
+        end
+    end
 end

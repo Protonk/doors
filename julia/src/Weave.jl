@@ -90,10 +90,36 @@ function target_value(target,x::T) where T
     g
 end
 
+# The two-peak example in UNIFORM.md is cos²(2πt). On a block ray
+# (x,y) that is x²/(x²+y²), even though the angle need not be rational.
+two_peak(t) = cospi(t+t)^2
+
+struct RadicalScore
+    d::Q
+    c::Q
+end
+Base.zero(::RadicalScore) = RadicalScore(0,0)
+lower(a::RadicalScore) = a
+
+# Compare sqrt(d)-sqrt(c) for two blocks by moving both negative
+# radicals across and squaring nonnegative sides. This leaves the sign
+# of r + sqrt(p) - sqrt(q). Arrange r >= 0 before squaring again.
+function radical_cmp(a,b)
+    r = a.d+b.c-b.d-a.c
+    r<0 && return -radical_cmp(b,a)
+    p,q = 4a.d*b.c,4b.d*a.c
+    excess = q-r^2-p
+    excess<0 ? 1 : sign(cmp(4r^2*p,excess^2))
+end
+Base.isless(a::RadicalScore,b::RadicalScore) = radical_cmp(a,b)<0
+decide(a::RadicalScore,b::RadicalScore) = (Less,Equal,Greater)[2+radical_cmp(a,b)]
+
 function margin(target,depth,x,y,T,uniform)
-    if target isa Exact
-        # Squaring preserves both the sign test and, for constant targets,
-        # the ordering. Keep every tie exact, even for uniform layouts.
+    if target===two_peak
+        g = big(x)^2//(big(x)^2+big(y)^2)
+        return uniform ? RadicalScore(depth,1-g) : g-depth
+    elseif target isa Exact
+        # For a constant target the squared distances alone give the order.
         return uniform ? depth-(1-Q(target)) : Q(target)-depth
     end
     g = target_value(target,turn(T,(x,y)))
@@ -101,13 +127,44 @@ function margin(target,depth,x,y,T,uniform)
     checked(uniform ? sqrt(d)-sqrt(one(T)-g) : g-d)
 end
 
-# Convert the exact uniform ranking key to the actual radial displacement.
-function shift(d,target,T,uniform)
-    if uniform && target isa Exact
-        t = 1-Q(target)
-        return iszero(d) ? zero(T) : number(T,d)/(sqrt(number(T,t+d))+sqrt(number(T,t)))
+function shift(score,target,T,uniform)
+    if uniform && (target isa Exact || target===two_peak)
+        d,c = target===two_peak ? (score.d,score.c) : (score+1-Q(target),1-Q(target))
+        return d==c ? zero(T) : number(T,d-c)/(sqrt(number(T,d))+sqrt(number(T,c)))
     end
-    number(T,d)
+    number(T,score)
+end
+
+# The proposed ordering inside either group is immaterial, with one
+# exception. If the final block could have been cheaper than or equal
+# to the trim, a shorter prefix might already have reached n.
+function verify_prefix(scores,perm,k,trim,cost)
+    chosen = @view perm[1:k]
+    excluded = @view perm[k+1:end]
+    # Descending scores, ascending input indices on ties. Compare the
+    # worst possible selected key with the best possible excluded key.
+    lo(i) = (IA.inf(checked(scores[i])),-i)
+    hi(i) = (IA.sup(checked(scores[i])),-i)
+    comparisons = 0
+    if !isempty(chosen) && !isempty(excluded)
+        comparisons += 1
+        minimum(lo,chosen)>maximum(hi,excluded) ||
+            throw(Indeterminate("block order unresolved across the cutoff"))
+    end
+    if !isempty(chosen)
+        last_possible = minimum(hi,chosen)
+        for i in chosen
+            cost(i)>trim && continue
+            comparisons += 1
+            lo(i)>last_possible ||
+                throw(Indeterminate("a cheaper last block could change the prefix"))
+        end
+    end
+    # The true extreme need not belong to the block sorted at the edge.
+    threshold = zero(Enclosure)
+    isempty(chosen) || (threshold=min(threshold,reduce(min,@view scores[chosen])))
+    isempty(excluded) || (threshold=max(threshold,reduce(max,@view scores[excluded])))
+    threshold,comparisons
 end
 
 """Layout at a fixed height. Pass a rational constant or a target function."""
@@ -118,7 +175,14 @@ function plan(b::Int,target=mitchell; n::Union{Int,Nothing}=nothing,uniform=fals
     target isa Exact && !(0<=target<=1) && throw(ArgumentError("target outside [0,1]"))
     target isa AbstractFloat && throw(ArgumentError("supply an exact constant"))
     keys = Grid[]
-    scores = (target isa Exact ? Q : T)[]
+    exact = target isa Exact || target===two_peak
+    scores = if target===two_peak && uniform
+        RadicalScore[]
+    elseif exact
+        Q[]
+    else
+        T[]
+    end
     for (j,l,r) in rows
         bottom,h = span(j,b,uniform)
         for x in l:4:r-1
@@ -143,27 +207,29 @@ function plan(b::Int,target=mitchell; n::Union{Int,Nothing}=nothing,uniform=fals
             compare(d,zero(d))!=Less && push!(tall,key)
         end
     else
-        # Lower endpoints propose an order only. Check each adjacent pair
-        # before using the permutation. Stable sorting preserves exact ties.
         perm = sortperm(scores,by=lower,rev=true)
-        for i in 2:length(perm)
-            compare(scores[perm[i-1]],scores[perm[i]])==Less && error("bad ordering")
+        cost(i) = 4*(last(span(first(keys[i]),b,uniform))-3)
+        size,k = low,0
+        while size<n
+            k += 1
+            size += cost(perm[k])
         end
-        size = low
-        for i in perm
-            if size>=n
-                threshold = max(threshold,shift(scores[i],target,T,uniform))
-                break
+        if !exact && T==Enclosure
+            threshold,comparisons = verify_prefix(scores,perm,k,size-n,cost)
+        else
+            for i in 2:length(perm)
+                compare(scores[perm[i-1]],scores[perm[i]])==Less && error("bad ordering")
             end
-            key = keys[i]
-            push!(tall,key)
-            size += 4*(last(span(first(key),b,uniform))-3)
-            if size>=n
-                threshold = min(zero(T),shift(scores[i],target,T,uniform))
+            if k>0
+                threshold = min(zero(T),shift(scores[perm[k]],target,T,uniform))
+            end
+            if k<length(perm)
+                threshold = max(threshold,shift(scores[perm[k+1]],target,T,uniform))
             end
         end
+        union!(tall,keys[perm[1:k]])
     end
-    method = target isa Exact ? :exact : T==Enclosure ? :interval : :estimate
+    method = exact ? :exact : T==Enclosure ? :interval : :estimate
     audit = (;method,comparisons,ties)
     Plan(b,n,uniform,tall,checked(threshold),audit)
 end
@@ -173,6 +239,8 @@ function default_height(n::Int,target=mitchell;mean=nothing,uniform=false,T=Encl
         if target===mitchell
             m = inv(log(number(T,2)))-one(T)
             μ = (number(T,1//2)-m)/(log2(one(T)+m)-m)
+        elseif target===two_peak
+            μ = number(T,1//2)
         elseif target isa Exact
             μ = number(T,target)
         else

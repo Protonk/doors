@@ -10,7 +10,7 @@ export Q, Disk, place, path, door_word, valid_runs, reversed, register, decision
        obstruction, Enclosure, Order, Less, Equal, Greater, Unresolved, decide,
        number, refine, certify, Indeterminate, radial_strip, profile, has_jump,
        closed_axis, boundary_profile, solid_plan, build, inner_radius2,
-       mitchell, cells, experiment, target_fit, groups, catalog, wins, nearest, layout, plan,
+       mitchell, two_peak, cells, experiment, target_fit, groups, catalog, wins, nearest, layout, plan,
        default_height, length_plan, at_length, estimate_worst, bound_worst
 
 include("Arithmetic.jl")

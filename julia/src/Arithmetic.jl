@@ -43,7 +43,7 @@ end
 lower(x::Enclosure) = IA.inf(checked(x))
 lower(x::Real) = checked(x)
 
-"""Retry a calculation from its original inputs. Use on a single thread."""
+"""Retry from the original inputs in a fresh dynamic precision scope."""
 function refine(f; bits=96, maxbits=768)
     2<=bits<=maxbits || throw(ArgumentError("invalid precision limits"))
     attempts = NamedTuple[]

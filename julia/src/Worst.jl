@@ -18,6 +18,20 @@ function arcs(p,T)
     ((cuts[i],cuts[i+1],p[i][2]) for i in eachindex(p))
 end
 
+# On each part both curves are monotone. Thickness is stationary
+# where tan⁴(2πt) = b/a when the coefficients have the same sign.
+function monotone_cuts(ab,lo::T,hi::T) where T
+    cuts = T[inv(log(T(2)))-1,1//4,1//2,3//4]
+    a,b = ab
+    if a*b>0
+        t = atan(sqrt(sqrt(T(b/a))))/tau(T)
+        append!(cuts,(t,T(1//2)-t,T(1//2)+t,1-t))
+    end
+    filter!(t->lo<t<hi,cuts)
+    pushfirst!(sort!(cuts),lo)
+    push!(cuts,hi)
+end
+
 """Estimate the supremum and a witness direction in degrees."""
 function estimate_worst(rooms,disk;T=Float64,tolerance=1//10^6)
     tol = number(T,tolerance)
@@ -25,15 +39,7 @@ function estimate_worst(rooms,disk;T=Float64,tolerance=1//10^6)
     best = maximum((abs(number(T,x)-mitchell(number(T,t))),number(T,t))
                    for (t,x) in axis_values(rooms,disk))
     for (lo,hi,ab) in arcs(boundary_profile(rooms,disk),T)
-        cuts = T[inv(log(T(2)))-1,1//4,1//2,3//4]
-        a,b = ab
-        if a*b>0
-            t = atan(sqrt(sqrt(T(b/a))))/tau(T)
-            append!(cuts,(t,T(1//2)-t,T(1//2)+t,1-t))
-        end
-        filter!(t->lo<t<hi,cuts)
-        pushfirst!(sort!(cuts),lo)
-        push!(cuts,hi)
+        cuts = monotone_cuts(ab,lo,hi)
         sample(t) = (t,thickness(ab,t),mitchell(t))
         points = sample.(cuts)
         stack = collect(zip(points,points[2:end]))
