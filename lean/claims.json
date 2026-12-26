@@ -53,9 +53,9 @@
     "id": "CAN-001",
     "title": "Bidirectional Cantor indistinguishability",
     "informal_source": "docs/CANTOR.md",
-    "status": "informal",
-    "declaration": null,
-    "source": null,
+    "status": "proved",
+    "declaration": "Doors.Cantor.forward",
+    "source": "Doors/Construction/CantorHistory.lean",
     "scope": "Complete forward and reverse reports agree across messages.",
     "assumptions": "Equal positive lengths.",
     "dependencies": [
@@ -68,9 +68,9 @@
     "id": "CAN-002",
     "title": "Recovery by omission",
     "informal_source": "docs/CANTOR.md",
-    "status": "informal",
-    "declaration": null,
-    "source": null,
+    "status": "proved",
+    "declaration": "Doors.Cantor.omission_identity",
+    "source": "Doors/Construction/CantorHistory.lean",
     "scope": "Read twice the center height minus two at visits 13+4j.",
     "assumptions": "Exclude room 1 from every appraisal.",
     "dependencies": [
@@ -134,6 +134,32 @@
     "implementation_correspondence": "obstruction in julia/src/Cantor.jl"
   },
   {
+    "id": "CAN-007",
+    "title": "Complete reverse history",
+    "informal_source": "docs/CANTOR.md",
+    "status": "proved",
+    "declaration": "Doors.Cantor.backward",
+    "source": "Doors/Construction/CantorHistory.lean",
+    "scope": "The disks in the original frame agree from the other end.",
+    "assumptions": "Messages of equal length.",
+    "dependencies": [
+      "CAN-001"
+    ],
+    "implementation_correspondence": "julia/test/runtests.jl"
+  },
+  {
+    "id": "CAN-008",
+    "title": "Legality of the detours",
+    "informal_source": "docs/CANTOR.md",
+    "status": "proved",
+    "declaration": "Doors.Cantor.legal",
+    "source": "Doors/Construction/CantorBlocks.lean",
+    "scope": "The word traverses disjoint rooms and two distinct gates.",
+    "assumptions": "Boolean message.",
+    "dependencies": [],
+    "implementation_correspondence": "message in julia/src/Cantor.jl"
+  },
+  {
     "id": "GEO-001",
     "title": "Uniqueness of the minimum disk",
     "informal_source": "docs/REVERSAL.md",
@@ -149,9 +175,9 @@
     "id": "GEO-002",
     "title": "Horizontal interpolation slack",
     "informal_source": "docs/RECOVERY.md",
-    "status": "informal",
-    "declaration": null,
-    "source": null,
+    "status": "proved",
+    "declaration": "Doors.interpolation_slack",
+    "source": "Doors/Geometry/Slack.lean",
     "scope": "Saving z(W−z) in squared distance.",
     "assumptions": "Fixed height, 0 ≤ z ≤ W.",
     "dependencies": [],
@@ -192,6 +218,30 @@
     "assumptions": "Nonempty list in the stated band.",
     "dependencies": [],
     "implementation_correspondence": "Used for later prefixes."
+  },
+  {
+    "id": "GEO-006",
+    "title": "Boundary support certificate",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.support_minimum",
+    "source": "Doors/Geometry/Support.lean",
+    "scope": "A covered disk is minimal if its center lies in the convex hull of boundary witnesses.",
+    "assumptions": "All witnesses lie in the closed squares.",
+    "dependencies": [],
+    "implementation_correspondence": "supports in julia/src/Disk.jl"
+  },
+  {
+    "id": "GEO-007",
+    "title": "Closed squares and corners",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.covers_iff_closed",
+    "source": "Doors/Geometry/Support.lean",
+    "scope": "Testing corners suffices for the whole square.",
+    "assumptions": "Real centers and grid rooms.",
+    "dependencies": [],
+    "implementation_correspondence": "julia/src/Disk.jl"
   },
   {
     "id": "REC-001",
