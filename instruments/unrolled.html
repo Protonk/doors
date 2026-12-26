@@ -5,14 +5,35 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080e23">
 <title>Unrolled · Doors</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
 <style>
 html,body,canvas{margin:0;width:100%;height:100%;display:block;overflow:hidden;background:#080e23}
 canvas{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 canvas:active{cursor:grabbing}
+aside{position:fixed;right:calc(7px + env(safe-area-inset-right));bottom:calc(6px + env(safe-area-inset-bottom));display:flex;color:#fafaff;font:15px/1.42 system-ui,sans-serif}
+button{display:grid;place-items:center;width:44px;height:44px;border:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation}
+button svg{box-sizing:border-box;width:30px;height:30px;padding:5px;background:#080e23db;border:1px solid #ffffff59;border-radius:50%;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+button:focus-visible svg,button:active svg,button[aria-expanded=true] svg{color:#72fcec;border-color:currentColor}
+@media(hover:hover){button:hover svg{color:#72fcec;border-color:currentColor}}
+#about{position:absolute;bottom:50px;right:7px;width:min(248px,66vw);padding:15px 18px;background:#080e23f7;border:1px solid #ffffff40;border-radius:14px;box-shadow:0 6px 24px #05091b55}
+#about a{display:inline-block;margin-top:8px;color:#74fff0;text-decoration:none}
+#about a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 <canvas aria-label="Unrolled disk. Draw the gold curve to shape the bands. Turquoise tracks their total thickness. Flick the strip to spin. Arrow keys move and shape the waves. Space holds the motion." tabindex="0"></canvas>
+<aside>
+  <button id="reset" aria-label="Reset" title="Reset">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 6"/></svg>
+  </button>
+  <button id="info" aria-label="What's this?" title="What's this?" aria-controls="about" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8a3.5 3.5 0 1 1 5.2 3.1Q12 12 12 14M12 18h.01" stroke-width="2.4"/></svg>
+  </button>
+  <div id="about" hidden>Doors uses walks through square rooms to ask how much of a computation can disappear from a correct answer.<br>
+    <a href="https://github.com/Protonk/doors" target="_blank" rel="noopener">Doors on GitHub ↗</a>
+  </div>
+</aside>
 <script type="application/json" id="data">{{data}}</script>
 <script>
 'use strict';

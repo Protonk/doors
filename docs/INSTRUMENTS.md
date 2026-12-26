@@ -13,14 +13,18 @@ reader receives only the specified reports.
 ## Unrolled
 
 [Play the installation](https://protonk.github.io/doors/) or open
-[index.html](index.html) offline. The page itself has no labels or menus.
-Tap to send a pair of lights through the walk. Drag across the short
-dimension to grow or shorten the blocks. Drag along the strip to turn
-the disk under the cut, or draw directly on the curves to reshape it.
-The field drifts back into motion after
-twelve seconds of rest. Arrow keys turn and shape it, and Space holds
-or resumes the idle animation. With reduced motion the field stays put
-between gestures and the lights respond to touch.
+[index.html](index.html) offline. Tap to shape the walk and send a pair
+of lights through it. Drag along the strip to spin it. Tap the moving
+strip to catch a toss. Drag across the strip or draw directly on the
+curves to reshape the walk. You can continue the stroke between views.
+
+After four seconds of rest, the drawing gradually rejoins the wave.
+Arrow keys turn or shape it. Space holds or resumes the idle animation
+when the canvas has focus. With reduced motion the field stays put
+between gestures and the lights respond to touch. The two corner buttons
+restore the opening state and show a short introduction with a link to
+the repository. The [gesture checks](../tests/gestures.js) exercise both
+screen orientations through the JavaScript tests below.
 
 This is the microscope's height-7 construction with a moving target.
 The brush updates a periodic profile on 128 diamond knots, each rounded

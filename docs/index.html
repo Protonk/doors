@@ -5,14 +5,35 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080e23">
 <title>Unrolled · Doors</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
 <style>
 html,body,canvas{margin:0;width:100%;height:100%;display:block;overflow:hidden;background:#080e23}
 canvas{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 canvas:active{cursor:grabbing}
+aside{position:fixed;right:calc(7px + env(safe-area-inset-right));bottom:calc(6px + env(safe-area-inset-bottom));display:flex;color:#fafaff;font:15px/1.42 system-ui,sans-serif}
+button{display:grid;place-items:center;width:44px;height:44px;border:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation}
+button svg{box-sizing:border-box;width:30px;height:30px;padding:5px;background:#080e23db;border:1px solid #ffffff59;border-radius:50%;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+button:focus-visible svg,button:active svg,button[aria-expanded=true] svg{color:#72fcec;border-color:currentColor}
+@media(hover:hover){button:hover svg{color:#72fcec;border-color:currentColor}}
+#about{position:absolute;bottom:50px;right:7px;width:min(248px,66vw);padding:15px 18px;background:#080e23f7;border:1px solid #ffffff40;border-radius:14px;box-shadow:0 6px 24px #05091b55}
+#about a{display:inline-block;margin-top:8px;color:#74fff0;text-decoration:none}
+#about a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 <canvas aria-label="Unrolled disk. Draw the gold curve to shape the bands. Turquoise tracks their total thickness. Flick the strip to spin. Arrow keys move and shape the waves. Space holds the motion." tabindex="0"></canvas>
+<aside>
+  <button id="reset" aria-label="Reset" title="Reset">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 6"/></svg>
+  </button>
+  <button id="info" aria-label="What's this?" title="What's this?" aria-controls="about" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8a3.5 3.5 0 1 1 5.2 3.1Q12 12 12 14M12 18h.01" stroke-width="2.4"/></svg>
+  </button>
+  <div id="about" hidden>Doors uses walks through square rooms to ask how much of a computation can disappear from a correct answer.<br>
+    <a href="https://github.com/Protonk/doors" target="_blank" rel="noopener">Doors on GitHub ↗</a>
+  </div>
+</aside>
 <script type="application/json" id="data">{"b":7,"rows":[[-6,-12,28],[-5,-28,36],[-4,-36,40],[-3,-40,44],[-2,-44,48],[-1,-48,52],[0,-52,52],[1,-52,44],[2,-44,40],[3,-40,36],[4,-36,28],[5,-28,12]],"r4":11833,"low":1992,"high":5672}</script>
 <script>
 'use strict';
@@ -174,12 +195,16 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const knots=turns.map(t=>wave(t,0));
 let walk=walkAt(knots),width,height,portrait,map,light,dark,frame;
 let extent,chart,pigment,measured,target;
-let phase=.06,clock=0,last=0,buildTime=-1,drift=.009,velocity=0,rest=0;
+let phase=.06,clock=0,last=0,buildTime=0,drift=.009,velocity=0;
+let sincePaint=Infinity,sinceTouch=Infinity;
 let request=0,held=false,dirty=true;
-const active=new Map(),lights=Array.from({length:5},(_,i)=>({
-  index:(.078+i*.203)*walk.route.length,dir:1,speed:33+3*i,age:null
-}));
-let sparks=[],falling=[];
+function openingLights(){
+  return Array.from({length:5},(_,i)=>({
+    index:(.078+i*.203)*walk.route.length,dir:1,speed:33+3*i,age:null
+  }));
+}
+const active=new Map();
+let lights=openingLights(),sparks=[],falling=[];
 const colors=[
   [79,52,167],[135,68,192],[224,65,139],[252,86,92],[255,148,65],[255,213,104],
   [67,224,196],[19,193,201],[26,145,207],[69,98,214],[137,82,206],[235,82,152]
@@ -190,6 +215,7 @@ function pack(r,g,b){
 // The chart never changes, only its cut and the set of occupied squares.
 // Cache the inverse map once per viewport, including the pigment of each room.
 function resize(){
+  cancelTouches();
   const w=innerWidth,h=innerHeight;
   const d=Math.min(2,devicePixelRatio||1,Math.sqrt(2350000/(w*h)));
   portrait=h>w;
@@ -329,7 +355,7 @@ function pulse(i,step,fade){
 }
 function touchLight(p){
   const x=wrap(p.t-phase)*width,i=Math.floor(p.t*width);
-  const top=height*target[i],a=curveY(target[i]),b=curveY(measured[i]);
+  const top=height*(p.curve?target[i]:p.r),a=curveY(target[i]),b=curveY(measured[i]);
   const size=clamp(extent/620,1,3.6);
   // The same angular slice, before and after closing up the empty spaces.
   ctx.fillStyle='rgba(255,235,181,.16)';
@@ -380,22 +406,28 @@ function render(){
     at(wrap(spark.t-phase)*width,spark.r*height,height*(.09+.12*spark.age),power);
   }
   for(const p of falling)settle(p);
-  for(const p of active.values())touchLight(p);
+  for(const p of active.values())if(!p.dismiss)touchLight(p.point);
   ctx.restore();
 }
+function automatic(){return !reduced.matches&&!held}
+function ease(t){t=clamp(t);return t*t*(3-2*t)}
 function tick(now){
   request=0;
   const dt=last?clamp((now-last)*.001,0,.05):0;last=now;
   // Reduced motion leaves the whole field still. Only deliberate touches
   // send light along the walk, with no momentum after a drag.
-  const idle=!reduced.matches&&!held;
+  const idle=automatic();
+  if(idle&&active.size)velocity*=Math.exp(-dt*1.15);
   if(idle&&!active.size){
-    clock+=dt;
-    rest=Math.max(0,rest-dt);
-    velocity*=Math.exp(-dt*1.9);
-    phase=wrap(phase+(velocity+drift*clamp(1-rest/4))*dt);
-    if(!rest&&clock-buildTime>.056){
-      const step=clamp((clock-buildTime)*2.6,0,.15);
+    clock+=dt;sincePaint+=dt;sinceTouch+=dt;
+    // Integrate the coast over time. A toss leaves the drift going its way.
+    const nextSpeed=velocity*Math.exp(-dt*1.15);
+    phase=wrap(phase+(velocity-nextSpeed)/1.15+drift*ease(sinceTouch/2)*dt);
+    velocity=nextSpeed;
+    // Ease the visitor's drawing back into the wave independently of spin.
+    if(sincePaint>4&&clock-buildTime>=.05){
+      const rate=2.6*ease((sincePaint-4)/6);
+      const step=1-Math.exp(-rate*Math.min(.1,clock-buildTime));
       for(let i=0;i<count;i++)knots[i]+=step*(wave(turns[i],clock)-knots[i]);
       dirty=true;
     }
@@ -406,6 +438,8 @@ function tick(now){
     for(const dir of [-1,1])lights.push({index,dir,speed:84,age:0});
     p.fresh=false;
   }
+  // Bound the transient trails even when several hands are drawing.
+  if(lights.length>23)lights.splice(5,lights.length-23);
   for(let i=lights.length-1;i>=0;i--){
     const p=lights[i];
     if(!idle&&p.age===null)continue;
@@ -422,73 +456,176 @@ function tick(now){
   if(idle||sparks.length||active.size||lights.length>5||falling.length)wake();
 }
 function wake(){if(!request)request=requestAnimationFrame(tick)}
-function position(e,origin){
+function position(e){
   const rect=screenCanvas.getBoundingClientRect();
   const x=clamp((e.clientX-rect.left)/rect.width),y=clamp((e.clientY-rect.top)/rect.height);
-  const u=portrait?y:x;
-  const v=(portrait?1-x:y)*extent,curve=origin?origin.curve:v>=height;
-  return {u,t:wrap(phase+u),curve,r:depthAt(chart,v,curve),time:e.timeStamp};
+  const u=portrait?y:x,v=(portrait?1-x:y)*extent,curve=v>=height;
+  return {u,v,t:wrap(phase+u),curve,r:depthAt(chart,v,curve),time:e.timeStamp,
+          along:u*(portrait?rect.height:rect.width),across:v/extent*(portrait?rect.width:rect.height)};
 }
 function strike(p){
-  sparks.push({...p,age:0,fresh:true});
+  sparks.push({t:p.t,r:p.r,age:0,fresh:true});
   if(sparks.length>14)sparks.shift();
 }
-function touch(e,first){
-  const q=active.get(e.pointerId);
-  if(!first&&!q)return;
-  const p=position(e,q);
-  if(first){
-    screenCanvas.setPointerCapture(e.pointerId);velocity=0;
-    paint(knots,p.t,p.r,.095);dirty=true;
-    p.begin=p.u;p.depth=p.r;
-    strike(p);p.spark=p.time;p.speed=0;
-  }else{
-    p.begin=q.begin;p.depth=q.depth;p.mode=q.mode;
-    const a=Math.abs(p.u-p.begin)*width,b=Math.abs(p.r-p.depth)*height;
-    if(!p.mode&&a+b>6)p.mode=!p.curve&&a>1.5*b&&active.size===1?'spin':'paint';
-    if(p.mode==='spin'&&active.size===1){
-      const dx=p.u-q.u;
-      phase=wrap(phase-dx);p.t=q.t;
-      p.speed=.45*q.speed-.55*dx*1000/Math.max(8,p.time-q.time);
-    }else{
-      const dx=separation(p.t,q.t),steps=Math.max(1,Math.ceil(Math.abs(dx)*count));
-      for(let j=1;j<=steps;j++)paint(knots,q.t+dx*j/steps,q.r+(p.r-q.r)*j/steps,.06);
-      p.speed=0;dirty=true;
-    }
-    p.spark=q.spark;
-    if(p.time-q.spark>108){strike(p);p.spark=p.time}
+function dab(p){
+  paint(knots,p.t,p.r,.095);
+  sincePaint=0;dirty=true;
+}
+// Both views reach depth one at their shared edge. Interpolate up to it
+// and back down even when there are no pointer events near the crossing.
+function stroke(a,b,turnsMoved){
+  function segment(t,dx,r0,r1){
+    const steps=Math.max(1,Math.ceil(Math.abs(dx)*count));
+    for(let j=1;j<=steps;j++)paint(knots,t+dx*j/steps,r0+(r1-r0)*j/steps,.06);
   }
-  active.set(e.pointerId,p);rest=12;wake();
+  if(a.curve===b.curve)segment(a.t,turnsMoved,a.r,b.r);
+  else{
+    const first=turnsMoved*(height-a.v)/(b.v-a.v);
+    segment(a.t,first,a.r,1);
+    segment(a.t+first,turnsMoved-first,1,b.r);
+  }
+  sincePaint=0;dirty=true;
+}
+function spin(owner,p,dx){
+  phase=wrap(phase-dx);p.t=wrap(phase+p.u);
+  // A second hand can keep drawing on the moving strip.
+  for(const other of active.values()){
+    if(other===owner)continue;
+    const point=other.point;
+    if(other.mode==='paint')stroke(point,point,-dx);
+    if(!other.mode)other.tap=false;
+    if(!other.mode&&other.origin!==point)other.origin.t=wrap(other.origin.t-dx);
+    point.t=wrap(point.t-dx);
+  }
+}
+function begin(e){
+  if(e.button!==0)return;
+  screenCanvas.setPointerCapture(e.pointerId);
+  const point=position(e),dismiss=!about.hidden;
+  const catching=!point.curve&&Math.abs(velocity)>.05;
+  explain(false);velocity=0;
+  const tap=!dismiss&&!catching;
+  const mode=tap&&point.curve?'paint':null;
+  const gesture={point,origin:point,mode,tap,dismiss,trail:[point],spark:point.time};
+  active.set(e.pointerId,gesture);
+  if(mode)dab(point);
+  if(!dismiss)strike(point);
+  wake();
+}
+function move(e){
+  const g=active.get(e.pointerId);
+  if(!g)return;
+  const p=position(e),q=g.point;
+  if(p.u===q.u&&p.v===q.v)return;
+  const rotating=()=>[...active.values()].some(other=>other!==g&&other.mode==='spin');
+  if(g.mode==='follow'&&!rotating()){
+    // The leading hand lifted. Follow the remaining finger from here.
+    g.mode='spin';g.trail=[q];velocity=0;
+  }
+  if(g.mode==='spin'&&p.time-q.time>200){
+    // A deliberate pause lets a visitor pull across the strip without
+    // lifting. Keep direction locked during the arc of an ordinary flick.
+    g.mode=null;g.origin=q;g.tap=false;g.trail=[q];
+  }
+  g.trail.push(p);
+  while(g.trail.length>2&&p.time-g.trail[0].time>90)g.trail.shift();
+  // Decide in CSS pixels. A thumb wobble is a tap, and the first few
+  // pixels of a toss must never leave a dent in the drawing.
+  if(!g.mode){
+    const a=Math.abs(p.along-g.origin.along),b=Math.abs(p.across-g.origin.across);
+    const canSpin=!g.origin.curve;
+    if(Math.hypot(a,b)<9||(canSpin&&a>b&&a<1.5*b&&a<16)){
+      g.point=p;return;
+    }
+    g.mode=canSpin&&a>1.5*b?'spin':'paint';
+    // Two fingers sliding together still move the strip only once.
+    if(g.mode==='spin'&&rotating())g.mode='follow';
+    g.dismiss=false;
+    if(g.mode==='paint'){
+      dab(g.origin);stroke(g.origin,p,p.u-g.origin.u);
+    }else if(g.mode==='spin')spin(g,p,p.u-g.origin.u);
+  }else if(g.mode==='spin'){
+    spin(g,p,p.u-q.u);
+  }else if(g.mode==='paint')stroke(q,p,p.u-q.u);
+  if(p.time-g.spark>108){strike(p);g.spark=p.time}
+  g.point=p;wake();
 }
 function release(e){
-  const p=active.get(e.pointerId);if(!p)return;
-  if(active.size>1||e.type!=='pointerup'||e.timeStamp-p.time>100)velocity=0;
-  else velocity=clamp(p.speed,-1.2,1.2)*.62;
-  if(e.type==='pointerup'&&p.mode!=='spin'){
-    falling.push({t:p.t,age:reduced.matches ? .78 : 0});
-    if(falling.length>6)falling.shift();
+  const g=active.get(e.pointerId);
+  if(!g)return;
+  if(e.type==='pointerup'){
+    move(e);
+    const p=g.point;
+    if(g.mode==='spin'&&automatic()&&![...active.values()].some(other=>other.mode==='paint')){
+      const first=g.trail[0],dt=e.timeStamp-first.time;
+      if(dt>0&&e.timeStamp-p.time<85){
+        velocity=clamp((first.u-p.u)*1000/Math.max(16,dt),-1.65,1.65);
+        if(Math.abs(velocity)>.05)drift=Math.sign(velocity)*.009;
+      }
+    }
+    if(!g.mode&&g.tap)dab(g.origin);
+    if(g.mode==='paint'||(!g.mode&&g.tap)){
+      falling.push({t:g.mode?p.t:g.origin.t,age:reduced.matches ? .78 : 0});
+      if(falling.length>6)falling.shift();
+    }
   }
-  active.delete(e.pointerId);wake();
+  active.delete(e.pointerId);sinceTouch=0;wake();
 }
-screenCanvas.onpointerdown=e=>{if(e.button===0)touch(e,true)};
-screenCanvas.onpointermove=e=>touch(e,false);
+screenCanvas.onpointerdown=begin;
+screenCanvas.onpointermove=move;
 screenCanvas.onpointerup=screenCanvas.onpointercancel=screenCanvas.onlostpointercapture=release;
 screenCanvas.oncontextmenu=e=>e.preventDefault();
+const info=document.getElementById('info'),about=document.getElementById('about');
+function explain(open){
+  about.hidden=!open;
+  info.setAttribute('aria-expanded',String(open));
+}
+info.onclick=()=>explain(about.hidden);
+function cancelTouches(){
+  for(const id of active.keys())if(screenCanvas.hasPointerCapture(id))screenCanvas.releasePointerCapture(id);
+  active.clear();velocity=0;wake();
+}
+const resetButton=document.getElementById('reset');
+resetButton.onclick=()=>{
+  cancelTouches();explain(false);
+  phase=.06;clock=last=buildTime=0;drift=.009;held=false;
+  sincePaint=sinceTouch=Infinity;
+  turns.forEach((t,i)=>knots[i]=wave(t,0));
+  walk=walkAt(knots);lights=openingLights();sparks=[];falling=[];
+  weave(true);render();wake();
+};
+// A second touch need not generate a click while the first holds the strip.
+resetButton.onpointerup=e=>{
+  if(e.pointerType==='touch'&&!e.isPrimary&&resetButton.contains(document.elementFromPoint(e.clientX,e.clientY))){
+    resetButton.click();
+  }
+};
+window.addEventListener('blur',cancelTouches);
 window.addEventListener('keydown',e=>{
-  if(e.key===' '){held=!held;velocity=0}
+  if(e.key==='Escape'&&!about.hidden){explain(false);info.focus();return}
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.key===' '){
+    if(e.target.closest?.('button,a'))return;
+    if(!e.repeat)held=!held;
+    velocity=0;
+  }
   else if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
     const dx=Number(e.key==='ArrowRight')-Number(e.key==='ArrowLeft');
     const dy=Number(e.key==='ArrowDown')-Number(e.key==='ArrowUp');
+    velocity=0;sinceTouch=0;
     phase=wrap(phase+(portrait?dy:dx)/64);
-    const t=wrap(phase+.5),i=Math.round(count*diamond(Math.cos(t*tau),Math.sin(t*tau)))%count;
-    const r=clamp(knots[i]+(portrait?-dx:dy)*.1);
-    paint(knots,t,r,.095);strike({t,r});rest=12;dirty=true;
+    const delta=portrait?-dx:dy;
+    if(delta){
+      const t=wrap(phase+.5),i=Math.round(count*diamond(Math.cos(t*tau),Math.sin(t*tau)))%count;
+      const point={t,r:clamp(knots[i]+delta*.1)};
+      dab(point);strike(point);
+    }
   }else return;
   e.preventDefault();wake();
 });
 let resizeTimer;
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(resize,90)});
-reduced.addEventListener('change',wake);
+reduced.addEventListener('change',()=>{velocity=0;wake()});
 resize();
 
 </script>

@@ -1,12 +1,54 @@
 // From the repo root with jsc or node. Test the actual embedded model & data.
 function assert(ok,label){if(!ok)throw new Error(label)}
+function readText(path){
+  return typeof readFile==='function'?readFile(path):require('fs').readFileSync(path,'utf8');
+}
 function loadModel(name,test){
   const path=name==='unrolled'?'docs/index.html':'docs/figures/'+name+'.html';
-  const html=typeof readFile==='function'?readFile(path):require('fs').readFileSync(path,'utf8');
+  const html=readText(path);
   const data=JSON.parse(html.split('id="data">')[1].split('</script>')[0]);
   const script=html.split('/* model */')[1].split('/* controls */')[0];
   new Function('data','assert',script+'\n('+test.toString()+')(data)')(data,assert);
 }
+// Run the same synthetic gestures as in WebKit. Stand in for the DOM and
+// rasterizer only. Use the shipped event handlers and a controlled clock.
+function exercisePage(width,height,reduced){
+  const html=readText('docs/index.html');
+  const script=html.split('<script>')[1].split('</script>')[0];
+  const noop=()=>{};
+  const context=new Proxy({
+    createImageData:(w,h)=>({data:new Uint8ClampedArray(4*w*h)}),
+    createRadialGradient:()=>({addColorStop:noop})
+  },{get:(obj,name)=>obj[name]||noop});
+  const canvas={getContext:()=>context,hasPointerCapture:()=>false,
+    getBoundingClientRect:()=>({left:0,top:0,width,height})};
+  const elements={data:{textContent:html.split('id="data">')[1].split('</script>')[0]}};
+  for(const id of ['info','about','reset']){
+    elements[id]={hidden:id==='about',click(){this.onclick()},setAttribute:noop};
+  }
+  const doc={querySelector:()=>canvas,createElement:()=>({getContext:()=>context}),getElementById:id=>elements[id]};
+  const handlers={};
+  const page=new Function('window','document','innerWidth','innerHeight','devicePixelRatio',
+    'matchMedia','requestAnimationFrame','assert','handlers',
+    script+';\n'+readText('tests/gestures.js')+';\n('+checkReturn.toString()+')()');
+  page({addEventListener:(name,handler)=>handlers[name]=handler},doc,width,height,2,
+    ()=>({matches:reduced,addEventListener:noop}),()=>1,assert,handlers);
+}
+function checkReturn(){
+  const original=knots.join();
+  handlers.keydown({key:portrait?'ArrowDown':'ArrowRight',target:resetButton,preventDefault(){}});
+  assert(knots.join()===original&&phase!==.06,'an arrow turn changed the drawing');
+  dab({t:.2,r:.05});
+  const edited=knots.slice();
+  tick(1);
+  for(let i=1;i<=80;i++)tick(1+50*i);
+  assert(knots.join()===edited.join(),'lost the drawing too soon');
+  for(let i=81;i<=100;i++)tick(1+50*i);
+  const delta=Math.max(...knots.map((v,i)=>Math.abs(v-edited[i])));
+  assert(reduced.matches?delta===0:delta>0&&delta<.1,'abrupt or missing return');
+}
+exercisePage(640,360,false);
+exercisePage(320,640,true);
 loadModel('unrolled',function(data){
   const flat=value=>Array(count).fill(value);
   assert(walkAt(flat(0)).route.length===data.low,'all short');
