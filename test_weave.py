@@ -1,6 +1,11 @@
+from fractions import Fraction
+from math import pi
 import unittest
 
 from doors import place
+from fit import cells, score
+from search import chords, mitchell
+from thickness import boundary_profile
 from weave import at_length, counts, layout, weave, word
 
 
@@ -35,6 +40,14 @@ class WeaveTests(unittest.TestCase):
             rooms, r2 = at_length(n)
             self.assertEqual(len(rooms), n)
             self.check_walk(rooms, r2)
+
+    def test_target_profile(self):
+        rooms, r2 = weave(11)
+        p = boundary_profile(rooms, (Fraction(-1, 2), 0), r2)
+        rows = cells(p, 1024)
+        self.assertAlmostEqual(sum(c.mean for c in rows)/1024, len(rooms)/(pi*r2))
+        self.assertAlmostEqual(score(rows, chords(mitchell, 1024)).rms, .154848592)
+        self.assertEqual(p[0][1], (Fraction(31748, 63945), 0))
 
     def test_invalid_sizes(self):
         for b in (5, 8):

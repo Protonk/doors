@@ -105,7 +105,10 @@ The two coefficients are rational because all offsets and R² are rational.
 each rule change. This gives a finite catalog at each length. For example,
 the 68 eight-room strings give 25 distinct thickness functions with the
 cut fixed. The form above is necessary. Which coefficient sequences a
-valid walk can realize at arbitrary lengths remains open.
+valid walk can realize exactly at arbitrary lengths remains open.
+For approximation, [the large-walk construction](LIMIT.md) shows that
+all continuous periodic functions taking values in [0,1] lie in the RMS
+closure of these profiles.
 
 [fit.py](fit.py) cuts each rule at the fitting grid and integrates f,
 t f and f² analytically in floating point, where t runs from 0 to 1

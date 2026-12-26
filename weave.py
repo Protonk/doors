@@ -1,7 +1,7 @@
 """Draw a radial target using one alternating horizontal/vertical walk."""
 
 from fractions import Fraction
-from math import atan2, isqrt, log, log2, tau
+from math import atan2, isqrt, log, log2, pi, tau
 
 from search import mitchell
 
@@ -100,12 +100,22 @@ def at_length(n, target=mitchell, mean=None):
         mean = (1.5 - 1/log(2)) / (log2(1+m) - m)
     if not 0 < mean <= 1:
         raise ValueError("mean must be in (0, 1]")
+    best = None
     b = 7
-    while mean * counts(b, layout(b)[1])[1] < n:
-        if counts(b+2, layout(b+2)[1])[0] > n:
+    while True:
+        r2, rows = layout(b)
+        low, high, _ = counts(b, rows)
+        if low > n:
             break
+        if n <= high:
+            candidate = (abs(n - mean*pi*r2), b)
+            if best is not None and candidate >= best:
+                break
+            best = candidate
         b += 2
-    return weave(b, target, n)
+    if best is None:
+        raise ValueError("no slab height fits this length")
+    return weave(best[1], target, n)
 
 
 def word(rooms):

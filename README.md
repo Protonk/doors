@@ -11,6 +11,7 @@ python3 unroll.py                # Unroll the same run
 python3 compare.py 8 11          # Compare all valid runs at each length
 python3 approximate.py           # Fit the occupied thickness and plot the errors
 python3 search.py                # Compare fits and find a walk for a target curve
+python3 convergence.py           # Construct large walks and plot their RMS errors
 python3 -m unittest -v
 ```
 
@@ -20,6 +21,11 @@ commands accept a room count and seed, e.g. `python3 unroll.py 8 --seed 14`.
 For the approximation experiment, see [What is the strip correcting?](APPROXIMATION.md).
 It covers the simplest baseline, where the error goes, and a reverse search
 for a run that follows a given function.
+
+**Is there a positive error floor?** For angular RMS, no. See
+[the construction and bounds](LIMIT.md) and open `run-convergence.svg`
+after running the command above. The construction approximates every
+continuous periodic target in [0,1] as the room count grows.
 
 ## First comparison
 
