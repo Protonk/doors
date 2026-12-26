@@ -1,8 +1,9 @@
 """Self-avoiding runs through rooms with left and right doors."""
 
 import argparse
+from fractions import Fraction
 from itertools import product
-from math import dist, pi
+from math import pi, sqrt
 from pathlib import Path
 from random import Random
 
@@ -59,27 +60,40 @@ def circumcenter(a, b, c):
     )
 
 
-def diameter(rooms):
-    """A disk contains a square exactly when it contains all four corners."""
-    offsets = list(product((-0.5, 0.5), repeat=2))
-    corners = list(dict.fromkeys((x + dx, y + dy) for x, y in rooms for dx, dy in offsets))
-    center, radius = corners[0], 0
+def corners(rooms):
+    offsets = list(product((Fraction(-1, 2), Fraction(1, 2)), repeat=2))
+    return list(dict.fromkeys((x + dx, y + dy) for x, y in rooms for dx, dy in offsets))
+
+
+def squared_distance(a, b):
+    return (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2
+
+
+def enclosing_circle(rooms):
+    """Exact center and squared radius of the smallest disk containing all corners."""
+    points = corners(rooms)
+    center, r2 = points[0], 0
     # Each outside point must lie on the new boundary. Recheck earlier
-    # corners with that point fixed, until up to three points fix the circle.
-    for i, a in enumerate(corners):
-        if dist(center, a) <= radius + 1e-12:
+    # points with that point fixed, until up to three points fix the circle.
+    for i, a in enumerate(points):
+        if squared_distance(center, a) <= r2:
             continue
-        center, radius = a, 0
-        for j, b in enumerate(corners[:i]):
-            if dist(center, b) <= radius + 1e-12:
+        center, r2 = a, 0
+        for j, b in enumerate(points[:i]):
+            if squared_distance(center, b) <= r2:
                 continue
             center = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
-            radius = dist(center, a)
-            for c in corners[:j]:
-                if dist(center, c) > radius + 1e-12:
+            r2 = squared_distance(center, a)
+            for c in points[:j]:
+                if squared_distance(center, c) > r2:
                     center = circumcenter(a, b, c)
-                    radius = dist(center, a)
-    return 2 * radius
+                    r2 = squared_distance(center, a)
+    return center, r2
+
+
+def diameter(rooms):
+    _, r2 = enclosing_circle(rooms)
+    return 2 * sqrt(r2)
 
 
 def measure(rooms):
