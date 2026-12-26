@@ -1,6 +1,6 @@
 # One flag per arrival
 
-**Theorem.** For every N ≥ 1 there are 2ᴺ legal walks of 44N + 30 rooms
+**Theorem** ([REC-000](FORMALIZATION.md)). For every N ≥ 1 there are 2ᴺ legal walks of 44N + 30 rooms
 with identical complete forward disk histories and identical complete
 reverse disk histories. One flag per forward arrival recovers all N bits.
 In fact the flag records differ **only** at visits
@@ -160,7 +160,8 @@ an outside center toward that interval reduces all farthest distances.
 
 **Forward, after the join.** The next room is (h+1,1). From here on,
 take the minimum disk of the common rooms alone. It contains (0,1)
-and (h+1,1). At h−1 and h the horizontal saving is at least h+1 ≥ 15.
+and (h+1,1). At h−1 and h the respective savings are 2(h−1) and h.
+Both are at least 14.
 For −2 ≤ v ≤ 7 the cost of moving to either 0 or 2 is at most 14.
 Both versions of the variable rooms fit. Adding them cannot change
 the disk. This argument does not require successive disks to be nested.

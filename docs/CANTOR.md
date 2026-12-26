@@ -100,11 +100,12 @@ is 1 if the current row already includes x = 2, otherwise ½.
 For the first case the bounding rectangle has opposite occupied corners
 at bottom left and top right. In the second case use the two-column
 rectangle. The top has at least one square with an opposite bottom
-corner. If earlier rows reached x = 2, those extra corners have at
-most two more units of squared horizontal distance. Moving one row
-in from either vertical extreme saves y units of squared vertical
-distance. Such extras first matter at y ≥ 3. This proves containment
-and the forcing diameters at every step.
+corner. For an earlier square at x = 2 the farthest horizontal
+distance from the center goes from 1 to 2, a cost of **three** squared
+units. That square lies at least one row in from both vertical extremes,
+saving at least y squared units vertically. If row 1 reaches x = 2,
+row 2 starts there, so the first narrow top above such a square has
+y ≥ 3. This proves containment and the forcing diameters at every step.
 
 After the initial move to ½, each block with aⱼ = 2 takes the center
 to 1 and back to ½ on entering the following odd row. The last row
