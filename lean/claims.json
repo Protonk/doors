@@ -222,6 +222,49 @@
     "implementation_correspondence": "Compare julia/src/Diagnostics.jl"
   },
   {
+    "id": "ARI-018",
+    "title": "The older detour experiment uses actual minimum disk reports",
+    "informal_source": "docs/DIAGNOSTICS.md",
+    "status": "proved",
+    "declaration": "Doors.Cantor.detour_input",
+    "source": "Doors/Observation/Detour.lean",
+    "scope": "The older detour experiment uses actual minimum disk reports",
+    "assumptions": "In-range zero-based j, t = j+2 in the entrance frame",
+    "dependencies": [
+      "CAN-001"
+    ],
+    "implementation_correspondence": "Compare julia/src/Diagnostics.jl"
+  },
+  {
+    "id": "ARI-019",
+    "title": "Corner order and inputs instantiate the four-precision table",
+    "informal_source": "docs/DIAGNOSTICS.md",
+    "status": "proved",
+    "declaration": "Doors.Cantor.detour_checks",
+    "source": "Doors/Observation/Detour.lean",
+    "scope": "Corner order and inputs instantiate the four-precision table",
+    "assumptions": "Arrival at (2t, 2b) with center (t, 1) and m = t²+t+2",
+    "dependencies": [
+      "ARI-018",
+      "ARI-014"
+    ],
+    "implementation_correspondence": "Compare julia/src/Diagnostics.jl"
+  },
+  {
+    "id": "ARI-020",
+    "title": "Earliest disclosure by retry counts on general walks",
+    "informal_source": "docs/DIAGNOSTICS.md",
+    "status": "finite",
+    "declaration": null,
+    "source": null,
+    "scope": "Two 13-room walks with equal forward disks have different retry totals. Minimality uses the finite fork search.",
+    "assumptions": "Exit-only differences ignored.",
+    "dependencies": [
+      "CAN-003"
+    ],
+    "implementation_correspondence": "julia/test/diagnostics.jl"
+  },
+  {
     "id": "CAN-000",
     "title": "Cantor family with 2^n distinct walks and recovery by omission",
     "informal_source": "docs/CANTOR.md",
@@ -316,7 +359,7 @@
     "id": "CAN-006",
     "title": "Fixed omissions and adaptive repair",
     "informal_source": "docs/CANTOR.md",
-    "status": "finite",
+    "status": "informal",
     "declaration": null,
     "source": null,
     "scope": "Five paths admit no fixed injective omission. Adaptive intervention separates them.",
@@ -470,6 +513,72 @@
       "CAN-007"
     ],
     "implementation_correspondence": "Compare julia/src/Cantor.jl"
+  },
+  {
+    "id": "CAN-018",
+    "title": "Cantor’s turn string traces the stated rooms and exit",
+    "informal_source": "docs/CANTOR.md",
+    "status": "proved",
+    "declaration": "Doors.Cantor.trace_word",
+    "source": "Doors/Construction/CantorBlocks.lean",
+    "scope": "Cantor’s turn string traces the stated rooms and exit",
+    "assumptions": "Any bit list",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Cantor.jl"
+  },
+  {
+    "id": "CAN-019",
+    "title": "The adjustable hallway is legal",
+    "informal_source": "docs/CANTOR.md",
+    "status": "proved",
+    "declaration": "Doors.Hallway.legal",
+    "source": "Doors/Construction/HallwayWalk.lean",
+    "scope": "The adjustable hallway is legal",
+    "assumptions": "Any finite bit list",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Cantor.jl"
+  },
+  {
+    "id": "CAN-020",
+    "title": "Exactly which single omissions work?",
+    "informal_source": "docs/CANTOR.md",
+    "status": "informal",
+    "declaration": null,
+    "source": null,
+    "scope": "The singleton indices are 1 and 5. Lean proves sufficiency of 1.",
+    "assumptions": "The finite Cantor family of a fixed positive message length.",
+    "dependencies": [
+      "CAN-002"
+    ],
+    "implementation_correspondence": "tests/test_cantor.py"
+  },
+  {
+    "id": "CAN-021",
+    "title": "Sharp length for a sliding window",
+    "informal_source": "docs/CANTOR.md",
+    "status": "informal",
+    "declaration": null,
+    "source": null,
+    "scope": "Windows of 1 through 12 distinguish all ordered paths. Larger windows fail in general.",
+    "assumptions": "Room histories only, exit differences ignored.",
+    "dependencies": [
+      "CAN-003"
+    ],
+    "implementation_correspondence": "tests/test_cantor.py"
+  },
+  {
+    "id": "CAN-022",
+    "title": "First length with no injective fixed omission",
+    "informal_source": "docs/CANTOR.md",
+    "status": "open",
+    "declaration": null,
+    "source": null,
+    "scope": "Current examples bound this length between 15 and 37.",
+    "assumptions": "All paths of the same length.",
+    "dependencies": [
+      "CAN-006"
+    ],
+    "implementation_correspondence": "tests/test_cantor.py"
   },
   {
     "id": "GEO-001",
@@ -729,7 +838,10 @@
       "REC-001",
       "REC-002",
       "REC-003",
-      "REC-004"
+      "REC-004",
+      "REC-008",
+      "REC-020",
+      "REC-026"
     ],
     "implementation_correspondence": "Julia and Python are separate witnesses."
   },
@@ -740,7 +852,7 @@
     "status": "proved",
     "declaration": "Doors.Results.recovery_legal",
     "source": "Doors/Results/Recovery.lean",
-    "scope": "All turns including the two gates are legal.",
+    "scope": "The walk through its final exit is legal with the entrance reserved.",
     "assumptions": "Nonempty Boolean list.",
     "dependencies": [],
     "implementation_correspondence": "julia/src/Recovery.jl"
@@ -830,7 +942,8 @@
     "scope": "Best asymptotic fraction of bits per room.",
     "assumptions": "Same observation contract.",
     "dependencies": [
-      "REC-005"
+      "REC-005",
+      "REC-031"
     ],
     "implementation_correspondence": "No assertion of optimality."
   },
@@ -1058,7 +1171,7 @@
     "declaration": "Doors.Flag.Frame.during",
     "source": "Doors/Construction/Histories.lean",
     "scope": "The writing disk stays fixed through the join",
-    "assumptions": "A frame and the specified three-step interval.",
+    "assumptions": "A frame and any prefix from immediately before the patch through its rejoin.",
     "dependencies": [
       "GEO-009"
     ],
@@ -1119,6 +1232,44 @@
     "implementation_correspondence": "Compare julia/src/Recovery.jl"
   },
   {
+    "id": "REC-029",
+    "title": "The first retry time determines the sticky observation",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Results.sticky_step",
+    "source": "Doors/Results/Sticky.lean",
+    "scope": "The first retry time determines the sticky observation",
+    "assumptions": "Arbitrary Boolean list",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl"
+  },
+  {
+    "id": "REC-030",
+    "title": "Exactly n+1 sticky histories are possible on n arbitrary flags",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Results.sticky_count",
+    "source": "Doors/Results/Sticky.lean",
+    "scope": "The recovery family realizes only one of these transcripts at each length",
+    "assumptions": "Every arrival read, initially clear, no resets",
+    "dependencies": [
+      "REC-029"
+    ],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl"
+  },
+  {
+    "id": "REC-031",
+    "title": "One Boolean per room bounds the message length by the room count",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Results.bits_bound",
+    "source": "Doors/Results/Count.lean",
+    "scope": "One Boolean per room bounds the message length by the room count",
+    "assumptions": "All n-bit messages are distinguishable with the same fixed number of reports",
+    "dependencies": [],
+    "implementation_correspondence": "Compare julia/src/Recovery.jl"
+  },
+  {
     "id": "REV-001",
     "title": "Reversal involution",
     "informal_source": "docs/REVERSAL.md",
@@ -1160,12 +1311,12 @@
   },
   {
     "id": "REV-004",
-    "title": "Finality and prediction",
+    "title": "Asymptotic settlement and certification gaps",
     "informal_source": "docs/REVERSAL.md",
     "status": "informal",
     "declaration": null,
     "source": null,
-    "scope": "Interior-tail family gives a linear separation.",
+    "scope": "The interior-tail family gives a gap n − Θ(√n). The Lean examples address the logical distinctions only.",
     "assumptions": "Specify horizon and gate rule.",
     "dependencies": [
       "REV-001"
@@ -1329,6 +1480,48 @@
     "assumptions": "Single addition to an existing minimum.",
     "dependencies": [],
     "implementation_correspondence": "Compare julia/src/Reversal.jl"
+  },
+  {
+    "id": "REV-017",
+    "title": "Geometrical legality corresponds to an executable valid word",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "proved",
+    "declaration": "Doors.legal_iff_valid",
+    "source": "Doors/Walk/Alternation.lean",
+    "scope": "Geometrical legality corresponds to an executable valid word",
+    "assumptions": "Fixed entrance, first room and explicit exit",
+    "dependencies": [
+      "REV-009"
+    ],
+    "implementation_correspondence": "Compare julia/src/Reversal.jl"
+  },
+  {
+    "id": "REV-018",
+    "title": "Linear gap in disk revisions",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "informal",
+    "declaration": null,
+    "source": null,
+    "scope": "Equal compulsory counts and linearly different numbers of revisions.",
+    "assumptions": "LRL followed by repetitions of LRRL.",
+    "dependencies": [
+      "REV-003"
+    ],
+    "implementation_correspondence": "julia/src/Reversal.jl and tests/test_reversal.py"
+  },
+  {
+    "id": "REV-019",
+    "title": "Do identical decision sequences force symmetry?",
+    "informal_source": "docs/REVERSAL.md",
+    "status": "open",
+    "declaration": null,
+    "source": null,
+    "scope": "Compare decisions at equal elapsed times from opposite ends.",
+    "assumptions": "Fixed entrance normalization. Reflection allowed.",
+    "dependencies": [
+      "REV-002"
+    ],
+    "implementation_correspondence": "Finite search in the reversal project."
   },
   {
     "id": "SEN-001",

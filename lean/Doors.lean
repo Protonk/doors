@@ -11,3 +11,5 @@ import Doors.Geometry.Rational
 import Doors.Walk.Minimal
 import Doors.Arithmetic.Coarse
 import Doors.Results.Cantor
+import Doors.Observation.Detour
+import Doors.Results.Sticky

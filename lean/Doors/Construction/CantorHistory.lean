@@ -57,7 +57,7 @@ theorem short_remaining (t : ℤ) (bs : List Bool) : short (remaining t bs) := b
 
 /-- Before the next join there are three sample times, with widths t,
 t + 1 and t + 1. The first is sufficient for decoding. -/
-private theorem frontier_disk {t : ℤ} {s : List Grid} (hr : Ready t s)
+theorem frontier_disk {t : ℤ} {s : List Grid} (hr : Ready t s)
     (b skipOne : Bool) (r : ℕ) (ir : r ≤ 2) :
     minimumDisk ((if skipOne then s else (0,0) :: s) ++ (block t b).take (r+1)) =
     rect (if r = 0 then t else t+1) (skipOne && b) := by
