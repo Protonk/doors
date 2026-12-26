@@ -34,3 +34,43 @@ function decode_flags(flags::AbstractVector{Bool})
     n>0 && extra==0 || throw(ArgumentError("expected 44N+30 flags with N positive"))
     Int.(flags[42:28:42+28*(n-1)])
 end
+
+"""Replay three containment tests on shared bounds at p and 2p bits.
+
+Each upper bound is the maximum over the four corners. Compare it with
+m+1 strictly (strict), m+1 inclusively (closed), or m+2 inclusively (wide).
+Round each exact squared distance once for the strict (once) and inclusive
+(once_closed) controls at m+1.
+Both passes run unconditionally. :first and :retry name the earliest pass
+that certifies every corner. :skipped and :failed are not successful checks.
+"""
+function certificate_trace(rooms,disks=history(rooms))
+    length(rooms)==length(disks) || throw(DimensionMismatch("need one disk per room"))
+    status(ok) = ok[1] ? :first : ok[2] ? :retry : :failed
+    map(rooms,disks) do room,d
+        if !all(isinteger,d.center) || denominator(d.r2)!=2
+            return (;bits=nothing,upper=nothing,once_upper=nothing,
+                    strict=:skipped,closed=:skipped,wide=:skipped,once=:skipped,
+                    once_closed=:skipped)
+        end
+        m = floor(BigInt,d.r2)
+        # The larger cut is equivalent only on the parity class of actual minima.
+        m >= 0 && iseven(m) || throw(ArgumentError("expected nonnegative even m for a minimum disk"))
+        bits = max(2,ndigits(m;base=2))
+        points = corners((room,))
+        passes = map((bits,2bits)) do p
+            setprecision(BigFloat,p) do
+                upper = maximum(c -> IA.sup(checked(interval_distance2(c,d.center))),points)
+                once = maximum(c -> IA.sup(checked(number(Enclosure,dist2(c,d.center)))),points)
+                (;upper,once)
+            end
+        end
+        upper = map(a -> a.upper,passes)
+        once_upper = map(a -> a.once,passes)
+        # Compare BigFloat endpoints to exact BigInt thresholds. In particular
+        # m+2 can be a power of two and equality is a successful closed test.
+        (;bits,upper,once_upper,strict=status(upper .< m+1),
+          closed=status(upper .<= m+1),wide=status(upper .<= m+2),
+          once=status(once_upper .< m+1),once_closed=status(once_upper .<= m+1))
+    end
+end

@@ -31,6 +31,13 @@ function addition_trace(schedule::AbstractString;
     (;inputs,values,errors,inexact=.!iszero.(errors))
 end
 
+function interval_distance2(c,center)
+    I(x) = number(Enclosure,x)
+    dx = I(c[1])-I(center[1])
+    dy = I(c[2])-I(center[2])
+    dx*dx + dy*dy
+end
+
 """Check a room against an integral-center disk with half-odd squared radius.
 Return the four certificates in SW, NW, SE, NE order. Each attempt rebuilds
 the squared distance from coordinates, with a separate rounding per operation.
@@ -42,12 +49,9 @@ function corner_checks(room::Grid,d::Disk; extra=0)
     bits = max(2,ndigits(m;base=2)+extra)
     # Each squared corner distance is a half-integer. The strict comparison
     # with m+1 is equivalent to the closed disk test, including the rim.
-    I(x) = number(Enclosure,x)
     map(corners((room,))) do c
         certify(;bits,maxbits=2bits) do
-            dx = I(c[1])-I(d.center[1])
-            dy = I(c[2])-I(d.center[2])
-            (dx*dx + dy*dy, I(m+1))
+            (interval_distance2(c,d.center), number(Enclosure,m+1))
         end
     end
 end

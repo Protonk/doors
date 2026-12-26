@@ -66,3 +66,63 @@ end
     end
     @test !only(retry_flags([(0,0)],[Disk((1//2,0),5//4)]))
 end
+
+@testset "shared containment bounds" begin
+    original = precision(BigFloat)
+    for bits in Iterators.product(0:1,0:1)
+        rooms = place(flag_word(bits))
+        disks = history(rooms)
+        trace = certificate_trace(rooms,disks)
+        @test trace[1].bits == 2 && trace[1].strict == :first
+        @test all(t -> t.strict in (:first,:retry,:skipped),trace)
+        @test [t.strict == :retry for t in trace] == retry_flags(rooms,disks)
+        @test all(t -> t.once == t.strict,trace)
+        @test all(t -> t.wide in (:first,:skipped),trace)
+        @test all(t -> t.once_closed in (:first,:skipped),trace)
+        a,b = trace[42],trace[70]
+        @test (a.bits,b.bits) == (7,8)
+        @test a.upper == (bits[1]==1 ? (69,137//2) : (59,117//2))
+        @test b.upper == (bits[2]==1 ? (146,289//2) : (136,269//2))
+        @test b.once_upper[1] == (bits[2]==1 ? 145 : 135)
+        @test a.closed == :first
+        @test b.closed == (bits[2]==1 ? :retry : :first)
+    end
+    @test precision(BigFloat)==original
+    @test_throws DimensionMismatch certificate_trace([(0,0)],Disk[])
+    @test_throws ArgumentError certificate_trace([(1,0)],[Disk((0,0),3//2)])
+    skipped = only(certificate_trace([(0,0)],[Disk((1//2,0),5//4)]))
+    @test skipped.strict == skipped.closed == skipped.wide == skipped.once == skipped.once_closed == :skipped
+    bad = only(certificate_trace([(3,0)],[Disk((0,0),1//2)]))
+    @test bad.strict == bad.closed == bad.wide == bad.once == bad.once_closed == :failed
+end
+
+@testset "small disks and entrance-frame rounding" begin
+    # At m=2 or 6 an axial center at maximal displacement can round an
+    # extreme half-coordinate. Explore every simple alternating prefix
+    # in the candidate disk, even when the exit would be blocked.
+    function explore(rooms,d,horizontal)
+        room = last(rooms)
+        if enclosing_disk(rooms)==d
+            t = only(certificate_trace([room],[d]))
+            @test t.wide == t.once_closed == :first
+        end
+        for step in (-1,1)
+            next = room .+ (horizontal ? (step,0) : (0,step))
+            (next in rooms || next==(0,-1)) && continue
+            all(c -> Doors.dist2(c,d.center)<=d.r2,corners((next,))) || continue
+            explore([rooms;next],d,!horizontal)
+        end
+    end
+    for m in (2,4,6), x in -2:2, y in -2:2
+        d = Disk((x,y),m+1//2)
+        all(c -> Doors.dist2(c,d.center)<=d.r2,corners(((0,0),))) || continue
+        explore([(0,0)],d,true)
+    end
+
+    # Without alternating steps the true minimum disk alone is insufficient.
+    rooms = [(0,0),(2,0)]
+    @test last(history(rooms)) == Disk((1,0),5//2)
+    t = last(certificate_trace(rooms))
+    @test t.upper == (6,5//2) && t.wide == :retry
+    @test t.once_upper == (3,5//2) && t.once_closed == :first
+end
