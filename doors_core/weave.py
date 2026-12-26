@@ -3,6 +3,7 @@
 from fractions import Fraction
 from math import atan2, isqrt, log, log2, pi, sqrt, tau
 from sys import float_info
+from typing import NamedTuple, Optional
 
 from .targets import mitchell
 from .walk import place
@@ -88,11 +89,28 @@ def slab(j, left, right, bottom, height, tall, last):
         yield right-1, y+height-1
 
 
-def weave(b, target=mitchell, n=None, *, uniform=False):
-    """Return room centers (x+1/2, y) as integer pairs (x, y), and exact R².
+class Plan(NamedTuple):
+    """The block choices and threshold before allocating any rooms."""
+    b: int
+    n: Optional[int]
+    uniform: bool
+    tall: set
+    threshold: float
 
-    Uniform mode moves the central join and paints from the rim inward.
-    """
+    def build(self):
+        r2, rows = layout(self.b)
+        rooms = []
+        for j, left, right in rows:
+            bottom, height = span(j, self.b, self.uniform)
+            for x, y in slab(j, left, right, bottom, height, self.tall, j == self.b-2):
+                rooms.append((x if j%2 == 0 else -x-1, y))
+        if self.n is not None:
+            del rooms[self.n:]
+        return rooms, r2
+
+
+def plan(b, target=mitchell, n=None, *, uniform=False):
+    """Rank centers and find the threshold closest to zero for this prefix."""
     r2, rows = layout(b)
     margins = {}
     for j, left, right in rows:
@@ -109,31 +127,37 @@ def weave(b, target=mitchell, n=None, *, uniform=False):
 
     if n is None:
         tall = {key for key, d in margins.items() if d >= 0}
-    else:
-        low, high, _ = counts(b, rows, uniform=uniform)
-        if not low <= n <= high:
-            raise ValueError(f"height {b} supports {low} to {high} rooms")
-        tall = set()
-        length = low
-        for key in sorted(margins, key=margins.get, reverse=True):
-            if length >= n:
-                break
-            tall.add(key)
-            _, height = span(key[0], b, uniform)
-            length += 4*(height-3)
+        return Plan(b, n, uniform, tall, 0.)
 
-    rooms = []
-    for j, left, right in rows:
-        bottom, height = span(j, b, uniform)
-        for x, y in slab(j, left, right, bottom, height, tall, j == b-2):
-            rooms.append((x if j%2 == 0 else -x-1, y))
-    if n is not None:
-        del rooms[n:]
-    return rooms, r2
+    low, high, _ = counts(b, rows, uniform=uniform)
+    if not low <= n <= high:
+        raise ValueError(f"height {b} supports {low} to {high} rooms")
+    tall = set()
+    length = low
+    # Any threshold between the first excluded and last included margins
+    # works. Ties retain slab and column order, including at the cutoff.
+    threshold = 0.
+    for key in sorted(margins, key=margins.get, reverse=True):
+        if length >= n:
+            threshold = max(threshold, margins[key])
+            break
+        tall.add(key)
+        threshold = min(0., margins[key])
+        _, height = span(key[0], b, uniform)
+        length += 4*(height-3)
+    return Plan(b, n, uniform, tall, threshold)
 
 
-def at_length(n, target=mitchell, mean=None, *, uniform=False):
-    """For large n, choose a slab height so the target area is close to n."""
+def weave(b, target=mitchell, n=None, *, uniform=False):
+    """Return room centers (x+1/2, y) as integer pairs (x, y), and exact R².
+
+    Uniform mode moves the central join and paints from the rim inward.
+    """
+    return plan(b, target, n, uniform=uniform).build()
+
+
+def default_height(n, target=mitchell, mean=None, *, uniform=False):
+    """Choose a feasible slab height so the target area is close to n."""
     if mean is None:
         if target is not mitchell:
             raise ValueError("supply the mean of your target")
@@ -156,7 +180,34 @@ def at_length(n, target=mitchell, mean=None, *, uniform=False):
         b += 2
     if best is None:
         raise ValueError("no slab height fits this length")
-    return weave(best[1], target, n, uniform=uniform)
+    return best[1]
+
+
+def neighbor_plans(n, target=mitchell, mean=None):
+    """Uniform layouts at the default height and feasible adjacent odd heights."""
+    base = default_height(n, target, mean, uniform=True)
+    for b in (base, base-2, base+2):
+        if b < 7:
+            continue
+        _, rows = layout(b)
+        low, high, _ = counts(b, rows, uniform=True)
+        if low <= n <= high:
+            yield plan(b, target, n, uniform=True)
+
+
+def smallest_shift(plans):
+    """Minimize the inner radius shift, keeping the first plan on ties."""
+    return min(plans, key=lambda p: abs(p.threshold))
+
+
+def at_length(n, target=mitchell, mean=None, *, uniform=False, neighbors=False):
+    """Build exactly n rooms. Optionally compare nearby uniform layouts."""
+    if neighbors:
+        if not uniform:
+            raise ValueError("the neighboring radius comparison uses uniform=True")
+        return smallest_shift(neighbor_plans(n, target, mean)).build()
+    b = default_height(n, target, mean, uniform=uniform)
+    return weave(b, target, n, uniform=uniform)
 
 
 def word(rooms):

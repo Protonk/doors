@@ -38,5 +38,8 @@ to check only the portable examples.
 - `rms_8` gives the constant, eight-knot line, line with eight offsets
   fitted afterward, and sixteen-knot line, in that order. The first knot
   is due east. Allow an absolute difference of 10⁻⁹.
-- `mitchell` uses the default length selection for the unit-peak target.
+- `mitchell` uses the default length selection for the unit-peak target
+  unless `neighbors` is true. In that case use the smallest radius shift
+  among the default and the two feasible adjacent heights, skipping
+  unavailable heights. Check them in default, lower, higher order.
   Allow 0.000002 for the worst absolute error and 0.001° for its direction.

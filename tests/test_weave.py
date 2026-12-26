@@ -7,7 +7,8 @@ from doors_core.fit import cells, score
 from doors_core.targets import chords, mitchell
 from doors_core.thickness import boundary_profile
 from doors_core.walk import place
-from doors_core.weave import at_length, counts, layout, target_value, weave, word
+from doors_core.weave import (at_length, counts, layout, neighbor_plans, plan,
+                              smallest_shift, target_value, weave, word)
 
 
 class WeaveTests(unittest.TestCase):
@@ -64,9 +65,29 @@ class WeaveTests(unittest.TestCase):
 
     def test_uniform_prescribed_lengths(self):
         for target, mean in ((lambda x: 0, 0), (lambda x: 1, 1), (lambda x: .4, .4)):
-            rooms, r2 = at_length(20003, target, mean, uniform=True)
-            self.assertEqual(len(rooms), 20003)
-            self.check_walk(rooms, r2)
+            for neighbors in (False, True):
+                rooms, r2 = at_length(20003, target, mean, uniform=True, neighbors=neighbors)
+                self.assertEqual(len(rooms), 20003)
+                self.check_walk(rooms, r2)
+
+    def test_threshold_endpoints(self):
+        low, high, _ = counts(7, layout(7)[1], uniform=True)
+        self.assertEqual([p.b for p in neighbor_plans(low)], [7])
+        self.assertEqual(plan(7, lambda x: 0, low, uniform=True).threshold, 0)
+        self.assertEqual(plan(7, lambda x: 1, high, uniform=True).threshold, 0)
+        natural, _ = weave(7, uniform=True)
+        p = plan(7, n=len(natural), uniform=True)
+        self.assertEqual(p.threshold, 0)
+        self.assertEqual(p.build()[0], natural)
+
+    def test_neighbors_at_capacity(self):
+        choices = list(neighbor_plans(230396))
+        self.assertEqual([p.b for p in choices], [17, 19])
+        self.assertAlmostEqual(choices[0].threshold, -.866259, places=6)
+        self.assertAlmostEqual(choices[1].threshold, .043723, places=6)
+        self.assertIs(smallest_shift(choices), choices[1])
+        self.assertEqual(choices[0].tall, plan(17, lambda x: 1, uniform=True).tall)
+        self.assertEqual(next(neighbor_plans(230397)).b, 19)
 
     def test_target_roundoff(self):
         # The b=139 block that triggered sqrt of a tiny negative number.

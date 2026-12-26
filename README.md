@@ -27,6 +27,9 @@ particular walk, try `python3 unroll.py --doors LLRRLLRRLLR`.
 - [Building a walk](docs/LIMIT.md) starts with a curve and tries to follow it on average.
 - [Checking every ray](docs/UNIFORM.md) looks at the largest error in any direction.
 
+To try fitting a line and its corrections together, run `python3 search.py --joint`.
+To compare nearby slab heights, run `python3 worst.py --neighbors --rooms 15250 230396`.
+
 Run `python3 -m unittest` to check the examples and geometry.
 
 The scripts here handle the command line and drawings. The calculations

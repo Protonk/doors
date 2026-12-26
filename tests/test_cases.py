@@ -46,7 +46,8 @@ class ReferenceTests(unittest.TestCase):
     def test_mitchell(self):
         for case in CASES["mitchell"]:
             with self.subTest(case=case):
-                rooms, r2 = at_length(case["rooms"], uniform=case["uniform"])
+                rooms, r2 = at_length(case["rooms"], uniform=case["uniform"],
+                                      neighbors=case.get("neighbors", False))
                 self.assertEqual(len(rooms), case["rooms"])
                 self.assertEqual(str(4*r2), case["diameter_squared"])
                 _, peaks = measure(rooms, r2)

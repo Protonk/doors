@@ -5,7 +5,7 @@ from math import degrees, sqrt
 from pathlib import Path
 
 from convergence import footprint
-from doors_core.weave import at_length, weave
+from doors_core.weave import at_length, neighbor_plans, smallest_shift, weave
 from doors_core.worst import measure
 from unroll import INK, RED, text
 
@@ -35,12 +35,38 @@ def panel(rooms, r2, peaks, uniform):
     yield "</g>"
 
 
+def compare_heights(lengths):
+    """Measure all candidates so a smaller shift can be checked against actual error."""
+    print("     rooms    b      shift t     due east       worst       angle    rule")
+    for n in lengths:
+        plans = list(neighbor_plans(n))
+        selected = smallest_shift(plans)
+        for plan in plans:
+            east, peaks = measure(*plan.build())
+            error, angle = max(peaks)
+            labels = []
+            if plan is plans[0]:
+                labels.append("default")
+            if plan is selected:
+                labels.append("smallest |t|")
+            rule = ", ".join(labels) or "candidate"
+            print(f"{n:10,} {plan.b:4}   {plan.threshold:+10.6f}    {east:.6f}"
+                  f"    {error:.6f}    {degrees(angle):7.3f}°    {rule}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rooms", type=int, nargs="+", help="compare at the same exact lengths")
+    parser.add_argument("--neighbors", action="store_true",
+                        help="print the uniform comparison at nearby heights for --rooms")
     args = parser.parse_args()
     if args.rooms and min(args.rooms) < 1992:
         parser.error("use lengths of at least 1992")
+    if args.neighbors:
+        if not args.rooms:
+            parser.error("--neighbors needs at least one length in --rooms")
+        compare_heights(args.rooms)
+        return
     print("   b    routing      rooms    due east       worst       angle")
     draw = args.rooms and len(args.rooms) == 1
     out = ['<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="820" '

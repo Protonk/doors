@@ -35,6 +35,9 @@
   ],
   "mitchell": [
     {"rooms": 50000, "uniform": false, "diameter_squared": "121729", "worst": 0.93503813, "degrees": 0.500},
-    {"rooms": 50000, "uniform": true, "diameter_squared": "121729", "worst": 0.36775269, "degrees": 99.328}
+    {"rooms": 50000, "uniform": true, "diameter_squared": "121729", "worst": 0.36775269, "degrees": 99.328},
+    {"rooms": 15250, "uniform": true, "diameter_squared": "29873", "worst": 0.653306, "degrees": 5.102},
+    {"rooms": 15250, "uniform": true, "neighbors": true, "diameter_squared": "63945", "worst": 0.718106, "degrees": 103.775},
+    {"rooms": 230396, "uniform": true, "neighbors": true, "diameter_squared": "537193", "worst": 0.313480, "degrees": 1.657}
   ]
 }

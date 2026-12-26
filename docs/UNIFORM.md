@@ -178,6 +178,44 @@ nonvanishing mean difference by monotonicity. Hence |t| = O(1/b) and
 clipping bounds the uniform change by 2|t|. This proves the claimed
 upper rate.
 
+## Trying the neighboring heights
+
+At 230,396 rooms the default rule picks b = 17. That is exactly the
+capacity with every block tall. Mitchell, the constant μ equal to its
+mean, and μ + ¼ sin(2πx) produce the very same walk. One room later
+b = 17 is infeasible and the default switches to b = 19.
+
+Try the default height and its feasible odd neighbors in a single table.
+
+```sh
+python3 worst.py --neighbors --rooms 15250 200000 230396 230397
+```
+
+For each candidate, take the interval from the first excluded score
+to the last included score. Use an unbounded end if all blocks are
+included or all are excluded. The nearest point to zero in that
+interval is the smallest change t in inner radius that permits the
+chosen blocks, allowing ties at the threshold. The optional rule
+minimizes |t|, preferring the default on ties. Use
+`at_length(n, uniform=True, neighbors=True)` to build its walk.
+
+| Rooms | Default b | Worst error | Smallest-shift b | Worst error |
+|---:|---:|---:|---:|---:|
+| 15,250 | 9 | 0.6533 | 11 | 0.7181 |
+| 200,000 | 17 | 0.6114 | 19 | 0.3773 |
+| 230,396 | 17 | 0.9566 | 19 | 0.3135 |
+| 230,397 | 19 | 0.3135 | 19 | 0.3135 |
+
+At 15,250 rooms the smaller shift makes the worst error larger. The
+score accounts for the ideal boundary shift but ignores the placement
+of individual blocks and connectors.
+
+The convergence proof allows any of these choices. For μ > 0, changing
+b by two changes πR² by O(b³), preserving the O(1/b) bound on the
+mean discrepancy. For μ = 0 the neighboring feasible height is still
+of order n^(1/3), so Share stays O(1/b). The remaining estimates apply
+to each height separately.
+
 ## The remaining gap
 
 Use the [one-sided wedge at the cut](LIMIT.md) of width h = 1/(32√n)
