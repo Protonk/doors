@@ -1,7 +1,7 @@
 """Draw a radial target using one alternating horizontal/vertical walk."""
 
 from fractions import Fraction
-from math import atan2, isqrt, log, log2, pi, tau
+from math import atan2, isqrt, log, log2, pi, sqrt, tau
 
 from search import mitchell
 
@@ -23,12 +23,27 @@ def layout(b):
     return r2, rows
 
 
-def counts(b, rows):
-    """All-short length, all-tall length and cost of raising one block."""
+def span(j, b, uniform):
+    """Bottom row and height. Move just one join, leaving both rim contacts fixed."""
+    shift = 2*(b//4) if uniform else 0
+    bottom = j*b + (shift if j == 0 else 0)
+    stop = (j+1)*b + (shift if j == -1 else 0)
+    return bottom, stop-bottom
+
+
+def counts(b, rows, *, uniform=False):
+    """All-short length, all-tall length and largest cost of raising one block."""
     blocks = sum((right-left)//4 for _, left, right in rows)
+    # The two changed transfer lengths cancel in the all-short count.
     low = 8*blocks + 2*b*(len(rows)-1) - 2
-    step = 4*(b-3)
-    return low, low + blocks*step, step
+    high = low
+    largest = 0
+    for j, left, right in rows:
+        _, height = span(j, b, uniform)
+        step = 4*(height-3)
+        high += step * ((right-left)//4)
+        largest = max(largest, step)
+    return low, high, largest
 
 
 def block(x, y, height):
@@ -43,79 +58,94 @@ def block(x, y, height):
         yield x + 3 - i%2, y+i
 
 
-def slab(j, left, right, b, tall, last):
+def slab(j, left, right, bottom, height, tall, last):
     """Local coordinates before reflecting every other slab."""
-    y = j*b + 1
+    y = bottom + 1
     for x in range(left, right, 4):
         if x > left:
             yield x-1, y-1
             yield x, y-1
-        yield from block(x, y, b-2 if (j, x) in tall else 1)
+        yield from block(x, y, height-2 if (j, x) in tall else 1)
     if not last:
         # Climb in the two spare columns outside the slab and turn back in.
         yield right-1, y-1
         yield right, y-1
-        for i in range(b-1):
+        for i in range(height-1):
             yield right + i%2, y+i
             yield right + 1 - i%2, y+i
-        yield right, y+b-1
-        yield right-1, y+b-1
+        yield right, y+height-1
+        yield right-1, y+height-1
 
 
-def weave(b, target=mitchell, n=None):
-    """Return room centers (x+1/2, y) as integer pairs (x, y), and exact R²."""
+def weave(b, target=mitchell, n=None, *, uniform=False):
+    """Return room centers (x+1/2, y) as integer pairs (x, y), and exact R².
+
+    Uniform mode moves the central join and paints from the rim inward.
+    """
     r2, rows = layout(b)
     margins = {}
     for j, left, right in rows:
+        bottom, height = span(j, b, uniform)
         for x in range(left, right, 4):
             u = x+2 if j%2 == 0 else -x-2
-            v = j*b + (b-1)//2
+            v = bottom + (height-1)//2
             angle = (atan2(v, u) % tau) / tau
-            margins[j, x] = target(angle) - (u*u + v*v) / float(r2)
+            depth = (u*u + v*v) / float(r2)
+            g = target(angle)
+            # A threshold on radial distance moves the inner boundary
+            # without increasing its modulus of continuity.
+            margins[j, x] = sqrt(depth) - sqrt(1-g) if uniform else g - depth
 
     if n is None:
         tall = {key for key, d in margins.items() if d >= 0}
     else:
-        low, high, step = counts(b, rows)
+        low, high, _ = counts(b, rows, uniform=uniform)
         if not low <= n <= high:
             raise ValueError(f"height {b} supports {low} to {high} rooms")
-        k = (n-low + step-1)//step
-        tall = set(sorted(margins, key=margins.get, reverse=True)[:k])
+        tall = set()
+        length = low
+        for key in sorted(margins, key=margins.get, reverse=True):
+            if length >= n:
+                break
+            tall.add(key)
+            _, height = span(key[0], b, uniform)
+            length += 4*(height-3)
 
     rooms = []
     for j, left, right in rows:
-        for x, y in slab(j, left, right, b, tall, j == b-2):
+        bottom, height = span(j, b, uniform)
+        for x, y in slab(j, left, right, bottom, height, tall, j == b-2):
             rooms.append((x if j%2 == 0 else -x-1, y))
     if n is not None:
         del rooms[n:]
     return rooms, r2
 
 
-def at_length(n, target=mitchell, mean=None):
+def at_length(n, target=mitchell, mean=None, *, uniform=False):
     """For large n, choose a slab height so the target area is close to n."""
     if mean is None:
         if target is not mitchell:
             raise ValueError("supply the mean of your target")
         m = 1/log(2) - 1
         mean = (1.5 - 1/log(2)) / (log2(1+m) - m)
-    if not 0 < mean <= 1:
-        raise ValueError("mean must be in (0, 1]")
+    if not 0 <= mean <= 1 or (not uniform and mean == 0):
+        raise ValueError("mean must be in [0, 1], with zero only in uniform mode")
     best = None
     b = 7
     while True:
         r2, rows = layout(b)
-        low, high, _ = counts(b, rows)
+        low, high, _ = counts(b, rows, uniform=uniform)
         if low > n:
             break
         if n <= high:
-            candidate = (abs(n - mean*pi*r2), b)
+            candidate = (abs(n - mean*pi*r2) if mean else n - low, b)
             if best is not None and candidate >= best:
                 break
             best = candidate
         b += 2
     if best is None:
         raise ValueError("no slab height fits this length")
-    return weave(best[1], target, n)
+    return weave(best[1], target, n, uniform=uniform)
 
 
 def word(rooms):

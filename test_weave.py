@@ -49,6 +49,24 @@ class WeaveTests(unittest.TestCase):
         self.assertAlmostEqual(score(rows, chords(mitchell, 1024)).rms, .154848592)
         self.assertEqual(p[0][1], (Fraction(31748, 63945), 0))
 
+    def test_uniform_transfers_and_trimming(self):
+        for b in (7, 9, 11):
+            _, rows = layout(b)
+            low, high, step = counts(b, rows, uniform=True)
+            for n in (low, low+1, high-step+1, high):
+                rooms, r2 = weave(b, n=n, uniform=True)
+                self.assertEqual(len(rooms), n)
+                self.check_walk(rooms, r2)
+            rooms, r2 = weave(b, uniform=True)
+            self.check_walk(rooms, r2)
+            self.assertFalse(any(x >= 0 and y == 0 for x, y in rooms))
+
+    def test_uniform_prescribed_lengths(self):
+        for target, mean in ((lambda x: 0, 0), (lambda x: 1, 1), (lambda x: .4, .4)):
+            rooms, r2 = at_length(20003, target, mean, uniform=True)
+            self.assertEqual(len(rooms), 20003)
+            self.check_walk(rooms, r2)
+
     def test_invalid_sizes(self):
         for b in (5, 8):
             with self.assertRaises(ValueError):
