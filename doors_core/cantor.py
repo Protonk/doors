@@ -1,11 +1,12 @@
 """Walks, exact appraisals and measurements. Visit numbers start at one."""
 
 from fractions import Fraction
+from functools import lru_cache
 from itertools import combinations
 from typing import NamedTuple
 
 from .reversal import destinations, interior_tail, path
-from .walk import enclosing_circle
+from .walk import enclosing_circle, place
 
 Q = ((0, 0), (1, 0), (1, 1), (0, 1), (0, 2), (1, 2),
      (1, 3), (2, 3), (2, 2), (3, 2), (3, 1), (4, 1))
@@ -63,15 +64,22 @@ def staircase(values):
     return word(rooms, (x+1, y))
 
 
-def _disk(rooms):
-    # Each intermediate square in a row is in the convex hull of its ends.
-    # This keeps the input to the existing exact routine small on long messages.
+def _row_ends(rooms):
+    """Keep endpoints of each row, yielding transposed coordinates."""
     ends = {}
     for x, y in rooms:
         lo, hi = ends.get(y, (x, x))
         ends[y] = min(lo, x), max(hi, x)
-    return enclosing_circle([(x, y) for y, (lo, hi) in ends.items()
-                             for x in ((lo,) if lo == hi else (lo, hi))])
+    for y, (lo, hi) in ends.items():
+        yield y, lo
+        if hi != lo:
+            yield y, hi
+
+
+def _extremes(rooms):
+    # Intermediate squares lie in the convex hull of the two ends.
+    # Two passes restore the axes and also reduce tall hallways.
+    return tuple(_row_ends(_row_ends(rooms)))
 
 
 def appraise(rooms, omit=(), window=None):
@@ -94,7 +102,7 @@ def appraise(rooms, omit=(), window=None):
             retained.pop(0)
         if k not in omit:
             retained.append(p)
-        reports.append(_disk(retained) if retained else None)
+        reports.append(enclosing_circle(_extremes(retained)) if retained else None)
     return tuple(reports)
 
 
@@ -161,10 +169,25 @@ def signal(active):
 
 def check_instrument():
     """Exhaust the promised domain, then invert one ambiguous reading."""
+    @lru_cache(maxsize=None)
+    def height(rooms):
+        return enclosing_circle(rooms)[0][1]
+
     checked = 0
     for k in range(3):
         for s in combinations(range(64), k):
-            if candidates(counters(signal(s))) != s:
+            bits = signal(s)
+            rooms = place(message(bits))
+            # Measure just the scheduled visits. A square already inside
+            # the retained convex hull stays inside it at later arrivals.
+            kept, start, heights = (), 1, []
+            for j in range(len(bits)):
+                visit = 13+4*j
+                kept = _extremes(kept + tuple(rooms[start:visit]))
+                heights.append(height(kept))
+                start = visit
+            recovered = decode(heights)
+            if recovered != bits or candidates(counters(recovered)) != s:
                 raise AssertionError(s)
             checked += 1
     totals = counters(signal((1, 10, 16)))

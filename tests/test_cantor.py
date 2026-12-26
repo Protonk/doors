@@ -107,6 +107,15 @@ class AppraisalTests(unittest.TestCase):
         self.assertEqual(appraise(u, [1]), appraise(v, [1]))
         self.assertNotEqual(appraise(u, window=12), appraise(v, window=12))
 
+    def test_delayed_start(self):
+        paths = [place(w) for w in ("RLLRLRLRRLRRLLR", "RLLRLRLRRLRRLRL",
+                                    "RLLRRLLRRLLRRLL", "LRRLRLLRRLLRRLL")]
+        self.assertEqual(len({appraise(p, [11]) for p in paths}), 4)
+        for delay in range(16):
+            a, b = paths[:2] if delay <= 2 else paths[2:]
+            omit = range(1, delay+1)
+            self.assertEqual(appraise(a, omit), appraise(b, omit))
+
     def test_no_fixed_policy(self):
         a, b, c, p, q = map(place, obstruction())
         differing = lambda u, v: {i for i in range(37) if u[i] != v[i]}
@@ -136,12 +145,56 @@ class InstrumentTests(unittest.TestCase):
             totals = counters(decode(y))
             self.assertEqual(candidates(totals), s if len(s) == 2 else (1, 2, 8, 9, 10, 16, 17))
 
+    def test_shrinking_one_detour(self):
+        # In thousandths of a room the rectangles have integer side lengths.
+        # The convex hull of four unit squares at the extremes is the
+        # rectangle, so the ordinary exact disk routine suffices.
+        n, j = 2997, 1498
+        k = 13+4*j
+
+        def height(rooms, count):
+            rows = {}
+            for i, (x, y) in enumerate(rooms[1:count], 2):
+                w = 499 if i in (k, k+1) else 500
+                lo, hi = 1000*x-w, 1000*x+w
+                a, b = rows.get(y, (lo, hi))
+                rows[y] = min(a, lo), max(b, hi)
+            centers = [(x, 1000*y+v) for y, (lo, hi) in rows.items()
+                       for x in (lo+F(1, 2), hi-F(1, 2))
+                       for v in (-F(999, 2), F(999, 2))]
+            return enclosing_circle(centers)[0][1]/1000
+
+        for bit in (0, 1):
+            bits = [0]*n
+            bits[j] = bit
+            p = place(message(bits))
+            for rooms in (p, p[::-1]):
+                self.assertEqual(height(rooms, k), F(3, 2))
+                self.assertEqual(height(rooms, k+1) > F(5, 4), bool(bit))
+
     def test_pair_pooling(self):
         for bits in product((0, 1), repeat=2):
             p = place(message(bits))
             d = enclosing_circle([p[12], p[16]])
             self.assertEqual(d[0][1], sum(bits))
             self.assertEqual(4*d[1], 9+(1+2*abs(bits[0]-bits[1]))**2)
+
+    def test_screen_four_at_once(self):
+        for active in [()] + [(i,) for i in range(64)]:
+            rooms = place(message(signal(active)))
+            answer = ()
+            for j in range(0, 64, 4):
+                selected = [rooms[4*j+k-1] for k in (14, 17, 22, 25)]
+                (_, y), r2 = enclosing_circle(selected)
+                if y == 0:
+                    self.assertEqual(r2, F(37, 4))
+                    continue
+                left, right = {1: (0, 3), F(1, 6): (1, 2)}[y]
+                self.assertEqual(r2, F(45, 4) if y == 1 else F(85, 9))
+                (_, height), _ = enclosing_circle([selected[left]])
+                answer = (j+left if height else j+right,)
+                break
+            self.assertEqual(answer, active)
 
     def test_staircase(self):
         for bits in product((0, 1), repeat=4):

@@ -31,6 +31,16 @@ rooms from both ends. The [reversal notes](docs/REVERSAL.md) compare
 forced turns, changes to the enclosing circle, and when a walker can
 know that the circle is final.
 
+## What can a disk history hide?
+
+[Cantor the appraiser](docs/CANTOR.md) reports the exact enclosing disk
+after each arrival. Two paths can produce the same reports in both
+directions. Open the [local experiment](docs/figures/cantor.html) and
+try leaving the first room out of his calculation. Run
+`python3 cantor.py --message 1011001 --html run-cantor.html` to make a
+standalone page with another message, or `python3 cantor.py --check`
+to reproduce the fork count and [sparse recovery checks](docs/SENSING.md).
+
 ## Explore the strip
 
 You can fit a curve to a walk or start with a curve and look for a walk
