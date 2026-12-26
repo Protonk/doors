@@ -4,10 +4,10 @@ Doors explores walks through square rooms on a grid. Enter facing north,
 turn left or right in each room, and leave without revisiting a square.
 The last letter in a door string is the turn that takes you out.
 
-Two walks can cover the same fraction of their enclosing disks and leave
-different gaps. Cut the disk along the rightward ray and unroll it into
-a strip. Each column shows one direction from the center. Add up the
-occupied lengths in each column to get a curve called the thickness.
+What changes when you [walk backwards](#walk-it-backwards)? How much of
+the route can you [reconstruct from the smallest enclosing disk](#what-can-a-disk-history-hide)
+after each step? And what shapes can you see when you
+[unroll the finished drawing](#explore-the-strip)?
 
 ## Draw a walk
 
@@ -27,21 +27,46 @@ pair it with another eleven-room walk of the same diameter.
 ## Walk it backwards
 
 Run `python3 reversal.py --doors LLRLLRLLRLR --history` to see the same
-rooms from both ends. The [reversal notes](docs/REVERSAL.md) compare
-forced turns, changes to the enclosing circle, and when a walker can
-know that the circle is final.
+eleven rooms from both ends. The walker faces four compulsory turns
+going out and two coming back. The enclosing radius follows exactly
+the same sequence in both directions.
+
+The [reversal notes](docs/REVERSAL.md) explain why the compulsory-turn
+counts can never differ by more than two, and how long a walker can
+have the final disk before knowing it is final.
 
 ## What can a disk history hide?
 
-[Cantor the appraiser](docs/CANTOR.md) reports the exact enclosing disk
-after each arrival. Two paths can produce the same reports in both
-directions. Open the [local experiment](docs/figures/cantor.html) and
-try leaving the first room out of his calculation. Run
-`python3 cantor.py --message 1011001 --html run-cantor.html` to make a
-standalone page with another message, or `python3 cantor.py --check`
-to reproduce the fork count and [sparse recovery checks](docs/SENSING.md).
+[Cantor the appraiser](docs/CANTOR.md) reports the center and squared
+radius of the smallest disk enclosing all rooms visited so far. A walker
+can encode a binary message in a series of detours. Every message of
+the same length gives the reader identical reports, even from both ends.
+Leave the first room out of Cantor’s calculation and the reader can
+recover every bit from one direction.
+
+![One walk with two sets of center heights. Omitting room 1 reveals the message 101100100101.](docs/figures/cantor.svg)
+
+Open [the experiment](docs/figures/cantor.html) in a browser from a local
+checkout. At visit 13, toggle **Forget the first room**. Step through
+visit 16 to see when the two disks agree again. To make a standalone
+page with your own message, run
+
+```sh
+python3 cantor.py --message 1011001 --html run-cantor.html
+```
+
+The [measurement notes](docs/SENSING.md) ask how few reports the reader
+needs and what happens when measurements are noisy. Run
+`python3 cantor.py --check` to reproduce the short-walk enumeration
+and test both instruments on all 2,081 messages with at most two
+upstairs detours among 64.
 
 ## Explore the strip
+
+Two walks can cover the same fraction of their enclosing disks and leave
+different gaps. Cut the disk along the rightward ray and unroll it into
+a strip. Each column shows one direction from the center. Add up the
+occupied lengths in each column to get a curve called the thickness.
 
 You can fit a curve to a walk or start with a curve and look for a walk
 that follows it. The search and construction examples use the Mitchell
@@ -70,10 +95,13 @@ Use `--help` on any script for its options. Keep `compare.py` and
 ## Repository layout
 
 - The Python scripts at the root handle command-line arguments, reports,
-  and SVG drawings.
+  SVG drawings and the standalone Cantor page.
 - [doors_core/](doors_core/) contains the calculations. Start with
-  [walk.py](doors_core/walk.py) for the rules, [fit.py](doors_core/fit.py)
-  for fitting, or [weave.py](doors_core/weave.py) for constructing walks.
+  [walk.py](doors_core/walk.py) for the rules and exact disks,
+  [reversal.py](doors_core/reversal.py) for the two directions,
+  [cantor.py](doors_core/cantor.py) for observations and decoding,
+  [fit.py](doors_core/fit.py) for fitting, or [weave.py](doors_core/weave.py)
+  for constructing walks.
 - [docs/](docs/) explains the [fitting experiments](docs/APPROXIMATION.md)
   and the bounds on [RMS error](docs/LIMIT.md) and [worst error](docs/UNIFORM.md).
 - [tests/](tests/) contains the Python tests and [reference cases](tests/cases.json).
