@@ -1,0 +1,35 @@
+{
+  "blocked": ["LLL", "LRRR", "LRRRL"],
+  "walks": [
+    {
+      "doors": "L", "rooms": [[0,0]],
+      "center": ["0","0"], "diameter_squared": "2", "before": "0", "between": "0",
+      "rms_8": [0.1383056290, 0.0485198173, 0.0485198173, 0.0165283829]
+    },
+    {
+      "doors": "LRRL", "rooms": [[0,0],[-1,0],[-1,1],[0,1]],
+      "center": ["-1/2","1/2"], "diameter_squared": "8", "before": "0", "between": "0"
+    },
+    {
+      "doors": "LLRLLRRLRRL",
+      "center": ["-3/2","-2"], "diameter_squared": "41", "before": "0", "between": "1/2"
+    },
+    {
+      "doors": "LRRLLRLRLLR",
+      "center": ["-3/2","2"], "diameter_squared": "41", "before": "1/2", "between": "0"
+    },
+    {
+      "doors": "LLRRLRRLLR",
+      "center": ["-12/7","5/7"], "diameter_squared": "1250/49", "before": "0", "between": "6/31"
+    },
+    {
+      "doors": "LRRLLRRLLRRLLR",
+      "center": ["-1/2","3"], "diameter_squared": "53", "before": "0", "between": "0",
+      "rms_8": [0.3333198862, 0.0774082779, 0.0766166375, 0.0768007537]
+    }
+  ],
+  "mitchell": [
+    {"rooms": 50000, "uniform": false, "diameter_squared": "121729", "worst": 0.93503813, "degrees": 0.500},
+    {"rooms": 50000, "uniform": true, "diameter_squared": "121729", "worst": 0.36775269, "degrees": 99.328}
+  ]
+}

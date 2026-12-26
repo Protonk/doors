@@ -3,7 +3,8 @@
 from fractions import Fraction
 from math import atan2, isqrt, log, log2, pi, sqrt, tau
 
-from search import mitchell
+from .targets import mitchell
+from .walk import place
 
 
 def layout(b):
@@ -167,3 +168,12 @@ def word(rooms):
         if end not in visited and end != (rooms[0][0], rooms[0][1]-1):
             return "".join(turns) + door
     raise ValueError("blocked exit")
+
+
+def check(rooms):
+    doors = word(rooms)
+    x0, y0 = rooms[0]
+    actual = place(doors)
+    if actual is None or any((x-x0, y-y0) != p for (x, y), p in zip(rooms, actual)):
+        raise ValueError("invalid walk")
+    return doors

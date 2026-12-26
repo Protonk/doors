@@ -3,7 +3,7 @@
 from math import sqrt, tau
 from typing import NamedTuple
 
-from thickness import arcs, moments
+from .thickness import arcs, moments
 
 
 class Cell(NamedTuple):

@@ -1,9 +1,9 @@
 import unittest
-from math import degrees, pi, tau
+from math import pi, tau
 
-from search import mitchell
-from weave import at_length, weave
-from worst import PEAK, axis_error, measure, peak_error
+from doors_core.targets import mitchell
+from doors_core.weave import weave
+from doors_core.worst import PEAK, axis_error, measure, peak_error
 
 
 class WorstTests(unittest.TestCase):
@@ -30,12 +30,3 @@ class WorstTests(unittest.TestCase):
         east, peaks = measure(*weave(7, uniform=True))
         self.assertEqual(east, 0)
         self.assertAlmostEqual(max(peaks)[0], .630648, delta=2e-6)
-
-    def test_prescribed_length_comparison(self):
-        for uniform, error, angle in [(False, .935038, .500), (True, .367753, 99.328)]:
-            rooms, r2 = at_length(50000, uniform=uniform)
-            self.assertEqual(len(rooms), 50000)
-            _, peaks = measure(rooms, r2)
-            actual, direction = max(peaks)
-            self.assertAlmostEqual(actual, error, delta=2e-6)
-            self.assertAlmostEqual(degrees(direction), angle, delta=.001)

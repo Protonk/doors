@@ -55,7 +55,7 @@ The squared radius makes strip area equal to disk area divided by πR²,
 since |dx dy| = r dr dθ / (πR²). The purple fraction is exactly
 **Share = n / (πR²)**. Each room contributes equally.
 
-[strip.py](strip.py) splits at every corner direction and the four axes.
+[strip.py](../doors_core/strip.py) splits at every corner direction and the four axes.
 Within each sector the order of walls is fixed. Two rays and a wall form
 a triangle, so subtracting two triangle areas measures a band exactly.
 The center, squared radius and these areas use fractions. The SVG samples the
@@ -76,8 +76,8 @@ runs can take a while because most attempts fail.
 
 ## Explore in Python
 
-    >>> from doors import diameter, place, valid_runs
-    >>> from strip import Strip
+    >>> from doors_core.walk import diameter, place, valid_runs
+    >>> from doors_core.strip import Strip
     >>> sum(diameter(rooms) <= 5 for doors, rooms in valid_runs(8))
     28
     >>> s = Strip(place("RRLRRLRR"))
@@ -85,6 +85,6 @@ runs can take a while because most attempts fail.
     20 8 1 0
 
 `place` returns the ordered room centers or `None` for a blocked run.
-`doors.measure(rooms)` returns the pair `(D, Share)`. For individual angular
+`doors_core.walk.measure(rooms)` returns the pair `(D, Share)`. For individual angular
 sectors, `s.sectors` gives the bounding rays and `sector.bands` lists the
 rooms in order of increasing distance from the center.

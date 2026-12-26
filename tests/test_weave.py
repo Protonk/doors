@@ -2,11 +2,11 @@ from fractions import Fraction
 from math import pi
 import unittest
 
-from doors import place
-from fit import cells, score
-from search import chords, mitchell
-from thickness import boundary_profile
-from weave import at_length, counts, layout, weave, word
+from doors_core.fit import cells, score
+from doors_core.targets import chords, mitchell
+from doors_core.thickness import boundary_profile
+from doors_core.walk import place
+from doors_core.weave import at_length, counts, layout, weave, word
 
 
 class WeaveTests(unittest.TestCase):

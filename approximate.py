@@ -4,9 +4,9 @@ import argparse
 from math import ceil, isclose, tau
 from pathlib import Path
 
-from fit import experiment, intervals
-from strip import Strip
-from thickness import profile, value
+from doors_core.fit import experiment, intervals
+from doors_core.strip import Strip
+from doors_core.thickness import profile, value
 from unroll import COLORS, select_run, text
 
 PURPLE = COLORS["occupied"]

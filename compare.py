@@ -1,19 +1,8 @@
 """Compare radial filling among all valid door strings with the same n and D."""
 
 import argparse
-from collections import defaultdict
 
-from doors import valid_runs
-from strip import Strip
-
-
-def groups(n):
-    """Group by exact D². Retain the door string, including the exit, for every run."""
-    by_diameter = defaultdict(list)
-    for doors, rooms in valid_runs(n):
-        strip = Strip(rooms)
-        by_diameter[4 * strip.r2].append((strip.added, strip.before, doors))
-    return by_diameter
+from doors_core.search import groups
 
 
 def main():

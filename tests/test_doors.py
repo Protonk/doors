@@ -1,7 +1,7 @@
 from math import pi, sqrt
 import unittest
 
-from doors import measure, place, sample, valid_runs
+from doors_core.walk import measure, place, sample, valid_runs
 
 
 class RunTests(unittest.TestCase):

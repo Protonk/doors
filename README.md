@@ -22,9 +22,13 @@ particular walk, try `python3 unroll.py --doors LLRRLLRRLLR`.
 
 ## Notes
 
-- [Reading the strip](STRIP.md) compares two eleven-room walks and explains the coordinates.
-- [Fitting a curve](APPROXIMATION.md) looks at how much of each column the rooms occupy.
-- [Building a walk](LIMIT.md) starts with a curve and tries to follow it on average.
-- [Checking every ray](UNIFORM.md) looks at the largest error in any direction.
+- [Reading the strip](docs/STRIP.md) compares two eleven-room walks and explains the coordinates.
+- [Fitting a curve](docs/APPROXIMATION.md) looks at how much of each column the rooms occupy.
+- [Building a walk](docs/LIMIT.md) starts with a curve and tries to follow it on average.
+- [Checking every ray](docs/UNIFORM.md) looks at the largest error in any direction.
 
 Run `python3 -m unittest` to check the examples and geometry.
+
+The scripts here handle the command line and drawings. The calculations
+live in [doors_core](doors_core). The [porting notes](docs/PORTING.md)
+describe the modules and [reference cases](tests/cases.json).

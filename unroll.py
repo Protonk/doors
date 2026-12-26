@@ -4,8 +4,8 @@ import argparse
 from math import atan2, ceil, cos, degrees, sin, sqrt, tau
 from pathlib import Path
 
-from doors import corners, place, sample, squared_distance
-from strip import Strip
+from doors_core.strip import Strip
+from doors_core.walk import corners, place, sample, squared_distance
 
 INK = "#211d38"
 RED = "#cc2248"

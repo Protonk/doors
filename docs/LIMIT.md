@@ -116,7 +116,7 @@ rays remain very wrong.
 
 ### 2. Make one turning walk with switchable blocks
 
-[weave.py](weave.py) uses an odd height b ≥ 7. Store each room center
+[weave.py](../doors_core/weave.py) uses an odd height b ≥ 7. Store each room center
 (x + 1/2, y) as the integer pair (x, y). The prescribed center of the
 disk is the origin in physical coordinates.
 

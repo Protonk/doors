@@ -5,21 +5,11 @@ from fractions import Fraction
 from math import cos, pi, sin, sqrt, tau
 from pathlib import Path
 
-from doors import place
-from fit import cells, score
-from search import chords, mitchell
-from thickness import boundary_profile
+from doors_core.fit import cells, score
+from doors_core.targets import chords, mitchell
+from doors_core.thickness import boundary_profile
+from doors_core.weave import at_length, check, weave
 from unroll import COLORS, INK, RED, text
-from weave import at_length, weave, word
-
-
-def check(rooms):
-    doors = word(rooms)
-    x0, y0 = rooms[0]
-    actual = place(doors)
-    if actual is None or any((x-x0, y-y0) != p for (x, y), p in zip(rooms, actual)):
-        raise ValueError("invalid walk")
-    return doors
 
 
 def footprint(rooms):

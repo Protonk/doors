@@ -1,62 +1,15 @@
 """Enumerate small runs, compare two fits, and find the closest walk to a curve."""
 
 import argparse
-from collections import Counter, defaultdict
-from math import log, log2, sqrt
 from pathlib import Path
 
 from approximate import PURPLE, LEFT, WIDTH, grid, path, traces
-from doors import place, valid_runs
-from fit import cells, experiment, score
-from strip import Strip
-from thickness import has_jump, profile
+from doors_core.search import catalog, nearest, wins
+from doors_core.strip import Strip
+from doors_core.targets import chords, mitchell
+from doors_core.thickness import profile
+from doors_core.walk import place
 from unroll import text
-
-
-def catalog(n):
-    """One key per distinct angular thickness, keeping all door strings."""
-    runs = defaultdict(list)
-    for word, rooms in valid_runs(n):
-        runs[profile(Strip(rooms))].append(word)
-    return runs
-
-
-def wins(runs, count=8, *, half_step=False):
-    """Compare equally many stored numbers, weighting each valid string once."""
-    counts = Counter()
-    for p, words in runs.items():
-        _, _, table, finer = experiment(p, count, half_step=half_step)
-        diff = table.rms - finer.rms
-        winner = "tie" if abs(diff) < 1e-10 else "table" if diff < 0 else "finer"
-        counts[winner, has_jump(p)] += len(words)
-    return counts
-
-
-def mitchell(x):
-    """Logarithm minus its endpoint chord, scaled to unit peak."""
-    peak = 1 / log(2) - 1
-    return (log2(1 + x) - x) / (log2(1 + peak) - peak)
-
-
-def chords(target, steps):
-    if steps < 1:
-        raise ValueError("use a positive number of target segments")
-    ys = [target(i / steps) for i in range(steps + 1)]
-    return list(zip(ys, ys[1:]))
-
-
-def nearest(runs, target, steps=128):
-    """Return RMS, a door string, mean bias and centered RMS for the best match."""
-    lines = chords(target, steps)
-    best = None
-    for p, words in runs.items():
-        rows = cells(p, steps)
-        rms = score(rows, lines).rms
-        bias = sum(c.mean - (a+b)/2 for c, (a, b) in zip(rows, lines)) / steps
-        shape = sqrt(max(0., rms**2 - bias**2))
-        if best is None or rms < best[0] - 1e-12:
-            best = rms, words[0], bias, shape
-    return best
 
 
 def mitchell_svg(result):

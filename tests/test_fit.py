@@ -2,11 +2,13 @@ from math import pi, tau
 import unittest
 from xml.etree import ElementTree
 
-from doors import place, sample, valid_runs
-from fit import experiment
-from search import catalog, mitchell, mitchell_svg, nearest, wins
-from strip import Strip
-from thickness import arcs, boundary_profile, has_jump, moments, profile, value
+from doors_core.fit import experiment
+from doors_core.search import catalog, nearest, wins
+from doors_core.strip import Strip
+from doors_core.targets import mitchell
+from doors_core.thickness import arcs, boundary_profile, has_jump, moments, profile, value
+from doors_core.walk import place, sample, valid_runs
+from search import mitchell_svg
 
 
 class ThicknessTests(unittest.TestCase):

@@ -40,7 +40,7 @@ steps, and matching a prescribed count changes which blocks are tall.
 At 200,000 rooms the new profile has thickness 0.4185 due east. Without
 the length adjustment it is zero there.
 
-[worst.py](worst.py) checks both one-sided limits at sector boundaries.
+[worst.py](../doors_core/worst.py) checks both one-sided limits at sector boundaries.
 On each arc it splits at extrema of the target and at stationary points
 of A sec² θ + B csc² θ, where tan⁴ θ = B/A when both terms are present.
 On a monotone piece each function lies between its endpoint values.
@@ -53,12 +53,12 @@ this construction.
 
 ## Construction
 
-Use [weave.py](weave.py) with `uniform=True`. Supply the target as a
+Use [weave.py](../doors_core/weave.py) with `uniform=True`. Supply the target as a
 function of turns and give its mean over one turn. For example, this
 walk aims for two peaks, one due east and the other due west.
 
     >>> from math import cos, tau
-    >>> from weave import at_length, word
+    >>> from doors_core.weave import at_length, word
     >>> rooms, r2 = at_length(50000, lambda x: (1 + cos(2*tau*x))/2, mean=.5, uniform=True)
     >>> len(word(rooms))
     50000

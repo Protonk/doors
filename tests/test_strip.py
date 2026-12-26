@@ -3,9 +3,9 @@ from math import radians
 import unittest
 from xml.etree import ElementTree
 
-from compare import groups
-from doors import measure, place, sample, valid_runs
-from strip import Strip
+from doors_core.search import groups
+from doors_core.strip import Strip
+from doors_core.walk import measure, place, sample, valid_runs
 from unroll import HEIGHT, WIDTH, curve, limits, svg
 
 

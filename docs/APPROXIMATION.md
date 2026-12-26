@@ -82,7 +82,7 @@ target should use the same scale as thickness. For example, try the
 square-root chord error, scaled to unit peak.
 
     >>> from math import sqrt
-    >>> from search import catalog, nearest
+    >>> from doors_core.search import catalog, nearest
     >>> def error(x):
     ...     return sqrt(1+x) - 1 - (sqrt(2)-1)*x
     >>> peak = 1 / (4*(sqrt(2)-1)**2) - 1
@@ -101,7 +101,7 @@ f(θ / 2π) = A sec² θ + B csc² θ.
 ```
 
 The two coefficients are rational because all offsets and R² are rational.
-[thickness.py](thickness.py) keeps the starting ray and coefficients at
+[thickness.py](../doors_core/thickness.py) keeps the starting ray and coefficients at
 each rule change. This gives a finite catalog at each length. For example,
 the 68 eight-room strings give 25 distinct thickness functions with the
 cut fixed. The form above is necessary. Which coefficient sequences a
@@ -110,7 +110,7 @@ For approximation, [the large-walk construction](LIMIT.md) shows that
 all continuous periodic functions taking values in [0,1] lie in the RMS
 closure of these profiles.
 
-[fit.py](fit.py) cuts each rule at the fitting grid and integrates f,
+[fit.py](../doors_core/fit.py) cuts each rule at the fitting grid and integrates f,
 t f and f² analytically in floating point, where t runs from 0 to 1
 within one cell. These moments suffice to fit and score any line there.
 The fit uses uniform angular weight. Plot resolution does not affect the

@@ -4,7 +4,7 @@ from fractions import Fraction
 from math import pi
 from typing import NamedTuple
 
-from doors import corners, enclosing_circle
+from .walk import corners, enclosing_circle
 
 
 class Wall(NamedTuple):
