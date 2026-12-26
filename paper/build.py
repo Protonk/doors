@@ -117,6 +117,10 @@ def browser(article, diagrams, claims, commit):
         links = ", ".join(f'<a href="#ref-{n}">{n}</a>' for n in match[1].split(", "))
         return f'[{links}]'
 
+    def crossrefs(s):
+        return re.sub(r"§([1-9]\d*)(?![\d/])",
+                      lambda m: f'<a href="#{article[int(m[1])].get("id")}">{m[0]}</a>', s)
+
     blocks = []
     ref = 0
     for section in article:
@@ -124,7 +128,8 @@ def browser(article, diagrams, claims, commit):
         for node in section:
             tag, s = node.tag, content(node)
             s = re.sub(r"\[(\d+(?:, \d+)*)\]", cite, s)
-            s = re.sub(r"§([1-8])(?![\d/])", lambda m: f'<a href="#{article[int(m[1])].get("id")}">{m[0]}</a>', s)
+            if tag != "ref":
+                s = crossrefs(s)
             if tag == "figure":
                 name = node.get("name")
                 img = svg(name, diagrams[name], s)
@@ -133,7 +138,7 @@ def browser(article, diagrams, claims, commit):
                 blocks.append('<div class="scroll"><table>')
                 for i, row in enumerate(rows(node)):
                     t = "th" if i == 0 else "td"
-                    line = "".join(f"<{t}>{escape(cell)}</{t}>" for cell in row)
+                    line = "".join(f"<{t}>{crossrefs(escape(cell))}</{t}>" for cell in row)
                     blocks.append("<tr>" + line + "</tr>")
                 blocks.append("</table></div>")
             elif tag == "ref":

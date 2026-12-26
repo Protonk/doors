@@ -35,12 +35,18 @@ class PaperTests(unittest.TestCase):
                     self.assertEqual(points[41+28*j:43+28*j], [(2*u-2, a), (2*u-1, a)])
 
     def test_tables(self):
-        for word, room, distances, true_radius in table("review"):
-            rooms = path(word)[1:-1]
-            self.assertEqual(room, str(rooms[-1]).replace("-", "−"))
+        walks = {name: path(word)[1:-1] for name, word in (("A", "LLRLR"), ("B", "LLRRL"))}
+        transactions = table("review")
+        self.assertEqual([(r[0], r[1]) for r in transactions], [("A", "A"), ("B", "B"), ("B", "A")])
+        for actual, proposed, distances, flags, correct in transactions:
+            rooms = walks[actual]
+            disks = history(walks[proposed])
+            center = disks[-1][0]
             self.assertEqual(distances, ", ".join(
-                str(squared_distance(c, (-1, -1))) for c in corners(rooms[-1:])))
-            self.assertEqual(true_radius, str(history(rooms)[-1][1]))
+                str(squared_distance(c, center)) for c in corners(rooms[-1:])))
+            retries = all_flags_for_history(rooms, disks)["strict"]
+            self.assertEqual(flags, "".join(str(int(bit)) for bit in retries))
+            self.assertEqual(correct, "Yes" if disks == history(rooms) else "No")
         rooms = path(flagship_word([1, 1]))[1:-1]
         readings = all_flags_for_history(rooms, history(rooms))
         for name, _, first, second in table("certificates"):
@@ -54,11 +60,28 @@ class PaperTests(unittest.TestCase):
             a+b+c: (a+"1"+c, int(b == "0")) for a, b, c in product("01", repeat=3)
         })
 
+    def test_reviewable_proposals(self):
+        # Hide the middle bit. For each proposal the verdict must agree
+        # on both messages in each class, including off-policy proposals.
+        def accepts(b, y):
+            return all(bit <= submitted for bit, submitted in zip(b, y))
+
+        rows = table("submission")
+        proposals = {"".join(y) for y in product("01", repeat=3)}
+        pairs = [messages.split(", ") for _, messages, _ in rows]
+        reviewable = {y for y in proposals
+                      if all(accepts(b, y) == accepts(c, y) for b, c in pairs)}
+        self.assertEqual(reviewable, {y for y, _, _ in rows})
+        self.assertTrue(accepts("100", "100"))
+        self.assertFalse(accepts("110", "100"))
+
     def test_proof_links(self):
         registry = {r["id"]: r for r in json.loads((ROOT / "lean/claims.json").read_text())}
         published = ROOT / "docs/paper"
         html = (published / "index.html").read_text()
         proofs = (published / "proofs.html").read_text()
+        self.assertTrue(set(re.findall(r'href="#([^"]+)"', html))
+                        <= set(re.findall(r'id="([^"]+)"', html)))
         used = re.findall(r'href="proofs.html#([A-Z]+-\d+)"', html)
         self.assertEqual(set(used), set(re.findall(r'<section id="(.*?)">', proofs)))
         self.assertEqual(used, [k for n in TEXT.iter() if n.tag in ("claim", "proof")

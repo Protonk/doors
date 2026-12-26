@@ -3,15 +3,17 @@
 <h1>Doors</h1>
 <subtitle>Recovery and review of minimum disk histories</subtitle>
 
-<abstract>A walker enters a new square at each step. An observer reports the smallest disk covering all squares so far. How much of the walk can a reader recover from the checks on those reports? What can the reader discard and still tell whether every disk is minimum? We study both questions for records of the distances to the four corners of each new square.</abstract>
+<abstract>On entering each room, an observer reports the smallest disk covering all rooms visited so far. Recovery asks which walk produced an accurate record. Review asks whether a proposed answer is correct.</abstract>
 
-<p>For each positive integer <i>N</i> we give a family of 2<sup>N</sup> walks of length 44<i>N</i> + 30. All their disk histories coincide, separately from each end. Even the complete families of minimal corner sets forcing the radii coincide. A record of one retry bit per arrival recovers the message. If the reader never clears that flag, its entire history agrees for all messages. With the arithmetic fixed, varying just the acceptance rule can reveal any prescribed subset of the bits.</p>
+<figure name="fork">The same disk is proposed at the fifth room of two walks. The marked corners are antipodal on the left. Both lie above the center on the right. The four distances from the center to the new corners agree up to order.</figure>
 
-<figure name="fork">The same disk is proposed on the fifth arrival. The marked corners on the left are antipodal. Those on the right lie above the center. Each drawing gives the same four distances from the center to the corners of the last square, up to order.</figure>
+<p>On these two walks the disks, unlabelled corner distances and retry bits identify the walk when the reports are truthful. The same record can accompany a correct submission on one walk and an incorrect submission on the other.</p>
 
-<p>With the corner labels, the reader can check the entire disk history. Dropping the labels makes that check impossible in general, even given the disks, exact distances and retry bits. Yet the same erasure leaves enough information to recover every message in our family from truthful reports.</p>
+<p>Conversely, for every <i>N</i> ≥ 1 we construct 2<sup>N</sup> walks of 44<i>N</i> + 30 rooms on which a reader can review every proposed disk history without knowing which walk was taken. For each direction, the true histories and all minimal sets of forcing corners agree across messages.</p>
 
-<note>The numbered results below link to Lean statements and proofs. Section 8 describes the arithmetic model and the one external number-theoretic bound.</note>
+<p>A verifier checks containment at two precisions. With the arithmetic fixed, its retry flags can reveal any prescribed subset of the <i>N</i> bits. Under the strict rule, a fixed observation lets a reader check every choice of precision if and only if it reveals the whole message.</p>
+
+<note>The identifiers link to Lean statements and proofs. See §9 for the arithmetic model and the external premise used in §6.</note>
 </section>
 
 <section id="review" label="01   /   Review">
@@ -20,22 +22,26 @@
 <p>Write <i>D</i><sub>k</sub> = (<i>c</i><sub>k</sub>, <i>R</i><sub>k</sub><sup>2</sup>) for the unique minimum enclosing disk of the first <i>k</i> squares. It suffices to cover their corners. Centers of competing disks range over the real plane. A submission gives one proposed disk per arrival, with rational center coordinates and squared radius. It can be wrong.</p>
 <proof>REV-009 GEO-003 GEO-001 GEO-008</proof>
 
-<h3>Two records of one submission</h3>
-<p>The reader receives the proposed disk, the four exact squared distances from its center to the new corners, and the outcome of the strict check (§5) applied to the proposed disk. We assume accurate distances and check outcomes, even for an incorrect disk. Let the ordered record list the distances southwest, northwest, southeast, northeast. The second record replaces each list by its multiset. Times and multiplicities survive.</p>
-<claim title="Theorem 1" refs="OBS-001 OBS-004 OBS-003">The ordered record determines the rooms and whether every submitted disk is minimum. No predicate of the second record decides the latter question for all legal five-room walks, even if every submitted disk covers its entire prefix.</claim>
-<p>For example, the east minus west squared distances along the bottom edge give twice the horizontal displacement of the room center from the proposed center. A corresponding vertical difference recovers the other coordinate.</p>
+<h3>Three submissions on two walks</h3>
+<p>The reader gets each proposed disk, the four exact squared distances from its center to the new corners, and the strict check outcome (§5). Distances and outcomes are accurate even when the proposal is wrong. The ordered record lists corners southwest, northwest, southeast, northeast. The unlabelled record replaces each list by its multiset.</p>
+
+<p>Both walks visit (0, 0), (−1, 0), (−1, −1), (−2, −1). The fifth room is (−2, −2) for A (LLRLR) and (−2, 0) for B (LLRRL). Submit the true history of the walk named in the second column.</p>
 <table>
-Word | Fifth room | Ordered squared distances | True final squared radius
-LLRLR | (−2, −2) | 9/2, 5/2, 5/2, 1/2 | 9/2
-LLRRL | (−2, 0) | 5/2, 9/2, 1/2, 5/2 | 13/4
+Walk | History | Squared distances at visit 5 | Retry flags | Correct?
+A | A | 9/2, 5/2, 5/2, 1/2 | 00001 | Yes
+B | B | 9/4, 13/4, 1/4, 5/4 | 00000 | Yes
+B | A | 5/2, 9/2, 1/2, 5/2 | 00001 | No
 </table>
-<p>Use the true disks for the first four common rooms. Then submit center (−1, −1) and squared radius 9/2 for both. Both histories give the retry flags 00001. The one means a second pass was needed. The second walk still fits the fourth disk, centered at (−1, −1/2). The check at the fifth square certifies containment. Establishing minimality also requires a lower bound.</p>
-<proof>OBS-002 GEO-014</proof>
+<caption>A’s last disk has center (−1, −1) and squared radius 9/2. B still fits the fourth disk, centered at (−1, −1/2) with squared radius 13/4. A one records a retry. B’s true fifth disk is ineligible for the check.</caption>
+<proof>OBS-002 GEO-014 OBS-007 OBS-008</proof>
+
+<claim title="Theorem 1" refs="OBS-001 OBS-004 OBS-009 OBS-010 OBS-011 OBS-003">The ordered record determines the rooms and whether every disk is minimum. On the pair above, the unlabelled record identifies the walk under truthful reporting. No test of that record decides correctness on all three rows, even though every disk covers its prefix.</claim>
+<p>Rows one and two differ. Rows one and three agree after erasure. With the labels intact, east minus west along the bottom edge gives twice the horizontal displacement of the room center from the proposed center. A vertical difference gives the other coordinate.</p>
 </section>
 
 <section id="family" label="02   /   Recovery">
 <h2>2. Which walk?</h2>
-<p>Now the reports are truthful. For the reverse history, reverse the order of the same physical squares, keeping their coordinates fixed. Equality in one direction always compares different messages. A walk's forward and reverse histories need not equal each other.</p>
+<p>Fix a public family of walks and a direction. Reverse observation takes the same physical squares in reverse order, keeping their coordinates fixed. We compare messages at equal visit numbers from the same end.</p>
 
 <claim title="Theorem 2" refs="REC-000 REC-035 REC-036">For every <i>N</i> ≥ 1 there are 2<sup>N</sup> distinct legal walks of 44<i>N</i> + 30 rooms with the same gates. At each arrival from either end, the same disk is minimum for every message and covers the union of their prefixes. The family of all inclusion-minimal sets of forcing corners is nonempty and identical across messages, even with each corner indexed by its supplier.</claim>
 
@@ -44,9 +50,10 @@ LLRRL | (−2, 0) | 5/2, 9/2, 1/2, 5/2 | 13/4
 <p>Every nonempty prefix has a basis. Each site in one lies on the rim. In the plane the familiar configurations are opposite endpoints of a diameter and triangles containing the center in their interior [3, 4]. The formal definition uses the lower bound directly, without needing a classification by size.</p>
 <proof>GEO-019 GEO-020 GEO-021</proof>
 
-<h3>A proof common to all messages</h3>
-<p>Given the public family and a visit, a reader can check coverage against the union of possible prefix rooms. One basis drawn from sites supplied by every variant establishes the matching lower bound. This certifies the disk for any member of the family. Membership of a particular walk remains a separate premise.</p>
-<p>Revealing every basis avoids a tie-breaking convention. The observation contains no choice by a sender between tied witnesses.</p>
+<h3>Review without recovery</h3>
+<p>Given the length and the promise of membership, the reader can compare a proposed history with the true history of the all-zero message. This decides correctness for every proposal. Even the complete true history reveals no bit of the message.</p>
+<proof>REC-037</proof>
+<p>At each visit a single disk covers the union of possible prefix rooms. One basis supplied by every variant gives the matching lower bound. Publishing all bases leaves no choice among tied witnesses. Membership in the family remains a premise.</p>
 
 <note>Word count. The underlying paths are self-avoiding walks on the directed L-lattice [1, 2]. Starting vertically, their axes alternate. Fixing the initial sign divides the count by two. The number of legal words of length <i>n</i> ≥ 1 is A322419(<i>n</i> + 1)/2. At five rooms there are sixteen words. The last letter counts even if two exits give the same rooms.</note>
 <proof>LAT-001</proof>
@@ -71,7 +78,7 @@ T     RLRRL (RRLL)^(4N+2) RL</pre>
 
 <section id="histories" label="04   /   Both ends">
 <h2>4. Every later disk</h2>
-<p>There is a second obligation after a write. A later disk can move. Whether a square was interior at one visit does not decide whether it can supply a witness at the next. The estimates below apply to the disk at the visit being checked.</p>
+<p>A later disk can move. To exclude a variable square from every later basis, we bound its distance from the center at each new visit.</p>
 <figure name="whole">The complete walk for 101. The three writes are marked at visits 42, 70 and 98. On the way back from the exit the two rows at the bottom supply the horizontal span before the observer reaches any write.</figure>
 <h3>Slack between columns</h3>
 <p>For two squares at the same height and horizontal separation <i>W</i>, interpolating corresponding corners to offset <i>z</i> saves <i>z</i>(<i>W</i> − <i>z</i>) in squared distance relative to the interpolated endpoint costs. Moving from height <i>y</i> to <i>a</i> at disk center height <i>v</i> costs, at the farthest corner,</p>
@@ -86,7 +93,7 @@ T     RLRRL (RRLL)^(4N+2) RL</pre>
 
 <section id="verification" label="05   /   Verification">
 <h2>5. One bit per arrival</h2>
-<p>Return to the family in §2. The observer computes the true disk. A second procedure checks containment of the new square at eligible visits. The reader gets a Boolean per arrival. Nothing about the coordinates, supports, disk or ordered distances need be transmitted to decode the message.</p>
+<p>On the family in §2 the observer computes the true disk. A verifier checks containment of the new square at eligible arrivals. The reader receives one retry bit per arrival.</p>
 <h3>The strict procedure</h3>
 <p>Eligibility means an integral center and squared radius <i>m</i> + ½ for an integer <i>m</i> ≥ 0. Otherwise emit zero. Each corner displacement has half-integer coordinates. Its squared length <i>D</i> is an even integer plus ½. A supporting corner makes <i>m</i> even, so the next possible value outside the disk is <i>m</i> + 2½.</p>
 <p>Use binary significands of <i>p</i> = max(2, bit length of <i>m</i>) bits, with sufficient exponent range. Convert the corner and center coordinates separately into outward intervals. Subtract in each coordinate, multiply each difference interval by itself and add the products. Round outwards at each operation. Require the upper endpoint <i>U</i> to satisfy</p>
@@ -98,14 +105,14 @@ T     RLRRL (RRLL)^(4N+2) RL</pre>
 <p>At initialization (<i>m</i> = 0), the first room succeeds immediately. The coordinate bounds use the entrance frame, since separately rounded inputs can depend on translation. The first retry occurs at visit 6, before any write. If the flag is never cleared, even its entire running history is constant over messages.</p>
 <proof>ARI-006 REC-003 REC-012 REC-004</proof>
 
-<p>For an executable check, supply rational disks with certificates of coverage and support. Whenever those certificates validate, the checked procedure produces the same retry history.</p>
-<proof>ARI-016 ARI-017 REC-028</proof>
-<claim title="Corollary 5" refs="OBS-005 OBS-006">With true reports, the reader of §1 can recover the message from disks and distance multisets alone. Membership of the squared radius in the multiset detects contact. No corner order or retry outcomes are needed.</claim>
+<p>Rational disks with valid coverage and support certificates yield the same retry history. These trusted bits also let a reader check proposed pass indices (§8).</p>
+<proof>ARI-016 ARI-017 REC-028 SUB-010</proof>
+<claim title="Corollary 5" refs="OBS-005 OBS-006">On truthful reports from this family, the unlabelled record of §1 recovers the message even after removing the flags. At each write the bit is one exactly when the squared radius occurs in the new distance multiset.</claim>
 </section>
 
 <section id="certificates" label="06   /   Certificates">
 <h2>6. Holding the arithmetic fixed</h2>
-<p>Compute both passes at every eligible corner, even when one suffices. Freeze this record for each walk. Change just the test applied to its upper endpoints. A flag now reports whether the second pass was needed, regardless of how many passes ran. Strict replay returns the original flags.</p>
+<p>At each eligible corner compute both passes, even when one suffices. Freeze the bounds for each walk. Vary only the acceptance test. A flag records whether the second pass was necessary. Strict replay reproduces the original retry history.</p>
 <proof>CRT-008 CRT-009</proof>
 <table>
 Rule | Accept the first upper bound if | Visit 42 | Visit 70
@@ -115,7 +122,7 @@ Wide | U ≤ m + 2 | 0 | 0
 </table>
 <caption>Room flags on 11. At visit 42 the two room maxima are 69 and 68½. At visit 70 they are 146 and 144½. Even 146 certifies containment because the next possible outside value is 146½.</caption>
 
-<p>All three tests agree on exact lattice distances. For <i>m</i> ≥ 2 they exhaust the first-pass behaviors of downward-closed upper-bound tests that accept the last inside value and reject the first outside one. The restriction to this information and this precision matters.</p>
+<p>All three tests agree on exact lattice distances. For <i>m</i> ≥ 2 they exhaust the first-pass behaviors of downward-closed upper-bound tests that accept the last inside value and reject the first outside one. The classification concerns the upper endpoint alone.</p>
 <proof>CRT-001 CRT-002 CRT-003</proof>
 
 <claim title="Theorem 6" refs="CRT-010 CRT-011 CRT-012 CRT-013 CRT-014">Choose among strict, closed and wide by a public function of <i>m</i> alone. Two messages of the same length give identical full flag histories exactly when they agree on a fixed subset of positions. Every subset is realizable. If <i>k</i> positions survive, there are 2<sup>k</sup> histories and 2<sup>N−k</sup> messages per history.</claim>
@@ -129,15 +136,15 @@ Wide | U ≤ m + 2 | 0 | 0
 
 <section id="submission" label="07   /   Submission">
 <h2>7. Which pass was submitted?</h2>
-<p>Instead of asking which pass first sufficed, let the sender choose a sufficient pass and report its index. Use the strict rule. At the <i>N</i> writes alone, send zero for the coarse pass and one for the fine pass. The reader knows the deterministic policy and receives only this string <i>y</i>. A message is compatible if the policy sends it to <i>y</i>. The sender may use the whole message <i>b</i>.</p>
-<p>The resulting constraint is componentwise. A coarse submission requires a zero in the message. Fine is always sufficient. Thus a submission is valid exactly when</p>
+<p>Keep the strict test. At each write a sender submits zero for the coarse pass (<i>p</i> bits) or one for the fine pass (2<i>p</i> bits). For recovery the reader receives only the string <i>y</i> and knows the sender’s deterministic policy. A message <i>b</i> is compatible if the policy sends it to <i>y</i>.</p>
+<p>Test the four upper bounds at the proposed precision. Fine always suffices. Coarse suffices exactly at zeros. Thus a proposal is valid precisely when</p>
 <eq><i>b</i><sub>j</sub> ≤ <i>y</i><sub>j</sub> for every <i>j</i>.</eq>
-<proof>SUB-001</proof>
-<p>Charge one unit wherever the sender uses fine although coarse would suffice. In the frozen experiment of §6 both passes have already run. This charge counts choices of evidence. It measures neither time nor the number of arithmetic operations.</p>
+<proof>SUB-001 SUB-015</proof>
+<p>Charge one unit for each fine submission where coarse suffices. Both passes have already run (§6). The sender may use the whole message.</p>
 
-<claim title="Theorem 7" refs="SUB-005 SUB-006">Fix an integer budget 0 ≤ <i>t</i> ≤ <i>N</i> on every input. Under every valid deterministic policy within budget, some attained submission has at most 2<sup>t</sup> compatible messages. There is a policy within budget for which every attained submission has exactly 2<sup>t</sup> compatible messages.</claim>
+<claim title="Theorem 7" refs="SUB-005 SUB-006 SUB-007">Fix an integer budget 0 ≤ <i>t</i> ≤ <i>N</i> on every input. Under every valid deterministic policy within budget, some attained submission has at most 2<sup>t</sup> compatible messages. There is a policy within budget for which every attained submission has exactly 2<sup>t</sup> compatible messages.</claim>
 
-<p>The submission on the all-zero message already gives the upper bound. For the attaining policy, designate <i>t</i> positions in advance. Always submit fine there. Elsewhere submit the first sufficient pass. Here is the complete record for three bits with the middle position designated.</p>
+<p>The upper bound uses the submission on the all-zero message. To attain it, designate <i>t</i> positions in advance. Always submit fine there and the first sufficient pass elsewhere. Here the sender designates the middle position.</p>
 <table>
 Submission | Messages | Extra costs in order
 010 | 000, 010 | 1, 0
@@ -150,8 +157,32 @@ Submission | Messages | Extra costs in order
 <proof>SUB-002 SUB-003 SUB-004</proof>
 </section>
 
-<section id="sources" label="08   /   Sources">
-<h2>8. Sources and scope</h2>
+<section id="pass-review" label="08   /   Pass review">
+<h2>8. Which submissions can be checked?</h2>
+<p>Now the sender may be wrong. The reader receives a trusted observation <i>S</i>(<i>b</i>), the same for every proposal <i>y</i> about that message. The question is whether the indicated passes suffice under the strict rule. The reader need not know how the sender chose them.</p>
+
+<claim title="Theorem 8" refs="SUB-008 SUB-009">A single test of <i>S</i>(<i>b</i>) and <i>y</i> decides sufficiency for every message and every proposal if and only if a decoder of <i>S</i>(<i>b</i>) recovers the whole message.</claim>
+<p>Consider the proposal with coarse at position <i>j</i> and fine everywhere else. Its verdict is yes exactly when <i>b</i><sub>j</sub> is zero. A decoder supplies all the bits needed for the comparisons in §7. The strict retry record of §5 is one such observation.</p>
+
+<h3>Partial observations</h3>
+<p>Take <i>S</i> to be the complete replay history of §6. Call a fixed proposal <i>reviewable</i> if its verdict can be determined from that history for every message. The replay policy may differ from the strict rule used to judge the proposal.</p>
+<claim title="Theorem 9" refs="SUB-011 SUB-012">If the replay retains <i>k</i> positions, exactly 2<sup>k</sup> proposals are reviewable. They are precisely the strings requesting fine at every hidden position.</claim>
+
+<p>Hide the middle bit. The four proposals in the table in §7 are exactly the reviewable ones. The proposal 100 suffices for message 100 and fails for 110, yet their observed histories agree.</p>
+<p>Designate the hidden positions in the policy of §7. Its outputs are precisely the reviewable proposals. Among senders whose outputs are always valid and reviewable, this policy minimizes the worst-case cost at <i>N</i> − <i>k</i> extra fine passes.</p>
+<proof>SUB-013 SUB-014</proof>
+
+<h3>Recovery and review</h3>
+<table>
+Experiment | Recovery | Review
+Unlabelled pair (§1) | Walk on truthful reports | Rows 1 and 3 indistinguishable
+Public family (§2) | No bits from the disks | All proposed disk histories
+Replay (§8) | All bits iff k = N | All pass strings iff k = N
+</table>
+</section>
+
+<section id="sources" label="09   /   Sources">
+<h2>9. Sources and scope</h2>
 <p>Ashby [9] asks when an input string can be inferred from a transducer’s output string. Tait [10] treats the changing support of a minimum circle and the rules of a labyrinth in separate examples. Here the input is a walk, and each observation specifies exactly which parts of a disk calculation the reader receives.</p>
 <p>For the minimum disk we use the lower-bound viewpoint of [3, 4]. For arithmetic, the distinction between reported values and diagnostics occurs in [5]. Testing and clearing arithmetic indicators is documented in [11]. The interval checks use the filtering principle of [6]. Our flag records the need for refinement under a specified test.</p>
 
