@@ -74,6 +74,9 @@ disk history whose correctness is in doubt?
   proposals can be judged on all messages. They are the outputs of the
   SUB-007 policy designating the hidden positions. The least worst-case
   budget for valid, reviewable outputs is n − k.
+  [SUB-015](../lean/Doors/Observation/Pass.lean) checks that the pass
+  protocol agrees with applying the strict test to all four upper
+  endpoints at the proposed precision, including an optional fine pass.
 * [LAT-001](../lean/Doors/Walk/Lattice.lean) counts the two directions
   of the first vertical edge of a rooted alternating self-avoiding walk.
   [A322419](https://oeis.org/A322419) uses the edge count including both

@@ -2357,5 +2357,21 @@
       "SUB-011"
     ],
     "implementation_correspondence": "Three-bit replays and proposals in julia/test/recovery.jl."
+  },
+  {
+    "id": "SUB-015",
+    "title": "Check the submitted pass at all four corners",
+    "informal_source": "docs/FORMALIZATION.md",
+    "status": "proved",
+    "declaration": "Doors.Submission.sufficient_iff_checks",
+    "source": "Doors/Observation/Pass.lean",
+    "scope": "The retry-based condition agrees with checking every selected pass directly, even when the fine precision was optional.",
+    "assumptions": "The encoding family in the entrance frame, with the strict upper-bound test at each write.",
+    "dependencies": [
+      "SUB-001",
+      "CRT-010",
+      "REC-024"
+    ],
+    "implementation_correspondence": "Selected upper endpoints for all three-bit messages and proposals in julia/test/recovery.jl."
   }
 ]

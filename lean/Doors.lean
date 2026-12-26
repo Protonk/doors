@@ -17,4 +17,5 @@ import Doors.Results.Certificates
 import Doors.Results.Evidence
 import Doors.Results.Readings
 import Doors.Results.Review
+import Doors.Observation.Pass
 import Doors.Walk.Lattice

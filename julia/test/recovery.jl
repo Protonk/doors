@@ -133,7 +133,11 @@ end
     # A strict coarse pass can be proposed only where it actually suffices.
     writes = 42:28:98
     strict = [certificate_flags(_ -> :strict,t)[writes] for t in traces]
-    sufficient(i,y) = all(strict[i] .<= y)
+    sufficient(i,y) = all(t.upper[1+pass] < t.m+1
+                          for (t,pass) in zip(traces[i][writes],y))
+    for i in eachindex(traces), y in messages
+        @test sufficient(i,y) == all(strict[i] .<= y)
+    end
     for mask in messages
         function choose(m)
             j = max(0,isqrt(max(0,m-12))-7) ÷ 4
