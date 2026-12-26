@@ -49,7 +49,7 @@ function certificate_trace(rooms,disks=history(rooms))
     status(ok) = ok[1] ? :first : ok[2] ? :retry : :failed
     map(rooms,disks) do room,d
         if !all(isinteger,d.center) || denominator(d.r2)!=2
-            return (;bits=nothing,upper=nothing,once_upper=nothing,
+            return (;m=nothing,bits=nothing,upper=nothing,once_upper=nothing,
                     strict=:skipped,closed=:skipped,wide=:skipped,once=:skipped,
                     once_closed=:skipped)
         end
@@ -69,8 +69,24 @@ function certificate_trace(rooms,disks=history(rooms))
         once_upper = map(a -> a.once,passes)
         # Compare BigFloat endpoints to exact BigInt thresholds. In particular
         # m+2 can be a power of two and equality is a successful closed test.
-        (;bits,upper,once_upper,strict=status(upper .< m+1),
+        (;m,bits,upper,once_upper,strict=status(upper .< m+1),
           closed=status(upper .<= m+1),wide=status(upper .<= m+2),
           once=status(once_upper .< m+1),once_closed=status(once_upper .<= m+1))
     end
+end
+
+"""Read a frozen trace under a public rule m -> :strict, :closed or :wide.
+The projection theorem assumes the rule is a fixed function of m alone.
+"""
+function certificate_flags(rule,trace)
+    flags = falses(length(trace))
+    for (k,t) in enumerate(trace)
+        isnothing(t.m) && continue
+        choice = rule(t.m)
+        choice in (:strict,:closed,:wide) || throw(ArgumentError("unknown certificate"))
+        status = getproperty(t,choice)
+        status in (:first,:retry) || throw(Indeterminate("uncertified room at visit $k"))
+        flags[k] = status == :retry
+    end
+    flags
 end

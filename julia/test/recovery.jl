@@ -126,3 +126,25 @@ end
     @test t.upper == (6,5//2) && t.wide == :retry
     @test t.once_upper == (3,5//2) && t.once_closed == :first
 end
+
+@testset "all projections of three bits from fixed arithmetic" begin
+    messages = vec(collect(Iterators.product(0:1,0:1,0:1)))
+    traces = [certificate_trace(place(flag_word(b))) for b in messages]
+    for mask in messages
+        function choose(m)
+            j = max(0,isqrt(max(0,m-12))-7) ÷ 4
+            j < length(mask) && mask[j+1]==1 ? :strict : :wide
+        end
+        words = [certificate_flags(choose,t) for t in traces]
+        for (b,word) in zip(messages,words)
+            @test decode_flags(word)==collect(b .* mask)
+            @test findall(word .!= first(words))==[42+28*(i-1) for i in 1:3 if b[i]*mask[i]==1]
+            @test count(==(word),words)==2^(3-sum(mask))
+        end
+        @test length(unique(words))==2^sum(mask)
+    end
+    @test length(unique([certificate_flags(_ -> :closed,t) for t in traces]))==4
+    @test_throws ArgumentError certificate_flags(_ -> :once,first(traces))
+    bad = certificate_trace([(3,0)],[Disk((0,0),1//2)])
+    @test_throws Indeterminate certificate_flags(_ -> :wide,bad)
+end

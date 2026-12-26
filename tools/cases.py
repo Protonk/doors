@@ -9,7 +9,7 @@ A skipped visit has no corners. A final comparison must certify Less.
 
 import argparse
 from fractions import Fraction as F
-from itertools import accumulate, product
+from itertools import accumulate
 import json
 import os
 from pathlib import Path
@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "tests" / "lean-cases.json"
 sys.path.insert(0, str(ROOT))
 from doors_core.cantor import message
+from doors_core.intervals import distance
 from doors_core.reversal import history, path, supports
 from doors_core.walk import corners, place
 
@@ -37,30 +38,6 @@ def reports(rooms, disks):
         rows.append(dict(x=pair(x), y=pair(y), r2=pair(r2),
                          support=[(int(2*u), int(2*v)) for u, v in witness.corners]))
     return rows
-
-
-def outward(p, lo, hi):
-    """Exact rational endpoints, rounded independently, no exponent cutoff."""
-    def floor(q):
-        if not q:
-            return F(0)
-        e = abs(q.numerator).bit_length() - q.denominator.bit_length()
-        if abs(q) < F(2)**e:
-            e -= 1
-        step = F(2)**(e + 1 - p)
-        return (q // step) * step
-    return floor(lo), -floor(-hi)
-
-
-def distance(p, corner, center):
-    squares = []
-    for x, c in zip(corner, center):
-        a, b = outward(p, x, x)
-        l, h = outward(p, c, c)
-        dx = outward(p, a - h, b - l)
-        products = [u*v for u, v in product(dx, repeat=2)]
-        squares.append(outward(p, min(products), max(products)))
-    return outward(p, *(sum(v) for v in zip(*squares)))
 
 
 def check_room(room, disk, extra=0):

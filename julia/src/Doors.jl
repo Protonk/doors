@@ -8,7 +8,7 @@ export Q, Disk, place, path, door_word, valid_runs, reversed, register, decision
        hallway, message, staircase, samples, decode, signal, counters, candidates,
        check_instrument, pooled_walk, recover_pair, forks, distinguishing_omissions,
        addition_trace, corner_checks, retry_digit,
-       flag_word, retry_flags, decode_flags, certificate_trace,
+       flag_word, retry_flags, decode_flags, certificate_trace, certificate_flags,
        obstruction, Enclosure, Order, Less, Equal, Greater, Unresolved, decide,
        number, refine, certify, Indeterminate, radial_strip, profile, has_jump,
        closed_axis, boundary_profile, solid_plan, build, inner_radius2,
