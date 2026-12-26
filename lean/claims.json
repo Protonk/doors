@@ -284,12 +284,29 @@
     "implementation_correspondence": "julia/src/Disk.jl"
   },
   {
+    "id": "REC-000",
+    "title": "Arithmetic recovery",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Results.recovery",
+    "source": "Doors/Results/Capacity.lean",
+    "scope": "Exactly 2^N distinct legal routes of length 44N+30, common forward and reverse disks, Boolean decoding and sticky loss.",
+    "assumptions": "Positive N. Ideal exponent range.",
+    "dependencies": [
+      "REC-001",
+      "REC-002",
+      "REC-003",
+      "REC-004"
+    ],
+    "implementation_correspondence": "Julia and Python are separate witnesses."
+  },
+  {
     "id": "REC-001",
     "title": "Flag family legality and length",
     "informal_source": "docs/RECOVERY.md",
-    "status": "informal",
-    "declaration": null,
-    "source": null,
+    "status": "proved",
+    "declaration": "Doors.Results.recovery_legal",
+    "source": "Doors/Results/Recovery.lean",
     "scope": "44N+30 rooms with gates and axis alternation.",
     "assumptions": "Nonempty Boolean list.",
     "dependencies": [],
@@ -299,9 +316,9 @@
     "id": "REC-002",
     "title": "Equality of complete disk histories",
     "informal_source": "docs/RECOVERY.md",
-    "status": "informal",
-    "declaration": null,
-    "source": null,
+    "status": "proved",
+    "declaration": "Doors.Flag.histories",
+    "source": "Doors/Construction/Histories.lean",
     "scope": "Equality across messages separately in each direction.",
     "assumptions": "Equal positive bit lengths.",
     "dependencies": [
@@ -316,9 +333,9 @@
     "id": "REC-003",
     "title": "Recovery by read and clear",
     "informal_source": "docs/RECOVERY.md",
-    "status": "informal",
-    "declaration": null,
-    "source": null,
+    "status": "proved",
+    "declaration": "Doors.Results.recovery_read_clear",
+    "source": "Doors/Results/Recovery.lean",
     "scope": "Decode from the Boolean vector alone.",
     "assumptions": "Public clock and prescribed precision.",
     "dependencies": [
@@ -331,9 +348,9 @@
     "id": "REC-004",
     "title": "Loss under sticky accumulation",
     "informal_source": "docs/RECOVERY.md",
-    "status": "informal",
-    "declaration": null,
-    "source": null,
+    "status": "proved",
+    "declaration": "Doors.Results.recovery_sticky",
+    "source": "Doors/Results/Recovery.lean",
     "scope": "Identical sticky histories with first firing at 6.",
     "assumptions": "Equal positive lengths.",
     "dependencies": [
@@ -345,9 +362,9 @@
     "id": "REC-005",
     "title": "Padded linear lower bound",
     "informal_source": "docs/RECOVERY.md",
-    "status": "informal",
-    "declaration": null,
-    "source": null,
+    "status": "proved",
+    "declaration": "Doors.Results.recovery_lower_bound",
+    "source": "Doors/Results/Capacity.lean",
     "scope": "At length n recover floor((n−30)/44) bits.",
     "assumptions": "n ≥ 118.",
     "dependencies": [
@@ -360,9 +377,9 @@
     "id": "REC-006",
     "title": "Geometric contact observation",
     "informal_source": "docs/RECOVERY.md",
-    "status": "informal",
-    "declaration": null,
-    "source": null,
+    "status": "proved",
+    "declaration": "Doors.Results.recovery_geometric",
+    "source": "Doors/Results/Recovery.lean",
     "scope": "Optional contacts at 42+28j reveal bit j.",
     "assumptions": "Original frame and eligibility rule.",
     "dependencies": [
@@ -383,6 +400,140 @@
       "REC-005"
     ],
     "implementation_correspondence": "No assertion of optimality."
+  },
+  {
+    "id": "REC-008",
+    "title": "Length of the flag walk",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Results.recovery_length",
+    "source": "Doors/Results/Recovery.lean",
+    "scope": "44N+30 rooms.",
+    "assumptions": "Positive message length.",
+    "dependencies": [],
+    "implementation_correspondence": "julia/test/recovery.jl"
+  },
+  {
+    "id": "REC-009",
+    "title": "Physical route agrees with the turn word",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.trace_flagWord",
+    "source": "Doors/Walk/Flag.lean",
+    "scope": "Execute all turns through the exit.",
+    "assumptions": "Nonempty message.",
+    "dependencies": [],
+    "implementation_correspondence": "flag_word in julia/src/Recovery.jl"
+  },
+  {
+    "id": "REC-010",
+    "title": "At visit 42 + 28j",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Results.recovery_bit",
+    "source": "Doors/Results/Recovery.lean",
+    "scope": "The arithmetic flag equals the supplied bit.",
+    "assumptions": "Valid zero-based bit index.",
+    "dependencies": [
+      "ARI-005",
+      "REC-006"
+    ],
+    "implementation_correspondence": "julia/test/recovery.jl"
+  },
+  {
+    "id": "REC-011",
+    "title": "All other visits",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Results.recovery_elsewhere",
+    "source": "Doors/Results/Recovery.lean",
+    "scope": "No other flag can differ across the family.",
+    "assumptions": "Equal lengths, index outside signal positions.",
+    "dependencies": [
+      "ARI-005",
+      "REC-002"
+    ],
+    "implementation_correspondence": "julia/test/recovery.jl"
+  },
+  {
+    "id": "REC-012",
+    "title": "First retry",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Results.recovery_first",
+    "source": "Doors/Results/Recovery.lean",
+    "scope": "The first set flag occurs at visit six.",
+    "assumptions": "The common approach.",
+    "dependencies": [
+      "ARI-005"
+    ],
+    "implementation_correspondence": "julia/test/recovery.jl"
+  },
+  {
+    "id": "REC-013",
+    "title": "All required checks succeed",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Results.recovery_success",
+    "source": "Doors/Results/Recovery.lean",
+    "scope": "Every flag agrees with the geometric criterion.",
+    "assumptions": "Original frame.",
+    "dependencies": [
+      "ARI-005"
+    ],
+    "implementation_correspondence": "Julia throws on failure."
+  },
+  {
+    "id": "REC-014",
+    "title": "Geometric decoding alone",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Results.decode_of_geometric",
+    "source": "Doors/Results/Recovery.lean",
+    "scope": "Only the observation matching the geometric flag schedule is needed.",
+    "assumptions": "Nonempty message and matching observation.",
+    "dependencies": [
+      "REC-006"
+    ],
+    "implementation_correspondence": "Python witness."
+  },
+  {
+    "id": "REC-015",
+    "title": "No contact at the first variable room",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Flag.first_interior",
+    "source": "Doors/Construction/Forward.lean",
+    "scope": "The first variable room is strictly interior to the writing disk.",
+    "assumptions": "h ≥ 14.",
+    "dependencies": [],
+    "implementation_correspondence": "Coordinate formula."
+  },
+  {
+    "id": "REC-016",
+    "title": "Optional rim contact",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Flag.second_rim",
+    "source": "Doors/Construction/Forward.lean",
+    "scope": "The second variable room meets the writing disk rim exactly for a one.",
+    "assumptions": "h ≥ 14.",
+    "dependencies": [],
+    "implementation_correspondence": "Coordinate formula."
+  },
+  {
+    "id": "REC-017",
+    "title": "Any amount of padding",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Results.padded",
+    "source": "Doors/Results/Capacity.lean",
+    "scope": "The two extra rows work for any finite padding length.",
+    "assumptions": "At least two bits, public length.",
+    "dependencies": [
+      "REC-002"
+    ],
+    "implementation_correspondence": "Julia tests 43 extra rooms."
   },
   {
     "id": "REV-001",
