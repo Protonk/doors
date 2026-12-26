@@ -262,7 +262,21 @@
     "dependencies": [
       "CAN-003"
     ],
-    "implementation_correspondence": "julia/test/diagnostics.jl"
+    "implementation_correspondence": "julia/test/diagnostics.jl and both 13-room portable cases"
+  },
+  {
+    "id": "ARI-021",
+    "title": "An inconclusive first attempt can precede rejection",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Arithmetic.outside_rejected",
+    "source": "Doors/Arithmetic/Retry.lean",
+    "scope": "Ignoring the containment premise confuses failed verification with a published retry bit",
+    "assumptions": "Outside corner, m = 2 and center (0,1)",
+    "dependencies": [
+      "ARI-002"
+    ],
+    "implementation_correspondence": "Compare julia/src/Diagnostics.jl"
   },
   {
     "id": "CAN-000",
@@ -291,7 +305,7 @@
     "declaration": "Doors.Cantor.forward",
     "source": "Doors/Construction/CantorHistory.lean",
     "scope": "All forward reports agree across messages.",
-    "assumptions": "Equal positive lengths.",
+    "assumptions": "Equal message lengths.",
     "dependencies": [
       "GEO-001",
       "GEO-004"
@@ -348,7 +362,7 @@
     "declaration": "Doors.Cantor.stream_constant",
     "source": "Doors/Construction/CantorStream.lean",
     "scope": "Every full finite-prefix report agrees across streams.",
-    "assumptions": "Binary streams, prefix topology.",
+    "assumptions": "Binary streams, reports at finite prefix lengths.",
     "dependencies": [
       "CAN-001",
       "CAN-002"
@@ -600,7 +614,7 @@
     "declaration": "Doors.interpolation_slack",
     "source": "Doors/Geometry/Slack.lean",
     "scope": "Saving z(W−z) in squared distance.",
-    "assumptions": "Fixed height, 0 ≤ z ≤ W.",
+    "assumptions": "Real arguments. The containment application takes 0 ≤ z ≤ W.",
     "dependencies": [],
     "implementation_correspondence": "No floating arithmetic."
   },
@@ -648,7 +662,7 @@
     "declaration": "Doors.support_minimum",
     "source": "Doors/Geometry/Support.lean",
     "scope": "A covered disk is minimal if its center lies in the convex hull of boundary witnesses.",
-    "assumptions": "All witnesses lie in the closed squares.",
+    "assumptions": "Coverage, boundary witnesses in the occupied squares, and center in their convex hull.",
     "dependencies": [],
     "implementation_correspondence": "supports in julia/src/Disk.jl"
   },
@@ -1277,7 +1291,7 @@
     "declaration": "Doors.reversed_reversed",
     "source": "Doors/Walk/Reversal.lean",
     "scope": "Reverse order and exchange turns, including the exit turn.",
-    "assumptions": "Legal word.",
+    "assumptions": "Any turn word, including the empty word.",
     "dependencies": [],
     "implementation_correspondence": "tests/test_reversal.py"
   },
@@ -1289,7 +1303,7 @@
     "declaration": "Doors.compulsion_conservation",
     "source": "Doors/Walk/Contacts.lean",
     "scope": "Only gate contacts contribute to directional discrepancy.",
-    "assumptions": "Distinct gates and rooms.",
+    "assumptions": "A legal alternating walk with both gates reserved.",
     "dependencies": [
       "REV-001"
     ],

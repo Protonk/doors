@@ -197,4 +197,14 @@ theorem verify_eq {m : ℕ} {cx cy x y : ℤ} (hm : m % 2 = 0)
     have hb := doubled_less horigin hrim.le
     simp [ha, hb, hpos, hrim]
 
+/-- Containment matters. Even m, the origin bound and odd corner coordinates
+alone permit an unresolved comparison followed by a certified rejection.
+The distance interval in physical units is [3,8], with cutoff 3. -/
+theorem outside_rejected :
+    (distanceBounds 2 0 1 (-3) 5).lo = 12 ∧
+    (distanceBounds 2 0 1 (-3) 5).hi = 32 ∧
+    attempt 2 2 0 1 (-3) 5 = .unresolved ∧
+    attempt 4 2 0 1 (-3) 5 = .greater ∧
+    verify 2 0 1 (-3) 5 = none := by decide
+
 end Doors.Arithmetic
