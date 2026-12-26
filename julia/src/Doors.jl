@@ -8,12 +8,17 @@ export Q, Disk, place, path, door_word, valid_runs, reversed, register, decision
        hallway, message, staircase, samples, decode, signal, counters, candidates,
        check_instrument, pooled_walk, recover_pair, forks, distinguishing_omissions,
        obstruction, Enclosure, Order, Less, Equal, Greater, Unresolved, decide,
-       number, refine, certify, Indeterminate
+       number, refine, certify, Indeterminate, radial_strip, profile, has_jump,
+       closed_axis, boundary_profile, solid_plan, build, inner_radius2,
+       mitchell, cells, experiment, catalog, wins, nearest
 
 include("Arithmetic.jl")
 include("Walk.jl")
 include("Disk.jl")
 include("Reversal.jl")
 include("Cantor.jl")
+include("Strip.jl")
+include("Solid.jl")
+include("Fit.jl")
 
 end

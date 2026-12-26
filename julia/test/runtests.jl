@@ -83,3 +83,63 @@ end
     @test forks(13)==(count=106,ties=4)
     @test check_instrument()==(checked=2081,matches=[[1,10,16],[2,8,17]])
 end
+
+@testset "strips and exposed walls" begin
+    for t in cases.walks
+        rooms = place(t.doors)
+        haskey(t,"rooms") && @test rooms==Tuple.(t.rooms)
+        s = radial_strip(rooms)
+        @test s.disk==Disk(Tuple(q.(t.center)),q(t.diameter_squared)/4)
+        @test (s.occupied,s.before,s.between)==(length(rooms),q(t.before),q(t.between))
+        p = profile(s)
+        @test p==boundary_profile(rooms,s.disk)
+        if haskey(t,"east_limits")
+            @test [p[end][2][1],p[1][2][1]]==q.(t.east_limits)
+            @test first(closed_axis(rooms,s.disk,1))==q(t.closed_east)
+        end
+        if haskey(t,"rms_8")
+            for T in (Float64,BigFloat,Enclosure)
+                fits = experiment(p;T)
+                @test all(abs(lowerfit - expected)<1e-9
+                          for (fit,expected) in zip(fits,t.rms_8)
+                          for lowerfit in (T==Enclosure ? IA.bounds(fit.rms) : (fit.rms,)))
+            end
+        end
+    end
+    for n in 1:8, (_,rooms) in valid_runs(n)
+        s = radial_strip(rooms)
+        @test s.occupied==n
+        @test profile(s)==boundary_profile(rooms,s.disk)
+        area = sum(first,cells(profile(s),7))/7
+        @test area≈n/(π*Float64(s.disk.r2)) atol=1e-12
+    end
+end
+
+@testset "periodic fits and search" begin
+    square = profile(radial_strip(place("L")))
+    @test isnothing(experiment(square,8192)[4].rms)
+    rect = profile(radial_strip(place("LRRLLRRLLRRLLR")))
+    for (half_step,rms) in ((false,.07419105),(true,.07250133))
+        fits = experiment(rect;half_step,T=Enclosure)
+        @test decide(fits[3].rms,fits[4].rms)==(half_step ? Greater : Less)
+        @test experiment(rect;joint=true,half_step)[3].rms≈rms atol=1e-8
+    end
+    runs = catalog(8)
+    @test length(runs)==25
+    @test wins(runs)[(:table,true)]==8
+    best = nearest(catalog(9))
+    @test best.word=="LRLRRLRRL"
+    @test best.rms≈.2064695 atol=1e-7
+end
+
+@testset "solid disk" begin
+    @test_throws ArgumentError solid_plan(267)
+    for t in cases.solid
+        rooms,d = build(solid_plan(t.rooms))
+        @test length(door_word(rooms))==t.rooms
+        @test 4d.r2==q(t.diameter_squared)
+        @test inner_radius2(rooms)==q(t.inner_radius_squared)
+        @test all(p->Doors.dist2(p,d.center)<=d.r2,corners(rooms))
+        @test any(s->length(s.corners)==2,supports(rooms,d))
+    end
+end
