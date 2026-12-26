@@ -3,7 +3,7 @@ import unittest
 from xml.etree import ElementTree
 
 from approximate import summary, svg
-from doors_core.fit import Cell, experiment, intervals, score
+from doors_core.fit import Cell, cells, experiment, intervals, score
 from doors_core.search import catalog, nearest, wins
 from doors_core.strip import Strip
 from doors_core.targets import mitchell
@@ -87,6 +87,17 @@ class ThicknessTests(unittest.TestCase):
 
 
 class SearchTests(unittest.TestCase):
+    def test_joint_fit_closes_and_centers(self):
+        p = profile(Strip(sample(32, 42)[1]))
+        frozen = experiment(p)
+        joint = experiment(p, joint=True)
+        for i in (0, 1, 3):
+            self.assertEqual(frozen[i], joint[i])
+        self.assertLess(joint[2].rms, frozen[2].rms)
+        self.assertAlmostEqual(fsum(b-a for a, b in joint[2].lines), 0)
+        for row, (a, b) in zip(cells(p, 8), joint[2].lines):
+            self.assertAlmostEqual((a+b)/2, row.mean)
+
     def test_rectangle_grid_alignment(self):
         p = profile(Strip(place("LRRLLRRLLRRLLR")))
         self.assertFalse(has_jump(p))
@@ -95,6 +106,11 @@ class SearchTests(unittest.TestCase):
         self.assertAlmostEqual(fine.rms, shifted_fine.rms)
         self.assertLess(table.rms, fine.rms)
         self.assertGreater(shifted.rms, fine.rms)
+        for shift, expected in [(False, .07419105), (True, .07250133)]:
+            result = experiment(p, half_step=shift, joint=True)[2]
+            self.assertAlmostEqual(result.rms, expected)
+            counts = wins({p: ["rectangle"]}, half_step=shift, joint=True)
+            self.assertEqual(counts["table", False], 1)
 
     def test_profile_counts(self):
         runs = catalog(8)

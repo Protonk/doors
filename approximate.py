@@ -134,14 +134,18 @@ def svg(p, fits, names, caption):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--knots", type=int, default=8, help="coarse knot count (default 8)")
+    parser.add_argument("--joint", action="store_true",
+                        help="fit the periodic line and offsets together")
     args, rooms, caption, name = select_run(parser)
     k = args.knots
     if k < 2:
         parser.error("use at least two knots")
     p = profile(Strip(rooms))
-    fits = experiment(p, k)
-    names = ["Share", f"{k} knots", f"{k} + {k} offsets", f"{2*k} knots"]
-    output = Path(f"run-{name}-fit-{k}.svg")
+    fits = experiment(p, k, joint=args.joint)
+    table = f"Joint {k} + {k}" if args.joint else f"{k} + {k} offsets"
+    names = ["Share", f"{k} knots", table, f"{2*k} knots"]
+    suffix = "-joint" if args.joint else ""
+    output = Path(f"run-{name}-fit-{k}{suffix}.svg")
     output.write_text(svg(p, fits, names, caption), encoding="utf-8")
     print(caption, " ", output)
     print("Estimate            RMS    MSE removed    A worst interval  Fraction of remaining MSE")

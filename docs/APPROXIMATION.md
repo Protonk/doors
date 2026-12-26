@@ -45,7 +45,7 @@ python3 search.py 8 11 --knots 4 # a smaller search
 ```
 
 The default search counts all 3,080 valid strings, including distinct
-exits. The table wins 238 times. In 236 of these runs the thickness itself
+exits. Freezing the line first, the table wins 238 times. In 236 of these runs the thickness itself
 has a jump. A jump can occur when the ray from the disk center lies along
 a room wall. At other angles the ray can change walls at a corner, but
 the distances on either side converge to the same value. Here a jump
@@ -60,6 +60,37 @@ the first knot by half a coarse interval raises the table error to
 0.101608. The fine grid is unchanged up to relabeling. Across the full
 search the shifted table wins 98 times. The apparent advantage depends
 on how the grid lines up with the rooms.
+
+## What does freezing the line cost?
+
+Use `--joint` to fit the periodic line and the offsets together. This
+changes the third row of the fit. The other three stay the same.
+
+```sh
+python3 approximate.py --joint
+python3 search.py --joint
+python3 search.py --joint --half-step
+```
+
+Here are the table wins against the same sixteen-knot line out of 3,080
+strings. Shifting the grid helps the joint fit win more often.
+
+| How the eight offsets are fitted | First knot at 0° | First knot at 22.5° |
+|---|---:|---:|
+| After freezing the line | 238 | 98 |
+| Together with the line | 874 | 970 |
+
+For the 2 × 7 rectangle, the joint fit wins on both grids. Its RMS errors
+are 0.074191 and 0.072501 respectively. The finer line still wins for
+the 32-room example.
+
+To reproduce the fit, write each cell's line as mᵢ + sᵢ(t − ½) with
+0 ≤ t ≤ 1. The offset lets mᵢ equal the cell mean. The least-squares
+slope is 12 times the cell integral of (t − ½)f(t). For the underlying
+periodic line to close, its slopes must sum to zero. Subtract their
+average from every slope. This is optimal because all cells have the
+same width. The combined fit has eight independent means and seven
+independent slopes. It can jump at cell boundaries.
 
 ## Can we walk a given curve?
 

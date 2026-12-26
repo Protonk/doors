@@ -48,6 +48,8 @@ def main():
     parser.add_argument("n", type=int, nargs="*", default=list(range(1, 15)),
                         help="room counts to exhaust (default 1 through 14)")
     parser.add_argument("--knots", type=int, default=8)
+    parser.add_argument("--joint", action="store_true",
+                        help="fit the periodic line and offsets together")
     parser.add_argument("--half-step", action="store_true",
                         help="shift the fit grids by half a coarse interval, keeping the target fixed")
     args = parser.parse_args()
@@ -55,23 +57,28 @@ def main():
     if min(args.n) < 1 or k < 2:
         parser.error("use at least one room and two knots")
     print(f"{k} knots + {k} offsets vs {2*k} knots. Wins count door strings.")
+    print("Joint fit." if args.joint else "Line frozen before fitting offsets.")
     if args.half_step:
         print(f"First knot at {180/k:g}°.")
     print("Target is the unit-peak Mitchell error with 128 linear segments.")
     print(" n  runs  profiles   table   finer   ties  table wins with jump    nearest          RMS     bias    shape")
     matches = []
+    total = table_wins = 0
     for n in args.n:
         runs = catalog(n)
-        counts = wins(runs, k, half_step=args.half_step)
+        counts = wins(runs, k, half_step=args.half_step, joint=args.joint)
         matches.append(nearest(runs, mitchell))
         rms, word, bias, shape = matches[-1]
         table, finer, ties = [counts[w, True] + counts[w, False] for w in ("table", "finer", "tie")]
+        table_wins += table
+        total += sum(counts.values())
         print(f"{n:2} {sum(counts.values()):5} {len(runs):9} {table:7} {finer:7} {ties:6} "
               f"{counts['table', True]:21}    {word:<14} {rms:.4f}  {bias:+.4f}  {shape:.4f}")
         unresolved = counts["unresolved", True] + counts["unresolved", False]
         if unresolved:
             print(f"   {unresolved} comparisons below numerical resolution")
 
+    print(f"Table wins   {table_wins} of {total} strings")
     best = min(matches)
     output = Path(f"run-{best[1]}-match.svg")
     output.write_text(mitchell_svg(best), encoding="utf-8")

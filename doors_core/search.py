@@ -27,11 +27,11 @@ def catalog(n):
     return runs
 
 
-def wins(runs, count=8, *, half_step=False):
+def wins(runs, count=8, *, half_step=False, joint=False):
     """Compare equally many stored numbers, weighting each valid string once."""
     counts = Counter()
     for p, words in runs.items():
-        _, _, table, finer = experiment(p, count, half_step=half_step)
+        _, _, table, finer = experiment(p, count, half_step=half_step, joint=joint)
         if table.rms is None or finer.rms is None:
             winner = "unresolved"
         else:

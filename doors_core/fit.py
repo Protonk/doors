@@ -79,8 +79,21 @@ def score(rows, lines):
     return Fit(lines, losses, sqrt(mse) if mse > floor else None)
 
 
-def experiment(profile, count=8, *, half_step=False):
-    """Compare four fits. If shifted, all lines start one fine interval later."""
+def joint_lines(rows):
+    """Fit a periodic line and independent cell offsets simultaneously.
+
+    Each midpoint equals the cell mean. Slopes across the cells sum to
+    zero so the underlying line closes. For equal widths, project the
+    unconstrained slopes onto that constraint by subtracting their mean.
+    """
+    slopes = [12 * (c.first - c.mean/2) for c in rows]
+    drift = fsum(slopes) / len(slopes)
+    return [(c.mean - (s-drift)/2, c.mean + (s-drift)/2)
+            for c, s in zip(rows, slopes)]
+
+
+def experiment(profile, count=8, *, half_step=False, joint=False):
+    """Compare four fits. By default the third fit freezes the line first."""
     if count < 2:
         raise ValueError("use at least two angular cells")
     finer = cells(profile, 2 * count)
@@ -89,9 +102,12 @@ def experiment(profile, count=8, *, half_step=False):
     rows = [a.join(b) for a, b in zip(finer[::2], finer[1::2])]
     share = sum(c.mean for c in rows) / count
     coarse = linear(rows)
-    corrected = []
-    for c, (a, b) in zip(rows, coarse):
-        offset = c.mean - (a + b) / 2
-        corrected.append((a + offset, b + offset))
+    if joint:
+        corrected = joint_lines(rows)
+    else:
+        corrected = []
+        for c, (a, b) in zip(rows, coarse):
+            offset = c.mean - (a + b) / 2
+            corrected.append((a + offset, b + offset))
     return (score(rows, [(share, share)] * count), score(rows, coarse),
             score(rows, corrected), score(finer, linear(finer)))
