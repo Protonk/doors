@@ -3,9 +3,9 @@
     "id": "ARI-001",
     "title": "Soundness of outward comparison",
     "informal_source": "docs/JULIA.md",
-    "status": "informal",
-    "declaration": null,
-    "source": null,
+    "status": "proved",
+    "declaration": "Doors.Arithmetic.compareBounds_sound",
+    "source": "Doors/Arithmetic/Outward.lean",
     "scope": "Successful results compare the underlying exact values.",
     "assumptions": "Valid enclosing bounds.",
     "dependencies": [],
@@ -15,9 +15,9 @@
     "id": "ARI-002",
     "title": "Rim criterion for a corner",
     "informal_source": "docs/RECOVERY.md",
-    "status": "informal",
-    "declaration": null,
-    "source": null,
+    "status": "proved",
+    "declaration": "Doors.Arithmetic.verify_eq",
+    "source": "Doors/Arithmetic/Retry.lean",
     "scope": "A retry occurs precisely on the rim away from initialization.",
     "assumptions": "Origin bound, eligible even m and half-integral coordinates.",
     "dependencies": [
@@ -48,6 +48,46 @@
     "assumptions": "Ramanujan–Nagell classification and arithmetic table.",
     "dependencies": [],
     "implementation_correspondence": "julia/test/diagnostics.jl"
+  },
+  {
+    "id": "ARI-005",
+    "title": "Successful room checks coincide with geometry",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.retryFlags_eq",
+    "source": "Doors/Observation/Diagnostic.lean",
+    "scope": "No branch fails. Each arithmetic bit agrees with eligible rim contact.",
+    "assumptions": "First room is the origin.",
+    "dependencies": [
+      "ARI-002"
+    ],
+    "implementation_correspondence": "julia/src/Recovery.jl"
+  },
+  {
+    "id": "ARI-006",
+    "title": "Separate conversion depends on the frame",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.translation_changes_retry",
+    "source": "Doors/Observation/Diagnostic.lean",
+    "scope": "The same relative position can have another retry result after translation.",
+    "assumptions": "Integral-center test disk, no minimum hypothesis.",
+    "dependencies": [],
+    "implementation_correspondence": "verifyRoom in the scaled binary model."
+  },
+  {
+    "id": "ARI-007",
+    "title": "Two extra bits remove retries",
+    "informal_source": "docs/RECOVERY.md",
+    "status": "proved",
+    "declaration": "Doors.Arithmetic.extra_two_less",
+    "source": "Doors/Arithmetic/Retry.lean",
+    "scope": "The finer first calculation certifies less.",
+    "assumptions": "Origin bound and exact containment.",
+    "dependencies": [
+      "ARI-001"
+    ],
+    "implementation_correspondence": "julia/test/recovery.jl"
   },
   {
     "id": "CAN-001",
