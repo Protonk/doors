@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which corner tried twice? · Doors</title>
+<style>
+:root {--ink:#211d38;--muted:#575567;--line:#dedde8;--teal:#00766d;--plum:#70449b;--rose:#b02b50}
+* {box-sizing:border-box}
+body {margin:auto;max-width:990px;padding:20px clamp(14px,4vw,42px) 60px;background:#fcfbf8;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+nav,.bar,.row,.options {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav {border-bottom:1px solid var(--line);padding-bottom:16px;font-size:14px}
+nav b {letter-spacing:.15em;margin-right:auto}
+a {color:var(--teal);text-underline-offset:4px}
+h1 {font:normal clamp(30px,5vw,50px)/1.12 Georgia,serif;letter-spacing:-.03em;margin:30px 0 12px}
+p {max-width:76ch;margin:10px 0 18px}
+main {border:1px solid var(--line);border-radius:15px;background:white;overflow:hidden}
+.bar {background:#f1eff7;justify-content:space-between;padding:14px 20px}
+.options {gap:5px}
+button,input,select {font:inherit;color:inherit;accent-color:var(--teal)}
+button,select {padding:5px 11px;border:1px solid #cbc8d9;border-radius:6px;background:white;cursor:pointer}
+button[aria-pressed=true] {background:var(--ink);color:white;border-color:var(--ink)}
+button:hover,button:focus-visible {outline:2px solid var(--teal);outline-offset:1px}
+.row {padding:14px 20px;border-bottom:1px solid var(--line)}
+input {min-width:80px;flex:1}
+#which {min-width:108px;font-weight:600;font-variant-numeric:tabular-nums}
+#pair {display:grid;grid-template-columns:1fr 1fr}
+article {padding:18px 5px 10px;text-align:center;border:3px solid transparent}
+.active {background:#f2f8f6;border-bottom-color:var(--teal)}
+h2 {font:normal 24px Georgia,serif;margin:0 0 6px}
+svg {display:block;margin:auto;width:100%;max-width:335px;font:600 15px system-ui,sans-serif}
+small,footer {color:var(--muted);font-size:14px}
+#bounds {background:#f4f3f8;font-size:15px;padding:12px 18px;text-align:center}
+#read {padding:18px 20px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:baseline}
+code {font:bold clamp(15px,2.8vw,21px)/1.5 ui-monospace,monospace;letter-spacing:.13em;overflow-wrap:anywhere;color:var(--teal)}
+mark {background:#ffdda4;color:var(--ink)}
+#summary {font-weight:600;color:var(--plum)}
+footer {padding:0 20px 18px}
+@media (max-width:530px) {#read {gap:6px;font-size:14px} h2 {font-size:18px} .row,.bar {padding:12px} svg {font-size:17px}}
+</style>
+<nav><b>DOORS</b><a href="cantor.html">Cantor</a><a href="../DIAGNOSTICS.md">Proof and code</a></nav>
+<h1>Which corner tried twice?</h1>
+<p>Both detours give Cantor the same disk. All four corners fit. Change the starting precision and watch which checks need a second attempt. Flip a bit to see what reaches each reader.</p>
+<main>
+<div class="bar">
+  <div class="options" id="precision" role="group" aria-label="Starting precision">
+    Start at <button>p − 1</button><button>p</button><button>p + 1</button><button>p + 2</button>
+  </div>
+  <label>Detours <select id="size"></select></label>
+</div>
+<div class="row">
+  <label for="pos" id="which"></label>
+  <input id="pos" type="range" min="1" max="7" value="1">
+  <button id="flip">Flip this bit</button>
+</div>
+<div id="pair"></div>
+<div id="bounds"></div>
+<div id="read" aria-live="polite"></div>
+<footer><span id="summary"></span> A question mark means both detours give the same retry record. Both readings use the original bit order.</footer>
+</main>
+<p><strong>Try seven detours at p + 1.</strong> Flip the fourth bit. Neither reader notices. Increase the length to eight and the reverse reader can see it. At 177 detours, try the 89th bit.</p>
+<small>Each panel shows the new square from the forward direction. Corner labels give the first upper bound on squared distance. A rose ring means the bound reached the lower bound of the strict cutoff. The second attempt doubles the precision. The starting value p counts the binary digits in the integer part of the squared radius.</small>
+<script>
+"use strict";
+// All inputs and endpoints here are multiples of 1/4, with 4x below 2^31.
+// Round directed bounds after each operation on this small binary grid.
+function audit(j,bit,extra) {
+  const t=j+2, m=t*t+t+2, p=32-Math.clz32(m), q=p+extra;
+  const step=x=>2**Math.max(0,32-Math.clz32(4*x)-q)/4;
+  const up=x=>Math.ceil(x/step(x))*step(x);
+  const cutoff=Math.floor((m+1)/step(m+1))*step(m+1);
+  const upper=[0,1,2,3].map(i=>{
+    const dx=up(up(2*t+(i<2?-.5:.5))-t);
+    const dy=Math.abs(2*bit+(i%2 ? .5 : -.5)-1);
+    return up(up(dx*dx)+up(dy*dy));
+  });
+  const counts=upper.map(u=>u<cutoff?1:2);
+  const diff=counts[0]+counts[2]-counts[1]-counts[3];
+  return {p,q,m,cutoff,upper,counts,digit:diff===0?'?':diff>0?'0':'1'};
+}
+const el=id=>document.getElementById(id);
+const sizes=[1,4,7,8,12,32,89,92,177,178], pos=el('pos'), size=el('size');
+const buttons=[...el('precision').querySelectorAll('button')];
+const bits=Array.from({length:178},(_,i)=>Number('1011001'[i%7]));
+let extra=0;
+function panel(b,a,active) {
+  const corners=a.upper.map((u,i)=>{
+    const retry=a.counts[i]===2, color=retry?'#b02b50':'#00766d';
+    return `<g transform="translate(${i<2?98:222},${i%2?39:163})" fill="${color}">
+      <circle r="9" fill="white" stroke="${color}" stroke-width="2"/>
+      ${retry?'<circle r="5"/>':''}
+      <text text-anchor="middle" y="${i%2?-17:28}">${u}</text></g>`;
+  }).join('');
+  return `<article class="${active?'active':''}"><h2>${b?'1 · Upper':'0 · Lower'}</h2>
+    <small>${active?'Current route':'Other route'}</small>
+    <svg viewBox="45 0 230 200" role="img" aria-label="Attempts SW NW SE NE ${a.counts.join(' ')}">
+    <rect x="98" y="39" width="124" height="124" fill="white" stroke="#777486" stroke-width="2"/>
+    <text x="160" y="96" text-anchor="middle" fill="#211d38">4 corners fit</text>
+    <text x="160" y="118" text-anchor="middle" fill="#70449b">${a.counts.filter(n=>n===2).length} retried</text>${corners}</svg></article>`;
+}
+function render() {
+  const n=Number(size.value);
+  pos.max=n;
+  const j=Number(pos.value)-1, sample=bits.slice(0,n);
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i-1===extra));
+  el('which').textContent='Detour '+(j+1)+' of '+n;
+  const a=audit(j,0,extra);
+  el('pair').innerHTML=panel(0,a,!bits[j])+panel(1,audit(j,1,extra),bits[j]);
+  el('bounds').textContent=`Visit ${13+4*j}   ·   R² = ${a.m+.5}   ·   Start with ${a.q} bits   ·   First pass needs upper bound < ${a.cutoff}`;
+  const f=sample.map((b,i)=>audit(i,b,extra).digit);
+  const r=sample.map((b,i)=>audit(n-i-1,b,extra).digit);
+  const both=f.map((d,i)=>d==='?'?r[i]:d);
+  const row=(title,values)=>'<span>'+title+'</span><code>'+values.map((v,i)=>i===j?'<mark>'+v+'</mark>':v).join('')+'</code>';
+  el('read').innerHTML=row('Walker',sample)+row('Forward',f)+row('Reverse',r)+row('Together',both);
+  el('summary').textContent='Together they read '+both.filter(v=>v!=='?').length+' of '+n+' bits.';
+}
+sizes.forEach(n=>size.add(new Option(n,n)));
+size.value=7;
+size.onchange=pos.oninput=render;
+buttons.forEach((b,i)=>b.onclick=()=>{extra=i-1;render()});
+el('flip').onclick=()=>{bits[pos.value-1]^=1;render()};
+render();
+</script>
+</html>

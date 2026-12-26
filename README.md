@@ -129,6 +129,22 @@ After [setting up Julia](docs/JULIA.md), reproduce the comparison with
 julia +1.13.5 --project=julia --startup-file=no --threads=1 julia/doors.jl threshold
 ```
 
+## What can a correct answer hide?
+
+A sum of 65 positive numbers can give exactly the same 64 rounded
+results in more than a quintillion evaluation orders. Which additions
+were inexact? The [diagnostics notes](docs/DIAGNOSTICS.md) show how
+that record can encode a walk.
+
+In [Which corner tried twice?](docs/figures/diagnostics.html), Cantor
+keeps every room. A verifier checks that all four corners fit. Change
+its starting precision and watch a hidden message appear and disappear
+while every answer stays correct.
+
+```sh
+julia +1.13.5 --project=julia --startup-file=no --threads=1 julia/doors.jl diagnostics 1011001
+```
+
 ## Repository layout
 
 - The Python scripts at the root handle command-line arguments, reports,

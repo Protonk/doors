@@ -6,6 +6,7 @@ Run with julia +1.13.5 --project=julia --startup-file=no --threads=1 julia/doors
   threshold                      compare three nearly identical rational targets
   walk LLRLLRLLRLR               compare directions and fit the finished strip
   cantor 1011001                 decode a message after omitting the first room
+  diagnostics 1011001            read inexact additions and disk-check retries
   search 9                       find the closest short walk to Mitchell chords
   weave 15250 [uniform|neighbors]  construct a walk and bound its worst error
   solid 37920                    measure the paired-row disk
@@ -55,6 +56,37 @@ function cantor(data)
     println("reader          ",join(decode(heights)))
 end
 
+function diagnostics(data)
+    w = message([parse(Int,c) for c in data])
+    a = addition_trace(w)
+    println("addition schedule   ",w)
+    println("inexact additions   ",join(Int.(a.inexact)))
+    println("rounded results     ",Int(first(a.values))," … ",Int(last(a.values)),
+            "    exact sum ",Int(sum(a.inputs)))
+
+    rooms = place(w)
+    X = last(rooms)[1]
+    back = [(X-x,y) for (x,y) in reverse(rooms)]
+    function audit(path)
+        ds = history(path)
+        map(-1:2) do extra
+            map(13:4:length(path)-13) do k
+                checks = corner_checks(path[k],ds[k];extra)
+                all(c -> c.decision == Less,checks) ||
+                    throw(Indeterminate("containment not certified"))
+                length.(getproperty.(checks,:attempts))
+            end
+        end
+    end
+    f,r = audit(rooms),audit(back)
+    println("all corner tests    Less")
+    println("attempts at p       ",join(join.(f[2])," "),"    (SW NW SE NE)")
+    println("start   forward   reverse in original bit order")
+    for (name,x,y) in zip(("p-1","p  ","p+1","p+2"),f,r)
+        println(name,"     ",join(retry_digit.(x)),"   ",join(retry_digit.(reverse(y))))
+    end
+end
+
 function weave(n,mode)
     mode in ("default","uniform","neighbors") || throw(ArgumentError(HELP))
     p = resolve(()->length_plan(n;uniform=mode!="default",neighbors=mode=="neighbors"))
@@ -74,6 +106,7 @@ function main(args)
     length(args)==2 || throw(ArgumentError(HELP))
     cmd=="walk" && return walk(arg)
     cmd=="cantor" && return cantor(arg)
+    cmd=="diagnostics" && return diagnostics(arg)
     if cmd=="search"
         runs = catalog(parse(Int,arg))
         println(resolve(()->nearest(runs;T=Enclosure)))

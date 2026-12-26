@@ -29,6 +29,8 @@ disk(x) = isnothing(x) ? nothing : Disk((q(x[1]),q(x[2])),q(x[3]))
     @test [fetch(t).value for t in tasks]==[56,88,112]
 end
 
+include("diagnostics.jl")
+
 @testset "shared exact reports" begin
     for t in fixture("transcripts.json")
         p = path(t.word)

@@ -7,6 +7,7 @@ export Q, Disk, place, path, door_word, valid_runs, reversed, register, decision
        summarize, knowledge, alternative, census, interior_tail, matching_walks,
        hallway, message, staircase, samples, decode, signal, counters, candidates,
        check_instrument, pooled_walk, recover_pair, forks, distinguishing_omissions,
+       addition_trace, corner_checks, retry_digit,
        obstruction, Enclosure, Order, Less, Equal, Greater, Unresolved, decide,
        number, refine, certify, Indeterminate, radial_strip, profile, has_jump,
        closed_axis, boundary_profile, solid_plan, build, inner_radius2,
@@ -18,6 +19,7 @@ include("Walk.jl")
 include("Disk.jl")
 include("Reversal.jl")
 include("Cantor.jl")
+include("Diagnostics.jl")
 include("Strip.jl")
 include("Solid.jl")
 include("Fit.jl")

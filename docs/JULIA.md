@@ -61,6 +61,7 @@ Replace `threshold` in the command above with any of these arguments.
 |---|---|
 | `walk LLRLLRLLRLR` | Registered histories, gap areas and four fits |
 | `cantor 1011001` | A word, two sequences of heights and the decoded bits |
+| `diagnostics 1011001` | [Inexact additions and corner retries](DIAGNOSTICS.md) for the same walk |
 | `search 9` | Closest thickness profile to 128 chords of the Mitchell target |
 | `weave 15250 neighbors` | Uniform plan with least shift among neighboring feasible heights, and a worst-error enclosure |
 | `solid 37920` | Exact outer diameter squared and covered concentric radius squared |
