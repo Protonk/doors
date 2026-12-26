@@ -21,6 +21,9 @@ comes from one explicit family of walks. In fact, **every continuous
 periodic target with values in [0,1] can be approached in RMS** at every
 sufficiently large length, although the rate may depend on the target.
 
+The [second construction](UNIFORM.md) also controls the worst angular
+error and improves the Mitchell RMS upper bound to O(n^(−1/4)).
+
 ## See the construction
 
 ```sh
@@ -237,6 +240,6 @@ limit of 1/2 because the pattern repeats at bounded spacing. The target
 there is zero. This also affects a shrinking open wedge, so the essential
 supremum error of this construction stays large.
 
-**Can a different walk drive the worst angular error to zero?** The RMS
-argument allows thin paths to cross otherwise empty regions almost for
-free. A worst-case construction would need to control every such crossing.
+**Can a different walk drive the worst angular error to zero?** Yes.
+The [uniform convergence proof](UNIFORM.md) moves the middle join away
+from the center to limit how far any ray can follow the connectors.

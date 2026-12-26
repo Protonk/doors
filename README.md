@@ -12,6 +12,7 @@ python3 compare.py 8 11          # Compare all valid runs at each length
 python3 approximate.py           # Fit the occupied thickness and plot the errors
 python3 search.py                # Compare fits and find a walk for a target curve
 python3 convergence.py           # Construct large walks and plot their RMS errors
+python3 worst.py --rooms 50000   # Compare worst angular errors at a fixed length
 python3 -m unittest -v
 ```
 
@@ -22,10 +23,12 @@ For the approximation experiment, see [What is the strip correcting?](APPROXIMAT
 It covers the simplest baseline, where the error goes, and a reverse search
 for a run that follows a given function.
 
-**Is there a positive error floor?** For angular RMS, no. See
-[the construction and bounds](LIMIT.md) and open `run-convergence.svg`
-after running the command above. The construction approximates every
-continuous periodic target in [0,1] as the room count grows.
+**Is there a positive error floor?** No. One connected walk can approximate
+any continuous periodic target in [0,1] on **every ray** as the room count
+grows. The [first construction](LIMIT.md) controls RMS error but leaves a
+spike near due east. [Moving one join and filling inward](UNIFORM.md)
+controls the worst error too. Open `run-convergence.svg` and
+`run-worst-50000.svg` after running the commands above.
 
 ## First comparison
 
