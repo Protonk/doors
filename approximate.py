@@ -1,7 +1,7 @@
 """Plot occupied thickness and signed errors over one turn."""
 
 import argparse
-from math import ceil, isclose, tau
+from math import ceil, fsum, isclose, tau
 from pathlib import Path
 
 from doors_core.fit import experiment, intervals
@@ -12,6 +12,32 @@ from unroll import COLORS, select_run, text
 PURPLE = COLORS["occupied"]
 PALETTE = ["#575570", "#017978", "#c65616", "#304fb5"]
 LEFT, WIDTH = 245, 900
+
+
+def rms_label(fit):
+    if fit.rms is None:
+        return "below numerical resolution"
+    return f"{fit.rms:.6f}" if fit.rms >= 1e-5 else f"{fit.rms:.4g}"
+
+
+def improvement(fit, baseline, digits):
+    if fit.rms is None or baseline.rms is None:
+        return "—"
+    removed = 1 - (fit.rms / baseline.rms)**2
+    if removed >= 1 - .005 * 10**(-digits):
+        return f">{1 - .01 * 10**(-digits):.{digits}%}"
+    return f"{removed:.{digits}%}"
+
+
+def summary(name, fit, baseline):
+    if fit.rms is None:
+        return f"{name:<16} RMS {rms_label(fit)}"
+    i = fit.losses.index(max(fit.losses))
+    step = 360 / len(fit.lines)
+    interval = f"{i*step:g}°–{(i+1)*step:g}°"
+    removed = improvement(fit, baseline, 2)
+    return (f"{name:<16} {rms_label(fit):>8} {removed:>10} {interval:>18} "
+            f"{max(fit.losses)/fsum(fit.losses):13.2%}")
 
 
 def traces(p, lines):
@@ -82,19 +108,23 @@ def svg(p, fits, names, caption):
     for j, fit in enumerate(fits):
         y = 500 + 147*j
         width = WIDTH / len(fit.lines)
-        worst = max(fit.losses)
-        for i, loss in enumerate(fit.losses):
-            if isclose(loss, worst, abs_tol=1e-12):
-                out.append(f'<rect x="{LEFT+i*width}" y="{y-59}" width="{width}" height="118" fill="#fff1cc"/>')
+        if fit.rms is not None:
+            worst = max(fit.losses)
+            for i, loss in enumerate(fit.losses):
+                if isclose(loss, worst):
+                    out.append(f'<rect x="{LEFT+i*width}" y="{y-59}" width="{width}" height="118" fill="#fff1cc"/>')
         out.extend([
             grid(y, 59/bound, [-bound, 0, bound], min(len(fit.lines), 32)),
             path(series[j][2], y, 59/bound, PALETTE[j], 2.5),
             text(50, y-20, names[j], 18, "start", PALETTE[j], 700),
-            text(50, y+9, f"RMS   {fit.rms:.6f}", 17, "start"),
         ])
-        if j:
-            removed = 1 - (fit.rms / fits[0].rms)**2
-            out.append(text(50, y+35, f"{removed:.1%} less MSE", 15, "start"))
+        if fit.rms is None:
+            out.append(text(50, y+9, "RMS below resolution", 15, "start"))
+            continue
+        out.append(text(50, y+9, f"RMS   {rms_label(fit)}", 17, "start"))
+        if j and fits[0].rms is not None:
+            removed = improvement(fit, fits[0], 1)
+            out.append(text(50, y+35, f"{removed} less MSE", 15, "start"))
     for i in range(9):
         out.append(text(LEFT + WIDTH*i/8, 1028, f"{45*i}°", 16))
     out.append(text(LEFT + WIDTH/2, 1062, "Angle from the right, counterclockwise", 16))
@@ -116,12 +146,7 @@ def main():
     print(caption, " ", output)
     print("Estimate            RMS    MSE removed    A worst interval  Fraction of remaining MSE")
     for name, fit in zip(names, fits):
-        i = fit.losses.index(max(fit.losses))
-        step = 360 / len(fit.lines)
-        interval = f"{i*step:g}°–{(i+1)*step:g}°"
-        removed = 1 - (fit.rms / fits[0].rms)**2
-        print(f"{name:<16} {fit.rms:.6f} {removed:10.2%} {interval:>18} "
-              f"{max(fit.losses)/sum(fit.losses):13.2%}")
+        print(summary(name, fit, fits[0]))
 
 
 if __name__ == "__main__":

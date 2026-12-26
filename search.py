@@ -68,6 +68,9 @@ def main():
         table, finer, ties = [counts[w, True] + counts[w, False] for w in ("table", "finer", "tie")]
         print(f"{n:2} {sum(counts.values()):5} {len(runs):9} {table:7} {finer:7} {ties:6} "
               f"{counts['table', True]:21}    {word:<14} {rms:.4f}  {bias:+.4f}  {shape:.4f}")
+        unresolved = counts["unresolved", True] + counts["unresolved", False]
+        if unresolved:
+            print(f"   {unresolved} comparisons below numerical resolution")
 
     best = min(matches)
     output = Path(f"run-{best[1]}-match.svg")

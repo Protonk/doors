@@ -42,6 +42,8 @@ def panel(rooms, r2):
     if abs(sum(c.mean for c in rows) / len(rows) - share) > 1e-9:
         raise ValueError("profile failed area check")
     rms = score(rows, chords(mitchell, len(rows))).rms
+    if rms is None:
+        raise ArithmeticError("RMS below numerical resolution")
     print(f"{n:>9,} rooms   Share {share:.6f}   RMS {rms:.6f}")
     scale = 177 / sqrt(r2)
     purple = COLORS["occupied"]

@@ -1,7 +1,8 @@
 """Least-squares approximations of angular thickness over one full turn."""
 
-from math import sqrt, tau
-from typing import NamedTuple
+from math import fsum, sqrt, tau
+from sys import float_info
+from typing import NamedTuple, Optional
 
 from .thickness import arcs, moments
 
@@ -57,16 +58,25 @@ def linear(rows):
 
 
 class Fit(NamedTuple):
+    """Retain raw cell losses for diagnostics. Unresolved RMS is None."""
     lines: list
     losses: list
-
-    @property
-    def rms(self):
-        return sqrt(max(0., sum(self.losses) / len(self.losses)))
+    rms: Optional[float]
 
 
 def score(rows, lines):
-    return Fit(lines, [c.loss(*line) for c, line in zip(rows, lines)])
+    """Guard against cancellation when the fitted line nearly matches f."""
+    if not rows or len(rows) != len(lines):
+        raise ValueError("supply one line per cell")
+    losses = [c.loss(*line) for c, line in zip(rows, lines)]
+    mse = fsum(losses) / len(rows)
+    # The cross term is bounded by the sum of the two mean squares.
+    # A negative cell loss also gives evidence of lost precision in the
+    # moments. Use its magnitude as a warning, not a rigorous error bound.
+    scale = fsum(abs(c.square) + (a*a + a*b + b*b)/3
+                 for c, (a, b) in zip(rows, lines)) / len(rows)
+    floor = max(32 * float_info.epsilon * scale, -min(losses))
+    return Fit(lines, losses, sqrt(mse) if mse > floor else None)
 
 
 def experiment(profile, count=8, *, half_step=False):

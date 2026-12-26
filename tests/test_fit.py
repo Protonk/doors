@@ -1,8 +1,9 @@
-from math import pi, tau
+from math import fsum, pi, sqrt, tau
 import unittest
 from xml.etree import ElementTree
 
-from doors_core.fit import experiment
+from approximate import summary, svg
+from doors_core.fit import Cell, experiment, intervals, score
 from doors_core.search import catalog, nearest, wins
 from doors_core.strip import Strip
 from doors_core.targets import mitchell
@@ -12,6 +13,39 @@ from search import mitchell_svg
 
 
 class ThicknessTests(unittest.TestCase):
+    def test_unresolved_loss(self):
+        # The computed loss can be positive, negative or zero at this scale.
+        for err in (-1e-16, 0., 1e-16):
+            fit = score([Cell(.5, .25, .25+err)], [(.5, .5)])
+            self.assertIsNone(fit.rms)
+            row = summary("fine", fit, fit)
+            self.assertIn("RMS below numerical resolution", row)
+            self.assertNotIn("%", row)
+            self.assertNotIn("°", row)
+        p = profile(Strip(place("L")))
+        drawing = svg(p, [fit]*4, ["test"]*4, "test")
+        ElementTree.fromstring(drawing)
+        self.assertIn("RMS below resolution", drawing)
+        self.assertNotIn("less MSE", drawing)
+        self.assertNotIn("#fff1cc", drawing)
+
+    def test_one_square_fine_grid(self):
+        p = profile(Strip(place("L")))
+        fine = experiment(p, 8192)[-1]
+        self.assertIsNone(fine.rms)
+        # Independent check on these narrow pieces. Square the residual
+        # directly at three Gauss nodes instead of subtracting moments.
+        n = len(fine.lines)
+        terms = []
+        for i, lo, hi, ab in intervals(p, n):
+            a, b = fine.lines[i]
+            for t, w in [(-sqrt(.6), 5/9), (0, 8/9), (sqrt(.6), 5/9)]:
+                angle = (lo+hi + t*(hi-lo))/2
+                line = a + (b-a)*(angle*n/tau - i)
+                terms.append(w*(hi-lo)/(2*tau)*(value(ab, angle) - line)**2)
+        self.assertAlmostEqual(sqrt(fsum(terms)), 1.71e-8, delta=1e-9)
+        self.assertEqual(wins({p: ["L"]}, 8192)["unresolved", False], 1)
+
     def test_angular_integrals(self):
         for n in (1, 3, 4, 5, 8, 11):
             for word, rooms in valid_runs(n):

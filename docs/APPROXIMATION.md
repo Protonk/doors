@@ -119,3 +119,19 @@ within one cell. These moments suffice to fit and score any line there.
 The fit uses uniform angular weight. Plot resolution does not affect the
 scores. The table entries change at fixed angles, unlike the wall rules
 whose breakpoints are determined by corners.
+
+## When the error gets very small
+
+The integral of (f − line)² combines three terms that can nearly cancel.
+For a single square with `python3 approximate.py --doors L --knots 8192`,
+the fine fit has RMS about 1.71 × 10⁻⁸ by direct integration of the
+squared residual on short intervals. The moment calculation can even
+give a negative mean squared error.
+
+The scorer returns `rms=None` when the mean loss is no larger than
+32 machine epsilons times the sum of the two mean squares, or no larger
+than the magnitude of a negative cell loss. This is a warning about
+numerical precision. It gives no certified error bound. The report skips
+percentages and worst intervals for those rows, and the search counts
+unresolved comparisons separately. Raw cell losses remain available
+for diagnostics.

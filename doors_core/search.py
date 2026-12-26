@@ -32,8 +32,11 @@ def wins(runs, count=8, *, half_step=False):
     counts = Counter()
     for p, words in runs.items():
         _, _, table, finer = experiment(p, count, half_step=half_step)
-        diff = table.rms - finer.rms
-        winner = "tie" if abs(diff) < 1e-10 else "table" if diff < 0 else "finer"
+        if table.rms is None or finer.rms is None:
+            winner = "unresolved"
+        else:
+            diff = table.rms - finer.rms
+            winner = "tie" if abs(diff) < 1e-10 else "table" if diff < 0 else "finer"
         counts[winner, has_jump(p)] += len(words)
     return counts
 
@@ -45,6 +48,8 @@ def nearest(runs, target, steps=128):
     for p, words in runs.items():
         rows = cells(p, steps)
         rms = score(rows, lines).rms
+        if rms is None:
+            raise ArithmeticError("cannot rank matches with RMS below numerical resolution")
         bias = sum(c.mean - (a+b)/2 for c, (a, b) in zip(rows, lines)) / steps
         shape = sqrt(max(0., rms**2 - bias**2))
         if best is None or rms < best[0] - 1e-12:
