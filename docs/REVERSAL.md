@@ -84,12 +84,12 @@ python3 -m unittest tests.test_dozen
 Use Python 3.8 or later from the repository root. No packages are needed.
 
 ```sh
-python3 reversal.py
-python3 reversal.py --doors LLR --history
-python3 reversal.py --doors LLRLLRLLRLR
-python3 reversal.py --through 12
-python3 reversal.py --through 21
-python3 reversal.py --symmetry 49
+python3 -m examples.reversal
+python3 -m examples.reversal --doors LLR --history
+python3 -m examples.reversal --doors LLRLLRLLRLR
+python3 -m examples.reversal --through 12
+python3 -m examples.reversal --through 21
+python3 -m examples.reversal --symmetry 49
 python3 -m unittest tests.test_reversal
 ```
 
@@ -377,7 +377,7 @@ does not count. The report prints `None` if the walk ends before
 certainty is attained. An announcement of completion would of course
 settle the question.
 
-Try `python3 reversal.py --doors LRRLRLRRLRLRRLRRLR --history`.
+Try `python3 -m examples.reversal --doors LRRLRLRRLRLRRLRRLR --history`.
 The forward disk is permanent at 12. At 16 there is still an alternative
 via (2,−2), (3,−2), then a legal exit. At 17 the only available
 destination is (1,0), inside the disk. From there either (1,−1) or
@@ -509,7 +509,7 @@ cause, so this implication alone does not reconstruct the walk.
 
 ## Finite observations
 
-`python3 reversal.py --through 21` examines all **80,652** valid strings
+`python3 -m examples.reversal --through 21` examines all **80,652** valid strings
 of lengths 1 through 21, counting reflections and distinct legal exits.
 Each gap column is a separate maximum absolute directional difference.
 M counts revisions, F is the first final-center hit, T is permanent
@@ -546,7 +546,7 @@ word is a global reflection, in the second it is the same word.
 Both give equal revision times and equal radii.
 
 We found no counterexample through 49 rooms. This is a separate
-finite check with `python3 reversal.py --symmetry 49`. For length
+finite check with `python3 -m examples.reversal --symmetry 49`. For length
 2h or 2h+1, grow both h-turn ends independently. Each already
 determines the first h+1 decision flags, including the state reached
 by its last step. A blocked state cannot occur in a full walk of

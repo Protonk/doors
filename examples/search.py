@@ -3,13 +3,13 @@
 import argparse
 from pathlib import Path
 
-from approximate import PURPLE, LEFT, WIDTH, grid, path, traces
+from examples.approximate import PURPLE, LEFT, WIDTH, grid, path, traces
 from doors_core.search import catalog, nearest, wins
 from doors_core.strip import Strip
 from doors_core.targets import chords, mitchell
 from doors_core.thickness import profile
 from doors_core.walk import place
-from unroll import text
+from examples.unroll import text
 
 
 def mitchell_svg(result):

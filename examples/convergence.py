@@ -9,7 +9,7 @@ from doors_core.fit import cells, score
 from doors_core.targets import chords, mitchell
 from doors_core.thickness import boundary_profile
 from doors_core.weave import at_length, check, weave
-from unroll import COLORS, INK, RED, text
+from examples.unroll import COLORS, INK, RED, text
 
 
 def footprint(rooms):

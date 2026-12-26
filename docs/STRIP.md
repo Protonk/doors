@@ -9,8 +9,8 @@ Take the 72 valid eleven-room sequences with squared diameter 40. Their
 rooms all occupy **35.01%** of the enclosing disk. Draw these two extremes.
 
 ```sh
-python3 unroll.py --doors LLRRLLRRLLR
-python3 unroll.py --doors RRLRLRRLRLR
+python3 -m examples.unroll --doors LLRRLLRRLLR
+python3 -m examples.unroll --doors RRLRLRRLRLR
 ```
 
 From the disk center, extend each ray to the farthest room it hits. Fill
@@ -26,7 +26,7 @@ is √41 and each adds half a square unit.
 | `LLRLLRRLRRL` | 0 | ½ |
 | `LRRLLRLRLLR` | ½ | 0 |
 
-Run `python3 compare.py` to reproduce the search at 3, 4, 5, 8 and 11 rooms.
+Run `python3 -m examples.compare` to reproduce the search at 3, 4, 5, 8 and 11 rooms.
 It tests all 2ⁿ strings for each length and groups valid ones by exact D².
 Each row gives the minimum and maximum added area in square units, a split
 into **before + between**, and an example for each. Ties favor the smallest

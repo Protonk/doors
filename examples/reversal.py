@@ -6,7 +6,7 @@ from pathlib import Path
 
 from doors_core.reversal import (census, contacts, decisions, history, knowledge,
                                  matching_walks, path, reverse, summarize, supports)
-from unroll import COLORS, INK, RED, text
+from examples.unroll import COLORS, INK, RED, text
 
 EXAMPLES = ("LLR", "LRLLRRL", "LLRLLRLLRLR", "RRLRRLRRLRLRRLRLR")
 

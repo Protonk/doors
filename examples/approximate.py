@@ -7,7 +7,7 @@ from pathlib import Path
 from doors_core.fit import experiment, intervals
 from doors_core.strip import Strip
 from doors_core.thickness import profile, value
-from unroll import COLORS, select_run, text
+from examples.unroll import COLORS, select_run, text
 
 PURPLE = COLORS["occupied"]
 PALETTE = ["#575570", "#017978", "#c65616", "#304fb5"]

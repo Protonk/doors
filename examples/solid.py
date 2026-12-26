@@ -4,11 +4,11 @@ import argparse
 from math import pi, sqrt
 from pathlib import Path
 
-from convergence import footprint
+from examples.convergence import footprint
 from doors_core.solid import MIN_ROOMS, inner_radius2, solid_plan
 from doors_core.walk import enclosing_circle, valid_runs
 from doors_core.weave import check, counts, layout, weave
-from unroll import COLORS, INK, text
+from examples.unroll import COLORS, INK, text
 
 
 def survey():

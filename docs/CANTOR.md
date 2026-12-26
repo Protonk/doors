@@ -16,15 +16,15 @@ separate experiments. GitHub displays the HTML source. For a single
 file to open in a browser, run the first command below.
 
 ```sh
-python3 cantor.py --html run-cantor.html
-python3 cantor.py --message 000
-python3 cantor.py --message 1001101 --html run-custom.html
-python3 cantor.py --check
+python3 -m examples.cantor --html run-cantor.html
+python3 -m examples.cantor --message 000
+python3 -m examples.cantor --message 1001101 --html run-custom.html
+python3 -m examples.cantor --check
 python3 -m unittest tests.test_cantor
 ```
 
 [The calculations](../doors_core/cantor.py) use Python's standard library.
-[The command line](../cantor.py) also regenerates the checked-in SVG and
+[The command line](../examples/cantor.py) also regenerates the checked-in SVG and
 browser data with `--figures`. The browser switches between exact answers
 computed in Python. Only drawing coordinates and chart values use floats.
 The [measurement notes](SENSING.md) cover the 24 counters, a two-report

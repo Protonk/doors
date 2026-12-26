@@ -8,9 +8,9 @@ of the individual bands and the order of the doors.
 ## How simple a baseline works?
 
 ```sh
-python3 approximate.py                         # 32 rooms, seed 42
-python3 approximate.py 32 --seed 42 --knots 4  # try a smaller table
-python3 approximate.py --doors LRRLLRRLLRRLLR # the rectangle below
+python3 -m examples.approximate                         # 32 rooms, seed 42
+python3 -m examples.approximate 32 --seed 42 --knots 4  # try a smaller table
+python3 -m examples.approximate --doors LRRLLRRLLRRLLR # the rectangle below
 ```
 
 Open `run-32-42-fit-8.svg`. The top plot shows thickness and two estimates.
@@ -39,9 +39,9 @@ unclipped so overshoots above 1 or below 0 stay visible.
 ## When does the correction table win?
 
 ```sh
-python3 search.py                # all lengths from 1 to 14
-python3 search.py --half-step    # shift the first knot from 0° to 22.5°
-python3 search.py 8 11 --knots 4 # a smaller search
+python3 -m examples.search                # all lengths from 1 to 14
+python3 -m examples.search --half-step    # shift the first knot from 0° to 22.5°
+python3 -m examples.search 8 11 --knots 4 # a smaller search
 ```
 
 The default search counts all 3,080 valid strings, including distinct
@@ -67,9 +67,9 @@ Use `--joint` to fit the periodic line and the offsets together. This
 changes the third row of the fit. The other three stay the same.
 
 ```sh
-python3 approximate.py --joint
-python3 search.py --joint
-python3 search.py --joint --half-step
+python3 -m examples.approximate --joint
+python3 -m examples.search --joint
+python3 -m examples.search --joint --half-step
 ```
 
 Here are the table wins against the same sixteen-knot line out of 3,080
@@ -154,7 +154,7 @@ whose breakpoints are determined by corners.
 ## When the error gets very small
 
 The integral of (f − line)² combines three terms that can nearly cancel.
-For a single square with `python3 approximate.py --doors L --knots 8192`,
+For a single square with `python3 -m examples.approximate --doors L --knots 8192`,
 the fine fit has RMS about 1.71 × 10⁻⁸ by direct integration of the
 squared residual on short intervals. The moment calculation can even
 give a negative mean squared error.

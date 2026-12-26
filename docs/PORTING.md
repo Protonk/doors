@@ -1,6 +1,6 @@
 # Porting Doors
 
-The scripts at the repository root handle arguments, console output and
+The [examples](../examples/) handle arguments, console output and
 SVG drawing. The calculations live in [doors_core](../doors_core).
 You can check another implementation against [cases.json](../tests/cases.json)
 without reproducing the drawings or Python's random number generator.

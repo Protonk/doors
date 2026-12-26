@@ -8,7 +8,7 @@ from doors_core.reversal import (alternative, census, classify, contacts, decisi
                                  history, interior_tail, knowledge, matching_walks, path, register,
                                  reverse, summarize, supports)
 from doors_core.walk import corners, enclosing_circle, place, squared_distance, valid_runs
-from reversal import EXAMPLES, svg
+from examples.reversal import EXAMPLES, svg
 
 
 def forced(points):

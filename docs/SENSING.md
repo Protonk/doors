@@ -71,7 +71,7 @@ each active cell has a private bin giving its amplitude. For the
 binary experiment, sending just the 24 positive flags suffices.
 Outside the promise, positivity gives only a candidate set.
 
-**Finite check.** `python3 cantor.py --check` tries
+**Finite check.** `python3 -m examples.cantor --check` tries
 1 + 64 + 2016 = **2,081** supports. It constructs each 278-room
 walk, computes the 64 scheduled omit-first heights from the geometry,
 checks the decoded bits, then tests the counters. That is 133,184

@@ -35,8 +35,8 @@ uses the freedom to fill the entire interior of the disk.
 ## See the construction
 
 ```sh
-python3 convergence.py
-python3 convergence.py --rooms 10000 50000 200000
+python3 -m examples.convergence
+python3 -m examples.convergence --rooms 10000 50000 200000
 ```
 
 Open `run-convergence.svg` and `run-fixed.svg`. The top row draws the rooms

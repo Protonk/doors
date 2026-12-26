@@ -34,9 +34,9 @@ the target is almost zero. At 50,000 rooms the largest error is 0.9350
 near 0.500°, almost twice the error at 0°.
 
 ```sh
-python3 worst.py                   # compare at fixed slab heights
-python3 worst.py --rooms 50000     # write run-worst-50000.svg
-python3 worst.py --rooms 10000 50000 200000
+python3 -m examples.worst                   # compare at fixed slab heights
+python3 -m examples.worst --rooms 50000     # write run-worst-50000.svg
+python3 -m examples.worst --rooms 10000 50000 200000
 ```
 
 | Rooms | Original worst error | New worst error | New worst direction |
@@ -192,7 +192,7 @@ b = 17 is infeasible and the default switches to b = 19.
 Try the default height and its feasible odd neighbors in a single table.
 
 ```sh
-python3 worst.py --neighbors --rooms 15250 200000 230396 230397
+python3 -m examples.worst --neighbors --rooms 15250 200000 230396 230397
 ```
 
 For each candidate, take the interval from the first excluded score

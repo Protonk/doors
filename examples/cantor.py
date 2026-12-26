@@ -11,9 +11,9 @@ from doors_core.cantor import (
 )
 from doors_core.reversal import supports
 from doors_core.walk import place
-from reversal import GRID, MUTED, PURPLE, TEAL, dot, line, text
+from examples.reversal import GRID, MUTED, PURPLE, TEAL, dot, line, text
 
-FIGURES = Path(__file__).resolve().parent / "docs" / "figures"
+FIGURES = Path(__file__).resolve().parents[1] / "docs" / "figures"
 DEFAULT = "101100100101"
 
 

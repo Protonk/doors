@@ -6,7 +6,7 @@ from xml.etree import ElementTree
 from doors_core.search import groups
 from doors_core.strip import Strip
 from doors_core.walk import measure, place, sample, valid_runs
-from unroll import HEIGHT, WIDTH, curve, limits, svg
+from examples.unroll import HEIGHT, WIDTH, curve, limits, svg
 
 
 class StripTests(unittest.TestCase):

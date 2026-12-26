@@ -3,7 +3,7 @@ from itertools import combinations, product
 import unittest
 from xml.etree import ElementTree
 
-from cantor import DEFAULT, FIGURES, data_script, message_svg
+from examples.cantor import DEFAULT, FIGURES, data_script, message_svg
 
 from doors_core.cantor import (
     appraise, candidates, check_instrument, counters, decode, distinguishing_omissions,

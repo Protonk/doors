@@ -4,10 +4,10 @@ import argparse
 from math import degrees, sqrt
 from pathlib import Path
 
-from convergence import footprint
+from examples.convergence import footprint
 from doors_core.weave import at_length, neighbor_plans, smallest_shift, weave
 from doors_core.worst import measure
-from unroll import INK, RED, text
+from examples.unroll import INK, RED, text
 
 
 def panel(rooms, r2, peaks, uniform):

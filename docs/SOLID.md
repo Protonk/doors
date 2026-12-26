@@ -20,8 +20,8 @@ remains open.
 ## Reproduce the comparison
 
 ```sh
-python3 solid.py
-python3 solid.py --rooms 37920 50000 230396
+python3 -m examples.solid
+python3 -m examples.solid --rooms 37920 50000 230396
 python3 -m unittest tests.test_weave tests.test_cases
 ```
 
