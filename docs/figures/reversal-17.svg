@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" font-family="Helvetica, Arial, sans-serif">
+<title>Reversing RRLRRLRRLRLRRLRLR in one physical frame</title>
+<rect width="1200" height="800" fill="white"/>
+<text x="600" y="41" font-size="29" text-anchor="middle" fill="#211d38" font-weight="700">One walk, two directions   ·   17 rooms</text>
+<circle cx="230.00" cy="74.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<text x="246" y="80" font-size="16" text-anchor="start" fill="#211d38" font-weight="400">Choice</text>
+<circle cx="340.00" cy="74.00" r="7.00" fill="#ffca62" stroke="none" stroke-width="1"/>
+<text x="356" y="80" font-size="16" text-anchor="start" fill="#211d38" font-weight="400">Compulsion</text>
+<polyline points="490.00,74.00 514.00,74.00" fill="none" stroke="#00766d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="527" y="80" font-size="16" text-anchor="start" fill="#211d38" font-weight="400">Center path</text>
+<circle cx="665.00" cy="74.00" r="6.00" fill="white" stroke="#00766d" stroke-width="3"/>
+<text x="681" y="80" font-size="16" text-anchor="start" fill="#211d38" font-weight="400">Final center</text>
+<circle cx="819.00" cy="74.00" r="6.00" fill="#cc2248" stroke="none" stroke-width="1"/>
+<text x="835" y="80" font-size="16" text-anchor="start" fill="#211d38" font-weight="400">Supporting corners</text>
+<polyline points="600.00,110.00 600.00,748.00" fill="none" stroke="#d8dfe7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<g transform="translate(30 0)">
+<text x="270" y="125" font-size="20" text-anchor="middle" fill="#211d38" font-weight="700">Forward    RRLRRLRRLRLRRLRLR</text>
+<circle cx="270.00" cy="315.00" r="164.00" fill="#f3f5f9" stroke="#d8dfe7" stroke-width="1.5"/>
+<polyline points="244.07,289.07 295.93,289.07 295.93,340.93 347.79,340.93 347.79,392.79 295.93,392.79 295.93,444.65 244.07,444.65 244.07,392.79 192.21,392.79 192.21,340.93 140.35,340.93 140.35,289.07 192.21,289.07 192.21,237.21 244.07,237.21 244.07,185.35" fill="none" stroke="#70449b" stroke-width="16.595633160563654" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="244.07,340.93 244.07,289.07" fill="none" stroke="#586478" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4"/>
+<circle cx="232.14" cy="329.00" r="11.93" fill="white" stroke="#586478" stroke-width="1"/>
+<text x="232.14121185246418" y="332.08831602001794" font-size="8.816430116549443" text-anchor="middle" fill="#211d38" font-weight="700">IN</text>
+<polyline points="295.93,185.35 244.07,185.35" fill="none" stroke="#586478" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4"/>
+<circle cx="295.93" cy="185.35" r="19.00" fill="white" stroke="#586478" stroke-width="1"/>
+<text x="295.9306768133807" y="189.19661593309644" font-size="11" text-anchor="middle" fill="#211d38" font-weight="700">OUT</text>
+<rect x="219.69" y="264.69" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 1 · choice</title></rect>
+<text x="232.14121185246418" y="281.37309830840786" font-size="12.44672487042274" text-anchor="middle" fill="white" font-weight="700">1</text>
+<rect x="271.56" y="264.69" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 2 · choice</title></rect>
+<text x="284.0025654792256" y="281.37309830840786" font-size="12.44672487042274" text-anchor="middle" fill="white" font-weight="700">2</text>
+<rect x="271.56" y="316.56" width="48.75" height="48.75" rx="3.90" fill="#ffca62"><title>Room 3 · compulsion</title></rect>
+<text x="284.0025654792256" y="333.2344519351693" font-size="12.44672487042274" text-anchor="middle" fill="#211d38" font-weight="700">3</text>
+<rect x="323.42" y="316.56" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 4 · choice</title></rect>
+<text x="335.863919105987" y="333.2344519351693" font-size="12.44672487042274" text-anchor="middle" fill="white" font-weight="700">4</text>
+<rect x="323.42" y="368.42" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 5 · choice</title></rect>
+<text x="335.863919105987" y="385.0958055619307" font-size="12.44672487042274" text-anchor="middle" fill="white" font-weight="700">5</text>
+<rect x="271.56" y="368.42" width="48.75" height="48.75" rx="3.90" fill="#ffca62"><title>Room 6 · compulsion</title></rect>
+<text x="284.0025654792256" y="385.0958055619307" font-size="12.44672487042274" text-anchor="middle" fill="#211d38" font-weight="700">6</text>
+<rect x="271.56" y="420.28" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 7 · choice</title></rect>
+<text x="284.0025654792256" y="436.9571591886921" font-size="12.44672487042274" text-anchor="middle" fill="white" font-weight="700">7</text>
+<rect x="219.69" y="420.28" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 8 · choice</title></rect>
+<text x="232.14121185246418" y="436.9571591886921" font-size="12.44672487042274" text-anchor="middle" fill="white" font-weight="700">8</text>
+<rect x="219.69" y="368.42" width="48.75" height="48.75" rx="3.90" fill="#ffca62"><title>Room 9 · compulsion</title></rect>
+<text x="232.14121185246418" y="385.0958055619307" font-size="12.44672487042274" text-anchor="middle" fill="#211d38" font-weight="700">9</text>
+<rect x="167.83" y="368.42" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 10 · choice</title></rect>
+<text x="180.27985822570275" y="384.74314835726875" font-size="11.409497797887513" text-anchor="middle" fill="white" font-weight="700">10</text>
+<rect x="167.83" y="316.56" width="48.75" height="48.75" rx="3.90" fill="#ffca62"><title>Room 11 · compulsion</title></rect>
+<text x="180.27985822570275" y="332.88179473050735" font-size="11.409497797887513" text-anchor="middle" fill="#211d38" font-weight="700">11</text>
+<rect x="115.97" y="316.56" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 12 · choice</title></rect>
+<text x="128.41850459894133" y="332.88179473050735" font-size="11.409497797887513" text-anchor="middle" fill="white" font-weight="700">12</text>
+<rect x="115.97" y="264.69" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 13 · choice</title></rect>
+<text x="128.41850459894133" y="281.0204411037459" font-size="11.409497797887513" text-anchor="middle" fill="white" font-weight="700">13</text>
+<rect x="167.83" y="264.69" width="48.75" height="48.75" rx="3.90" fill="#ffca62"><title>Room 14 · compulsion</title></rect>
+<text x="180.27985822570275" y="281.0204411037459" font-size="11.409497797887513" text-anchor="middle" fill="#211d38" font-weight="700">14</text>
+<rect x="167.83" y="212.83" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 15 · choice</title></rect>
+<text x="180.27985822570275" y="229.1590874769845" font-size="11.409497797887513" text-anchor="middle" fill="white" font-weight="700">15</text>
+<rect x="219.69" y="212.83" width="48.75" height="48.75" rx="3.90" fill="#ffca62"><title>Room 16 · compulsion</title></rect>
+<text x="232.14121185246418" y="229.1590874769845" font-size="11.409497797887513" text-anchor="middle" fill="#211d38" font-weight="700">16</text>
+<rect x="219.69" y="160.97" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 17 · choice</title></rect>
+<text x="232.14121185246418" y="177.29773385022307" font-size="11.409497797887513" text-anchor="middle" fill="white" font-weight="700">17</text>
+<polyline points="244.07,289.07 270.00,289.07 270.00,315.00 295.93,315.00 295.93,340.93 295.93,340.93 270.00,366.86 270.00,366.86 270.00,366.86 270.00,366.86 270.00,366.86 244.07,366.86 244.07,340.93 244.07,340.93 244.07,340.93 244.07,340.93 270.00,315.00" fill="none" stroke="white" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="244.07,289.07 270.00,289.07 270.00,315.00 295.93,315.00 295.93,340.93 295.93,340.93 270.00,366.86 270.00,366.86 270.00,366.86 270.00,366.86 270.00,366.86 244.07,366.86 244.07,340.93 244.07,340.93 244.07,340.93 244.07,340.93 270.00,315.00" fill="none" stroke="#00766d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="244.07" cy="289.07" r="4.00" fill="#00766d" stroke="white" stroke-width="1.5"/>
+<circle cx="270.00" cy="289.07" r="4.00" fill="#00766d" stroke="white" stroke-width="1.5"/>
+<circle cx="270.00" cy="315.00" r="4.00" fill="#00766d" stroke="white" stroke-width="1.5"/>
+<circle cx="295.93" cy="315.00" r="4.00" fill="#00766d" stroke="white" stroke-width="1.5"/>
+<circle cx="295.93" cy="340.93" r="4.00" fill="#00766d" stroke="white" stroke-width="1.5"/>
+<circle cx="270.00" cy="366.86" r="4.00" fill="#00766d" stroke="white" stroke-width="1.5"/>
+<circle cx="244.07" cy="366.86" r="4.00" fill="#00766d" stroke="white" stroke-width="1.5"/>
+<circle cx="244.07" cy="340.93" r="4.00" fill="#00766d" stroke="white" stroke-width="1.5"/>
+<circle cx="270.00" cy="315.00" r="4.00" fill="#00766d" stroke="white" stroke-width="1.5"/>
+<circle cx="270.00" cy="315.00" r="7.00" fill="white" stroke="#00766d" stroke-width="3"/>
+<circle cx="270.00" cy="315.00" r="2.50" fill="#00766d" stroke="none" stroke-width="1"/>
+<circle cx="321.86" cy="470.58" r="5.00" fill="#cc2248" stroke="white" stroke-width="1.5"/>
+<circle cx="218.14" cy="159.42" r="5.00" fill="#cc2248" stroke="white" stroke-width="1.5"/>
+<text x="270" y="515" font-size="17" text-anchor="middle" fill="#211d38" font-weight="700">6 forced   ·   8 revisions   ·   Center travel 4.414</text>
+<polyline points="15.00,534.00 525.00,534.00" fill="none" stroke="#d8dfe7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="82" y="565" font-size="14" text-anchor="end" fill="#586478" font-weight="400">Room</text>
+<text x="82" y="593" font-size="14" text-anchor="end" fill="#586478" font-weight="400">Turn</text>
+<text x="82" y="643" font-size="14" text-anchor="end" fill="#586478" font-weight="400">Radius²</text>
+<text x="82" y="694" font-size="14" text-anchor="end" fill="#586478" font-weight="400">Center</text>
+<polyline points="97.00,612.00 524.00,612.00" fill="none" stroke="#d8dfe7" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4"/>
+<polyline points="97.00,664.00 524.00,664.00" fill="none" stroke="#d8dfe7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="109.55882352941177" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">1</text>
+<circle cx="109.56" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="109.56" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="134.6764705882353" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">2</text>
+<circle cx="134.68" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="134.68" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="159.79411764705884" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">3</text>
+<circle cx="159.79" cy="588.00" r="7.00" fill="#ffca62" stroke="none" stroke-width="1"/>
+<circle cx="159.79" cy="689.00" r="5.00" fill="#00766d" stroke="none" stroke-width="1"/>
+<text x="184.91176470588235" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">4</text>
+<circle cx="184.91" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="184.91" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="210.02941176470588" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">5</text>
+<circle cx="210.03" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="210.03" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="235.14705882352942" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">6</text>
+<circle cx="235.15" cy="588.00" r="7.00" fill="#ffca62" stroke="none" stroke-width="1"/>
+<circle cx="235.15" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="260.2647058823529" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">7</text>
+<circle cx="260.26" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="260.26" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="285.38235294117646" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">8</text>
+<circle cx="285.38" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="285.38" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="310.5" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">9</text>
+<circle cx="310.50" cy="588.00" r="7.00" fill="#ffca62" stroke="none" stroke-width="1"/>
+<circle cx="310.50" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="335.61764705882354" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">10</text>
+<circle cx="335.62" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="335.62" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="360.7352941176471" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">11</text>
+<circle cx="360.74" cy="588.00" r="7.00" fill="#ffca62" stroke="none" stroke-width="1"/>
+<circle cx="360.74" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="385.8529411764706" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">12</text>
+<circle cx="385.85" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="385.85" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="410.9705882352941" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">13</text>
+<circle cx="410.97" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="410.97" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="436.0882352941176" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">14</text>
+<circle cx="436.09" cy="588.00" r="7.00" fill="#ffca62" stroke="none" stroke-width="1"/>
+<circle cx="436.09" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="461.20588235294116" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">15</text>
+<circle cx="461.21" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="461.21" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="486.3235294117647" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">16</text>
+<circle cx="486.32" cy="588.00" r="7.00" fill="#ffca62" stroke="none" stroke-width="1"/>
+<circle cx="486.32" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="511.44117647058823" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">17</text>
+<circle cx="511.44" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="511.44" cy="689.00" r="5.00" fill="#00766d" stroke="none" stroke-width="1"/>
+<polyline points="97.00,661.40 122.12,661.40 122.12,657.50 147.24,657.50 147.24,653.60 172.35,653.60 172.35,647.10 197.47,647.10 197.47,640.60 222.59,640.60 222.59,640.60 247.71,640.60 247.71,638.00 272.82,638.00 272.82,638.00 297.94,638.00 297.94,638.00 323.06,638.00 323.06,638.00 348.18,638.00 348.18,638.00 373.29,638.00 373.29,626.30 398.41,626.30 398.41,619.80 423.53,619.80 423.53,619.80 448.65,619.80 448.65,619.80 473.76,619.80 473.76,619.80 498.88,619.80 498.88,612.00 524.00,612.00" fill="none" stroke="#00766d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="134.68" cy="657.50" r="4.50" fill="#00766d" stroke="white" stroke-width="1"/>
+<circle cx="159.79" cy="653.60" r="4.50" fill="#00766d" stroke="white" stroke-width="1"/>
+<circle cx="184.91" cy="647.10" r="4.50" fill="#00766d" stroke="white" stroke-width="1"/>
+<circle cx="210.03" cy="640.60" r="4.50" fill="#00766d" stroke="white" stroke-width="1"/>
+<circle cx="260.26" cy="638.00" r="4.50" fill="#00766d" stroke="white" stroke-width="1"/>
+<circle cx="385.85" cy="626.30" r="4.50" fill="#00766d" stroke="white" stroke-width="1"/>
+<circle cx="410.97" cy="619.80" r="4.50" fill="#00766d" stroke="white" stroke-width="1"/>
+<circle cx="511.44" cy="612.00" r="4.50" fill="#00766d" stroke="white" stroke-width="1"/>
+<text x="270" y="735" font-size="16" text-anchor="middle" fill="#211d38" font-weight="700">Center first correct at 3    ·    Disk permanent at 17</text>
+</g>
+<g transform="translate(630 0)">
+<text x="270" y="125" font-size="20" text-anchor="middle" fill="#211d38" font-weight="700">Reverse    LRLRLLRLRLLRLLRLL</text>
+<circle cx="270.00" cy="315.00" r="164.00" fill="#f3f5f9" stroke="#d8dfe7" stroke-width="1.5"/>
+<polyline points="244.07,185.35 244.07,237.21 192.21,237.21 192.21,289.07 140.35,289.07 140.35,340.93 192.21,340.93 192.21,392.79 244.07,392.79 244.07,444.65 295.93,444.65 295.93,392.79 347.79,392.79 347.79,340.93 295.93,340.93 295.93,289.07 244.07,289.07" fill="none" stroke="#70449b" stroke-width="16.595633160563654" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="295.93,185.35 244.07,185.35" fill="none" stroke="#586478" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4"/>
+<circle cx="295.93" cy="185.35" r="19.00" fill="white" stroke="#586478" stroke-width="1"/>
+<text x="295.9306768133807" y="189.19661593309644" font-size="11" text-anchor="middle" fill="#211d38" font-weight="700">IN</text>
+<polyline points="244.07,340.93 244.07,289.07" fill="none" stroke="#586478" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4"/>
+<circle cx="244.07" cy="340.93" r="19.00" fill="white" stroke="#586478" stroke-width="1"/>
+<text x="244.0693231866193" y="344.78067681338075" font-size="11" text-anchor="middle" fill="#211d38" font-weight="700">OUT</text>
+<rect x="219.69" y="160.97" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 1 · choice</title></rect>
+<text x="232.14121185246418" y="177.65039105488506" font-size="12.44672487042274" text-anchor="middle" fill="white" font-weight="700">1</text>
+<rect x="219.69" y="212.83" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 2 · choice</title></rect>
+<text x="232.14121185246418" y="229.5117446816465" font-size="12.44672487042274" text-anchor="middle" fill="white" font-weight="700">2</text>
+<rect x="167.83" y="212.83" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 3 · choice</title></rect>
+<text x="180.27985822570275" y="229.5117446816465" font-size="12.44672487042274" text-anchor="middle" fill="white" font-weight="700">3</text>
+<rect x="167.83" y="264.69" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 4 · choice</title></rect>
+<text x="180.27985822570275" y="281.37309830840786" font-size="12.44672487042274" text-anchor="middle" fill="white" font-weight="700">4</text>
+<rect x="115.97" y="264.69" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 5 · choice</title></rect>
+<text x="128.41850459894133" y="281.37309830840786" font-size="12.44672487042274" text-anchor="middle" fill="white" font-weight="700">5</text>
+<rect x="115.97" y="316.56" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 6 · choice</title></rect>
+<text x="128.41850459894133" y="333.2344519351693" font-size="12.44672487042274" text-anchor="middle" fill="white" font-weight="700">6</text>
+<rect x="167.83" y="316.56" width="48.75" height="48.75" rx="3.90" fill="#ffca62"><title>Room 7 · compulsion</title></rect>
+<text x="180.27985822570275" y="333.2344519351693" font-size="12.44672487042274" text-anchor="middle" fill="#211d38" font-weight="700">7</text>
+<rect x="167.83" y="368.42" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 8 · choice</title></rect>
+<text x="180.27985822570275" y="385.0958055619307" font-size="12.44672487042274" text-anchor="middle" fill="white" font-weight="700">8</text>
+<rect x="219.69" y="368.42" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 9 · choice</title></rect>
+<text x="232.14121185246418" y="385.0958055619307" font-size="12.44672487042274" text-anchor="middle" fill="white" font-weight="700">9</text>
+<rect x="219.69" y="420.28" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 10 · choice</title></rect>
+<text x="232.14121185246418" y="436.60450198403015" font-size="11.409497797887513" text-anchor="middle" fill="white" font-weight="700">10</text>
+<rect x="271.56" y="420.28" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 11 · choice</title></rect>
+<text x="284.0025654792256" y="436.60450198403015" font-size="11.409497797887513" text-anchor="middle" fill="white" font-weight="700">11</text>
+<rect x="271.56" y="368.42" width="48.75" height="48.75" rx="3.90" fill="#ffca62"><title>Room 12 · compulsion</title></rect>
+<text x="284.0025654792256" y="384.74314835726875" font-size="11.409497797887513" text-anchor="middle" fill="#211d38" font-weight="700">12</text>
+<rect x="323.42" y="368.42" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 13 · choice</title></rect>
+<text x="335.863919105987" y="384.74314835726875" font-size="11.409497797887513" text-anchor="middle" fill="white" font-weight="700">13</text>
+<rect x="323.42" y="316.56" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 14 · choice</title></rect>
+<text x="335.863919105987" y="332.88179473050735" font-size="11.409497797887513" text-anchor="middle" fill="white" font-weight="700">14</text>
+<rect x="271.56" y="316.56" width="48.75" height="48.75" rx="3.90" fill="#ffca62"><title>Room 15 · compulsion</title></rect>
+<text x="284.0025654792256" y="332.88179473050735" font-size="11.409497797887513" text-anchor="middle" fill="#211d38" font-weight="700">15</text>
+<rect x="271.56" y="264.69" width="48.75" height="48.75" rx="3.90" fill="#70449b"><title>Room 16 · choice</title></rect>
+<text x="284.0025654792256" y="281.0204411037459" font-size="11.409497797887513" text-anchor="middle" fill="white" font-weight="700">16</text>
+<rect x="219.69" y="264.69" width="48.75" height="48.75" rx="3.90" fill="#ffca62"><title>Room 17 · compulsion</title></rect>
+<text x="232.14121185246418" y="281.0204411037459" font-size="11.409497797887513" text-anchor="middle" fill="#211d38" font-weight="700">17</text>
+<polyline points="244.07,185.35 244.07,211.28 218.14,211.28 218.14,237.21 192.21,237.21 192.21,263.14 192.21,263.14 218.14,289.07 218.14,289.07 244.07,315.00 270.00,315.00 270.00,315.00 270.00,315.00 270.00,315.00 270.00,315.00 270.00,315.00 270.00,315.00" fill="none" stroke="white" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="244.07,185.35 244.07,211.28 218.14,211.28 218.14,237.21 192.21,237.21 192.21,263.14 192.21,263.14 218.14,289.07 218.14,289.07 244.07,315.00 270.00,315.00 270.00,315.00 270.00,315.00 270.00,315.00 270.00,315.00 270.00,315.00 270.00,315.00" fill="none" stroke="#00766d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="244.07" cy="185.35" r="4.00" fill="#00766d" stroke="white" stroke-width="1.5"/>
+<circle cx="244.07" cy="211.28" r="4.00" fill="#00766d" stroke="white" stroke-width="1.5"/>
+<circle cx="218.14" cy="211.28" r="4.00" fill="#00766d" stroke="white" stroke-width="1.5"/>
+<circle cx="218.14" cy="237.21" r="4.00" fill="#00766d" stroke="white" stroke-width="1.5"/>
+<circle cx="192.21" cy="237.21" r="4.00" fill="#00766d" stroke="white" stroke-width="1.5"/>
+<circle cx="192.21" cy="263.14" r="4.00" fill="#00766d" stroke="white" stroke-width="1.5"/>
+<circle cx="218.14" cy="289.07" r="4.00" fill="#00766d" stroke="white" stroke-width="1.5"/>
+<circle cx="244.07" cy="315.00" r="4.00" fill="#00766d" stroke="white" stroke-width="1.5"/>
+<circle cx="270.00" cy="315.00" r="4.00" fill="#00766d" stroke="white" stroke-width="1.5"/>
+<circle cx="270.00" cy="315.00" r="7.00" fill="white" stroke="#00766d" stroke-width="3"/>
+<circle cx="270.00" cy="315.00" r="2.50" fill="#00766d" stroke="none" stroke-width="1"/>
+<circle cx="218.14" cy="159.42" r="5.00" fill="#cc2248" stroke="white" stroke-width="1.5"/>
+<circle cx="321.86" cy="470.58" r="5.00" fill="#cc2248" stroke="white" stroke-width="1.5"/>
+<text x="270" y="515" font-size="17" text-anchor="middle" fill="#211d38" font-weight="700">4 forced   ·   8 revisions   ·   Center travel 4.414</text>
+<polyline points="15.00,534.00 525.00,534.00" fill="none" stroke="#d8dfe7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="82" y="565" font-size="14" text-anchor="end" fill="#586478" font-weight="400">Room</text>
+<text x="82" y="593" font-size="14" text-anchor="end" fill="#586478" font-weight="400">Turn</text>
+<text x="82" y="643" font-size="14" text-anchor="end" fill="#586478" font-weight="400">Radius²</text>
+<text x="82" y="694" font-size="14" text-anchor="end" fill="#586478" font-weight="400">Center</text>
+<polyline points="97.00,612.00 524.00,612.00" fill="none" stroke="#d8dfe7" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4"/>
+<polyline points="97.00,664.00 524.00,664.00" fill="none" stroke="#d8dfe7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="109.55882352941177" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">1</text>
+<circle cx="109.56" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="109.56" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="134.6764705882353" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">2</text>
+<circle cx="134.68" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="134.68" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="159.79411764705884" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">3</text>
+<circle cx="159.79" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="159.79" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="184.91176470588235" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">4</text>
+<circle cx="184.91" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="184.91" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="210.02941176470588" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">5</text>
+<circle cx="210.03" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="210.03" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="235.14705882352942" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">6</text>
+<circle cx="235.15" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="235.15" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="260.2647058823529" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">7</text>
+<circle cx="260.26" cy="588.00" r="7.00" fill="#ffca62" stroke="none" stroke-width="1"/>
+<circle cx="260.26" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="285.38235294117646" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">8</text>
+<circle cx="285.38" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="285.38" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="310.5" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">9</text>
+<circle cx="310.50" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="310.50" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="335.61764705882354" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">10</text>
+<circle cx="335.62" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="335.62" cy="689.00" r="5.00" fill="#d8dfe7" stroke="none" stroke-width="1"/>
+<text x="360.7352941176471" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">11</text>
+<circle cx="360.74" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="360.74" cy="689.00" r="5.00" fill="#00766d" stroke="none" stroke-width="1"/>
+<text x="385.8529411764706" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">12</text>
+<circle cx="385.85" cy="588.00" r="7.00" fill="#ffca62" stroke="none" stroke-width="1"/>
+<circle cx="385.85" cy="689.00" r="5.00" fill="#00766d" stroke="none" stroke-width="1"/>
+<text x="410.9705882352941" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">13</text>
+<circle cx="410.97" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="410.97" cy="689.00" r="5.00" fill="#00766d" stroke="none" stroke-width="1"/>
+<text x="436.0882352941176" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">14</text>
+<circle cx="436.09" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="436.09" cy="689.00" r="5.00" fill="#00766d" stroke="none" stroke-width="1"/>
+<text x="461.20588235294116" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">15</text>
+<circle cx="461.21" cy="588.00" r="7.00" fill="#ffca62" stroke="none" stroke-width="1"/>
+<circle cx="461.21" cy="689.00" r="5.00" fill="#00766d" stroke="none" stroke-width="1"/>
+<text x="486.3235294117647" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">16</text>
+<circle cx="486.32" cy="588.00" r="7.00" fill="#70449b" stroke="none" stroke-width="1"/>
+<circle cx="486.32" cy="689.00" r="5.00" fill="#00766d" stroke="none" stroke-width="1"/>
+<text x="511.44117647058823" y="565" font-size="13" text-anchor="middle" fill="#586478" font-weight="400">17</text>
+<circle cx="511.44" cy="588.00" r="7.00" fill="#ffca62" stroke="none" stroke-width="1"/>
+<circle cx="511.44" cy="689.00" r="5.00" fill="#00766d" stroke="none" stroke-width="1"/>
+<polyline points="97.00,661.40 122.12,661.40 122.12,657.50 147.24,657.50 147.24,653.60 172.35,653.60 172.35,647.10 197.47,647.10 197.47,640.60 222.59,640.60 222.59,631.50 247.71,631.50 247.71,631.50 272.82,631.50 272.82,626.30 297.94,626.30 297.94,626.30 323.06,626.30 323.06,615.90 348.18,615.90 348.18,612.00 373.29,612.00 373.29,612.00 398.41,612.00 398.41,612.00 423.53,612.00 423.53,612.00 448.65,612.00 448.65,612.00 473.76,612.00 473.76,612.00 498.88,612.00 498.88,612.00 524.00,612.00" fill="none" stroke="#00766d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="134.68" cy="657.50" r="4.50" fill="#00766d" stroke="white" stroke-width="1"/>
+<circle cx="159.79" cy="653.60" r="4.50" fill="#00766d" stroke="white" stroke-width="1"/>
+<circle cx="184.91" cy="647.10" r="4.50" fill="#00766d" stroke="white" stroke-width="1"/>
+<circle cx="210.03" cy="640.60" r="4.50" fill="#00766d" stroke="white" stroke-width="1"/>
+<circle cx="235.15" cy="631.50" r="4.50" fill="#00766d" stroke="white" stroke-width="1"/>
+<circle cx="285.38" cy="626.30" r="4.50" fill="#00766d" stroke="white" stroke-width="1"/>
+<circle cx="335.62" cy="615.90" r="4.50" fill="#00766d" stroke="white" stroke-width="1"/>
+<circle cx="360.74" cy="612.00" r="4.50" fill="#00766d" stroke="white" stroke-width="1"/>
+<text x="270" y="735" font-size="16" text-anchor="middle" fill="#211d38" font-weight="700">Center first correct at 11    ·    Disk permanent at 11</text>
+</g>
+<text x="600" y="777" font-size="15" text-anchor="middle" fill="#586478" font-weight="400">Teal dots mark radius increases and visits to the final center. Each timeline runs from its own entrance to its exit.</text>
+</svg>

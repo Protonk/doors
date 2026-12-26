@@ -24,6 +24,13 @@ drawing shows the same walk, its gaps, and the strip. To try a specific
 walk, run `python3 unroll.py --doors LLRRLLRRLLR`. The [strip notes](docs/STRIP.md)
 pair it with another eleven-room walk of the same diameter.
 
+## Walk it backwards
+
+Run `python3 reversal.py --doors LLRLLRLLRLR --history` to see the same
+rooms from both ends. The [reversal notes](docs/REVERSAL.md) compare
+forced turns, changes to the enclosing circle, and when a walker can
+know that the circle is final.
+
 ## Explore the strip
 
 You can fit a curve to a walk or start with a curve and look for a walk
