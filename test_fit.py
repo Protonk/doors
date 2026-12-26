@@ -1,8 +1,10 @@
 from math import pi, tau
 import unittest
+from xml.etree import ElementTree
 
 from doors import place, sample, valid_runs
 from fit import experiment
+from search import catalog, mitchell, mitchell_svg, nearest, wins
 from strip import Strip
 from thickness import arcs, has_jump, moments, profile, value
 
@@ -45,3 +47,38 @@ class ThicknessTests(unittest.TestCase):
             x, y = coarse.lines[i]
             self.assertAlmostEqual(b-a, y-x)
             self.assertAlmostEqual(coarse.losses[i] - corrected.losses[i], (a-x)**2)
+
+
+class SearchTests(unittest.TestCase):
+    def test_rectangle_grid_alignment(self):
+        p = profile(Strip(place("LRRLLRRLLRRLLR")))
+        self.assertFalse(has_jump(p))
+        _, _, table, fine = experiment(p)
+        _, _, shifted, shifted_fine = experiment(p, half_step=True)
+        self.assertAlmostEqual(fine.rms, shifted_fine.rms)
+        self.assertLess(table.rms, fine.rms)
+        self.assertGreater(shifted.rms, fine.rms)
+
+    def test_profile_counts(self):
+        runs = catalog(8)
+        self.assertEqual(len(runs), 25)
+        counts = wins(runs)
+        self.assertEqual(sum(counts.values()), 68)
+        self.assertEqual(counts["table", True], 8)
+        self.assertEqual(counts["table", False], 0)
+
+    def test_inverse_search(self):
+        runs = catalog(9)
+        best = nearest(runs, mitchell)
+        rms, word, bias, shape = best
+        self.assertEqual(word, "LRLRRLRRL")
+        self.assertEqual(word, nearest(runs, mitchell, 512)[1])
+        self.assertAlmostEqual(rms, .2064695)
+        self.assertAlmostEqual(rms**2, bias**2 + shape**2)
+        ElementTree.fromstring(mitchell_svg(best))
+
+    def test_constant_target(self):
+        # Against zero, only the mean square of f remains.
+        rms, _, bias, _ = nearest(catalog(1), lambda x: 0)
+        self.assertAlmostEqual(rms**2, 4 / (3*pi))
+        self.assertAlmostEqual(bias, 2/pi)

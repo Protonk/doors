@@ -17,20 +17,31 @@ class Cell(NamedTuple):
         product = left * self.mean + (right - left) * self.first
         return self.square - 2 * product + (left**2 + left*right + right**2) / 3
 
+    def join(self, other):
+        """Combine equal cells by mapping their local t to t/2 and (1+t)/2."""
+        return Cell((self.mean + other.mean) / 2,
+                    (self.first + other.mean + other.first) / 4,
+                    (self.square + other.square) / 2)
 
-def cells(profile, count):
+
+def intervals(profile, count):
     """Split at both wall changes and uniform cell boundaries before integrating."""
     width = tau / count
-    rows = [[0., 0., 0.] for _ in range(count)]
     for start, end, ab in arcs(profile):
         for i in range(int(start / width), min(count, int(end / width) + 1)):
             lo, hi = max(start, i * width), min(end, (i + 1) * width)
-            if hi <= lo:
-                continue
-            area, first, square = moments(ab, lo, hi)
-            rows[i][0] += area / width
-            rows[i][1] += (first + (lo - i * width) * area) / width**2
-            rows[i][2] += square / width
+            if hi > lo:
+                yield i, lo, hi, ab
+
+
+def cells(profile, count):
+    width = tau / count
+    rows = [[0., 0., 0.] for _ in range(count)]
+    for i, lo, hi, ab in intervals(profile, count):
+        area, first, square = moments(ab, lo, hi)
+        rows[i][0] += area / width
+        rows[i][1] += (first + (lo - i * width) * area) / width**2
+        rows[i][2] += square / width
     return [Cell(*row) for row in rows]
 
 
@@ -58,17 +69,19 @@ def score(rows, lines):
     return Fit(lines, [c.loss(*line) for c, line in zip(rows, lines)])
 
 
-def experiment(profile, count=8):
-    """Compare Share, a periodic linear fit, a correction table, and finer knots."""
+def experiment(profile, count=8, *, half_step=False):
+    """Compare four fits. If shifted, all lines start one fine interval later."""
     if count < 2:
         raise ValueError("use at least two angular cells")
-    rows = cells(profile, count)
+    finer = cells(profile, 2 * count)
+    if half_step:
+        finer = finer[1:] + finer[:1]
+    rows = [a.join(b) for a, b in zip(finer[::2], finer[1::2])]
     share = sum(c.mean for c in rows) / count
     coarse = linear(rows)
     corrected = []
     for c, (a, b) in zip(rows, coarse):
         offset = c.mean - (a + b) / 2
         corrected.append((a + offset, b + offset))
-    finer = cells(profile, 2 * count)
     return (score(rows, [(share, share)] * count), score(rows, coarse),
             score(rows, corrected), score(finer, linear(finer)))

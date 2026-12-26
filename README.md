@@ -9,11 +9,17 @@ Use Python 3.8+ with the standard library.
 python3 doors.py                 # Draw 32 rooms with seed 42
 python3 unroll.py                # Unroll the same run
 python3 compare.py 8 11          # Compare all valid runs at each length
+python3 approximate.py           # Fit the occupied thickness and plot the errors
+python3 search.py                # Compare fits and find a walk for a target curve
 python3 -m unittest -v
 ```
 
 Open `run-32-42.svg` and `run-32-42-strip.svg` in a browser. Both drawing
 commands accept a room count and seed, e.g. `python3 unroll.py 8 --seed 14`.
+
+For the approximation experiment, see [What is the strip correcting?](APPROXIMATION.md).
+It covers the simplest baseline, where the error goes, and a reverse search
+for a run that follows a given function.
 
 ## First comparison
 
@@ -70,8 +76,9 @@ since |dx dy| = r dr dθ / (πR²). The purple fraction is exactly
 [strip.py](strip.py) splits at every corner direction and the four axes.
 Within each sector the order of walls is fixed. Two rays and a wall form
 a triangle, so subtracting two triangle areas measures a band exactly.
-The center, squared radius and these areas use fractions. Only the SVG
-samples the curved boundaries.
+The center, squared radius and these areas use fractions. The SVG samples the
+curved boundaries. The approximation experiment integrates them using
+floating-point arithmetic.
 
 ## What counts as a run?
 

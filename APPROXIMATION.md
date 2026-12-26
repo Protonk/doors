@@ -1,0 +1,115 @@
+# What is the strip correcting?
+
+Start with one number per angle. Add up the lengths of the purple intervals
+in a strip column, skipping the gaps. Call this thickness `f(x)`, where
+`x = θ/(2π)` runs from 0 to 1. Its mean is Share. This loses the locations
+of the individual bands and the order of the doors.
+
+## How simple a baseline works?
+
+```sh
+python3 approximate.py                         # 32 rooms, seed 42
+python3 approximate.py 32 --seed 42 --knots 4  # try a smaller table
+python3 approximate.py --doors LRRLLRRLLRRLLR # the rectangle below
+```
+
+Open `run-32-42-fit-8.svg`. The top plot shows thickness and two estimates.
+The four rows below show signed error on the same scale. Positive means
+the estimate falls short. Shading marks the intervals with largest mean
+squared error (MSE) within each row. The last row uses half-width intervals.
+
+| Estimate | RMS error | MSE removed relative to Share |
+|---|---:|---:|
+| Share | 0.240642 | 0% |
+| 8 linear knots | 0.131105 | 70.32% |
+| 8 knots + 8 offsets | 0.111299 | 78.61% |
+| 16 linear knots | 0.080568 | 88.79% |
+
+Share is the best constant under squared error. A periodic broken line
+with eight equally spaced knots captures most of the variation. To correct
+it, freeze the line and add the **mean residual** in each 45° interval.
+This preserves the overall mean and zeros the average error in every
+interval. The final 45° still carries 36.14% of the remaining squared error.
+
+Spending the same 16 stored values on a finer line works better here.
+This compares storage only. The offsets have a zero-sum constraint and
+are fitted after the line. They can introduce jumps. All fits are
+unclipped so overshoots above 1 or below 0 stay visible.
+
+## When does the correction table win?
+
+```sh
+python3 search.py                # all lengths from 1 to 14
+python3 search.py --half-step    # shift the first knot from 0° to 22.5°
+python3 search.py 8 11 --knots 4 # a smaller search
+```
+
+The default search counts all 3,080 valid strings, including distinct
+exits. The table wins 238 times. In 236 of these runs the thickness itself
+has a jump. A jump can occur when the ray from the disk center lies along
+a room wall. At other angles the ray can change walls at a corner, but
+the distances on either side converge to the same value.
+
+The other two strings trace the same **2 × 7 rectangle**. Its continuous
+thickness is `min(4 sec² θ, 49 csc² θ) / 53`, using the limiting values at
+the axes. The table wins narrowly, 0.076617 RMS against 0.076801. Moving
+the first knot by half a coarse interval raises the table error to
+0.101608. The fine grid is unchanged up to relabeling. Across the full
+search the shifted table wins 98 times. The apparent advantage depends
+on how the grid lines up with the rooms.
+
+## Can we walk a given curve?
+
+The same search ranks runs against the Mitchell logarithm error
+`log₂(1+x) − x`, scaled to peak at 1. Here x is the fraction of a full
+turn, with due east fixed at zero. There is no fitted phase, gain or
+vertical offset. The drawing `run-LRLRRLRRL-match.svg` compares the closest
+walk with the target and shows the signed residual.
+
+The nine-room run **LRLRRLRRL** has RMS error 0.2065. It misses some of
+the target just because its Share is smaller. The mean difference is
+−0.0928 and the remaining centered RMS is 0.1844. The columns labeled
+`bias` and `shape` obey `RMS² = bias² + shape²`.
+
+The target uses 128 straight segments. Repeating with 512 gives the same
+winner. For this target the maximum interpolation error is at most
+0.000128 at 128 segments, using max |g″| / (8 × 128²) for the normalized
+target g. The next distinct profile scores 0.2423. These results apply
+to the lengths and orientation searched.
+
+To supply another function, give `nearest` a callable on [0, 1]. The
+target should use the same scale as thickness. For example, try the
+square-root chord error, scaled to unit peak.
+
+    >>> from math import sqrt
+    >>> from search import catalog, nearest
+    >>> def error(x):
+    ...     return sqrt(1+x) - 1 - (sqrt(2)-1)*x
+    >>> peak = 1 / (4*(sqrt(2)-1)**2) - 1
+    >>> rms, word, bias, shape = nearest(catalog(9), lambda x: error(x)/error(peak))
+    >>> word, round(rms, 4)
+    ('LRLRRLRRL', 0.2087)
+
+## Which functions can a walk produce?
+
+Within each sector, a vertical wall at signed offset d from the center
+has radius d/cos θ. Horizontal walls use sine. Squaring the radii,
+subtracting inner from outer, then summing over rooms gives
+
+```text
+f(θ / 2π) = A sec² θ + B csc² θ.
+```
+
+The two coefficients are rational because all offsets and R² are rational.
+[thickness.py](thickness.py) keeps the starting ray and coefficients at
+each rule change. This gives a finite catalog at each length. For example,
+the 68 eight-room strings give 25 distinct thickness functions with the
+cut fixed. The form above is necessary. Which coefficient sequences a
+valid walk can realize at arbitrary lengths remains open.
+
+[fit.py](fit.py) cuts each rule at the fitting grid and integrates f,
+t f and f² analytically in floating point, where t runs from 0 to 1
+within one cell. These moments suffice to fit and score any line there.
+The fit uses uniform angular weight. Plot resolution does not affect the
+scores. The table entries change at fixed angles, unlike the wall rules
+whose breakpoints are determined by corners.

@@ -164,8 +164,7 @@ def svg(rooms, strip, caption):
     return "\n".join(out + ["</svg>", ""])
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def select_run(parser):
     parser.add_argument("n", type=int, nargs="?", help="room count (default 32)")
     parser.add_argument("--seed", type=int, help="random seed (default 42)")
     parser.add_argument("--doors", help="draw a specific valid door string")
@@ -190,6 +189,11 @@ def main():
         doors, rooms = sample(n, seed)
         caption = f"Seed {seed}     ·     {doors}"
         name = f"{n}-{seed}"
+    return args, rooms, caption, name
+
+
+def main():
+    _, rooms, caption, name = select_run(argparse.ArgumentParser(description=__doc__))
     strip = Strip(rooms)
     output = Path(f"run-{name}-strip.svg")
     output.write_text(svg(rooms, strip, caption), encoding="utf-8")
